@@ -1,0 +1,14 @@
+[check_main]
+url = https://github.com/airockchip/rknn_model_zoo.git
+commit = bad6c7334531becaf90a561988519b7bec34d0ab
+/home/ztl/program
+
+[check_test]
+url = https://github.com/airockchip/rknn_model_zoo.git
+commit = bad6c7334531becaf90a561988519b7bec34d0ab
+/home/ztl/program
+
+[check_test_old]
+url = https://github.com/airockchip/rknn_model_zoo.git
+commit = bad6c7334531becaf90a561988519b7bec34d0ab
+/home/ztl/program

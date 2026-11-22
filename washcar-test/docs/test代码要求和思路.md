@@ -159,10 +159,10 @@ mosquitto 网络线程
 
 **为什么**：盒子是 4 核 ARM、内存有限。线程数无节制增长（每机型、每设备、每任务各起一条）会在现场表现为"启动正常、跑几天卡死"。必须有一个全局账本。
 
-**落地**：`common/thread/ThreadManager` + `ManagedThread`
+**落地**：`common/thread/ThreadManager` + `Thread`
 
 ```cpp
-ManagedThread t;
+Thread t;
 if (!t.start("acquisition", [this] { loop(); })) {   // false = 超预算 / 已启动
     LOG_ERROR("[DeviceService] 线程预算不足，采集未启动");
     return false;
@@ -216,7 +216,7 @@ if (!t.start("acquisition", [this] { loop(); })) {   // false = 超预算 / 已�
 1. **配置读取路径唯一**：`<程序目录>/config.json`（即 `deployed/config.json`）。程序**不再 `chdir`**，而是由 `ProgramPath` 算出程序目录后拼绝对路径。**根目录的 `config.json` 只是构建时被 `build-on-box.sh` / `build-wsl.sh` 拷过去的源文件，改它不生效。** 现场改配置永远改 `deployed/config.json`。
 2. **不许有死配置**：字段写进结构体、能被模板写出来、却没有任何消费者——这类字段必须要么接上、要么删掉。（现存一个：`stateMachine.logStateTransition`，待清理。）
 
-**`topicSeparator` 的特别说明**：这个参数只影响**发布**（`buildTopic` 用 `separator_`）；**订阅**永远同时注册 `.` 和 `/` 两种写法（3 个 endpoint × 2 = 6 条）。所以填错的表现不是"连不上"，而是"**能控、但看不到上报**"——命令到了，回执静默丢失。改完要重启才生效，非法值静默回退 `"."`。
+**`topicSeparator` 的特别说明**：这个参数只影响**发布**（`buildTopic` 用 `separator_`）；**订阅**永远同时注册 `.` 和 `/` 两种写法（3 个 endpoint × 2 = 6 条）。所以填错的表现不是"连不上"，而是"**能控、但看不到上报**"——命令到了，回执静默丢失。改完要重启才生效：默认 `"/"`，测试环境用 `"."`，非法值回落到默认 `"/"`。
 
 ---
 
@@ -322,7 +322,7 @@ Windows 侧任何就地改写文本文件的操作，必须显式 `newline='\n'`
 | `config/` | 配置解析 / 校验 / 模板生成 | **实现一行未改**，`Common` 只负责"什么时候读" |
 | `log/` | 日志系统（队列 + 异步线程 + File/Console sink） | `LOG_*` 宏必须 `init` 后就能用；目录自己定（`<程序目录>/data/log`） |
 | `sysmon/` | 盒子自身指标采样 | 写**专用文件** `sys_YYYY-MM-DD.txt`，与业务日志物理分开 |
-| `thread/` | `ThreadManager` + `ManagedThread` | 见铁律 6 |
+| `thread/` | `ThreadManager` + `Thread` | 见铁律 6 |
 | `buffer/` | `MessageBuffer<T>` / `UplinkBuffer` | 有界，满则丢最旧并计数 |
 | `path/` | `ProgramPath`：程序目录 + 相对转绝对 | **不做 `chdir`**，只算路径 |
 | `message.h` / `plc_point.h` / `topics.h` | 跨层契约 | 见铁律 8 |
@@ -335,7 +335,7 @@ Windows 侧任何就地改写文本文件的操作，必须显式 `newline='\n'`
 2.   ConfigManager::load        // 不存在则自动写模板；只解析文件，不写日志不建目录
 3.   LogSystem::init            // 建 <程序目录>/data/log、装配 sink/logger（不开线程）
                                 // 返回后 LOG_* 全项目可用
-4.   ThreadManager::setLimit    // 必须早于任何线程启动
+4.   ThreadManager::setMaxCount // 必须早于任何线程启动
 5.   SystemMonitor::init        // 失败只告警；它写日志目录，所以必须排在 3 之后
 6.   安装 SIGINT/SIGTERM
 ```
@@ -421,7 +421,7 @@ common.stop()             // sysmon -> log，让上面每一步的收尾日志�
 **线程**
 - [ ] `grep -rn 'std::thread' src/ include/ | grep -v thread_manager | grep -v 'thread::id'` → 0 行
       （`std::thread::id` 是线程号字段，不算违规；`std::thread t` 这类**创建**才算）
-- [ ] 新增线程走 `ManagedThread::start(name, fn)`，名字唯一
+- [ ] 新增线程走 `Thread::start(name, fn)`，名字唯一
 - [ ] 启动日志有 `线程预算: N 条`，退出日志有 `剩余 0 条`
 
 **数据流**
@@ -455,7 +455,7 @@ common.stop()             // sysmon -> log，让上面每一步的收尾日志�
 | 1 | "mqtt 放在通讯层" | 新开 `comm_layer` 层 | 用户澄清：**只是想把 log 和 config 做一层简单封装**，不是要新层。`comm_layer` 已并入 `presentation` |
 | 2 | "main 里不要这么多" | 抽出 `Runtime` 管 config+log | 用户要求合成**一个**入口的 init/start。`Runtime` 已删，职责并入 `Common` |
 | 3 | "表现出来要有个解析层" | 解析最初和泵混在一起 | 拆出独立 `CommandParser`，只翻译不执行 |
-| 4 | "线程统一到 common" | 各层各自 `std::thread` | 新增 `ThreadManager`，9 处创建点全部迁移 |
+| 4 | "线程统一到 common" | 各层各自 `std::thread` | 新增 `ThreadManager` + `Thread`，9 处创建点全部迁移 |
 | 5 | "业务层不该现场读 PLC" | `viewAllDeviceStatus` 里有兜底 `poll()` | 删兜底；采集线程成为唯一 PLC 读者 |
 | 6 | "值不变不写内存" | 整表 `std::move` 覆盖 | 改逐点 diff，读失败保留旧值 |
 | 7 | "还有哪些参数能配置" | 审计出 3 个死配置 | 接上 MQTT 重连两项；`logStateTransition` 仍待清理 |

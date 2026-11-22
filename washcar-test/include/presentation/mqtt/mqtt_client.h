@@ -14,7 +14,7 @@
 //   3. cleanSession = 1 —— 每次连接都是干净会话，云端重投递由业务层保证
 //
 // 主题约定（见 docs/Flexem_MQTT_协议对接总结.md）:
-//   发布  flexem{sep}{boxNo}{sep}{endpoint}        sep 由 mqtt.topicSeparator 决定，默认 "."
+//   发布  flexem{sep}{boxNo}{sep}{endpoint}        sep 由 mqtt.topicSeparator 决定，默认 "/"
 //   订阅  command / read / reboot 三个 endpoint，
 //         **点号与斜杠两种写法都订阅**（生产抓包是点号，Excel 配置是斜杠）
 //
@@ -74,7 +74,7 @@ private:
 
     struct mosquitto* mosq_{nullptr};
     std::string boxNo_;
-    char separator_{'.'};
+    char separator_{'/'};
     std::vector<std::string> subscribeTopics_;
     std::unordered_map<std::string, std::string> topicToEndpoint_;  // 完整 topic -> endpoint
     MessageHandler handler_;

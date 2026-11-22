@@ -19,23 +19,24 @@
 //   独立 logger 意味着独立队列 + 独立线程 + 独立文件，互不影响；
 //   指标写慢了不会拖累业务日志，反之亦然。
 //
-// 采样内容（每行一条，key=value，取不到的写 na）：
+// 采样内容（每行一条，key=value，取不到的写 na）——只留 8 项，多了现场没人看：
 //   cpu=12.3%          两次采样之间的 CPU 使用率（/proc/stat 差分）
-//   load1/load5/load15 平均负载（/proc/loadavg）
-//   mem_used/mem_total/mem_pct/mem_avail   内存（/proc/meminfo，用 MemAvailable 算已用）
-//   swap_used/swap_total                   交换区
-//   temp=48.5C         SoC 温度（/sys/class/thermal/thermal_zoneN/temp，RK3568 有）
+//   mem=43.2%          运行内存（RAM）占用率（/proc/meminfo，用 MemAvailable 算已用）
+//   temp=48.5C         CPU/SoC 温度（thermal_zoneN，优先取 type 含 cpu/soc 的节点）
 //   freq=1608MHz       CPU 当前频率（cpufreq scaling_cur_freq）
 //   rss=4.2MB          本进程常驻内存（/proc/self/status VmRSS）
 //   threads=12         本进程线程数
-//   disk_free/disk_total/disk_pct          日志所在分区剩余（statvfs）
+//   disk=57.3%         整机存储已用百分比（statvfs，logDir 所在分区）
 //   uptime=18305s      开机时长（/proc/uptime）
+//
+// 已去掉：平均负载（load1/5/15）、交换区（swap）、内存绝对值（used/total/avail）、
+//         磁盘绝对值（free/total）。这些都能从上面 8 项推出来，或者现场根本不用看。
 //
 // 平台：仅 Linux 有真实数据。其他平台写一行 sysmon=unsupported 后不再采样，
 //       保证工程仍能编译（本项目的其他部分本来就依赖 termios，实际只跑 Linux）。
 // =============================================================================
 
-#include "common/thread/thread_manager.h"
+#include "common/thread/thread.h"
 
 #include <atomic>
 #include <memory>
@@ -75,7 +76,7 @@ private:
     void collectAndWrite();
 
     std::shared_ptr<AsyncLogger> logger_;
-    ManagedThread thread_;
+    Thread thread_;
     std::atomic<bool> running_{false};
 
     bool enabled_{false};

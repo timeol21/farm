@@ -35,6 +35,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/main.dir/common/path/program_path.cpp.o.d"
   "CMakeFiles/main.dir/common/sysmon/system_monitor.cpp.o"
   "CMakeFiles/main.dir/common/sysmon/system_monitor.cpp.o.d"
+  "CMakeFiles/main.dir/common/thread/thread.cpp.o"
+  "CMakeFiles/main.dir/common/thread/thread.cpp.o.d"
   "CMakeFiles/main.dir/common/thread/thread_manager.cpp.o"
   "CMakeFiles/main.dir/common/thread/thread_manager.cpp.o.d"
   "CMakeFiles/main.dir/common/time/time.cpp.o"

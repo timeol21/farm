@@ -1,6 +1,6 @@
 #pragma once
 
-#include "common/thread/thread_manager.h"
+#include "common/thread/thread.h"
 
 // 下行泵（属于表现层）：原始队列 -> 解析 -> 业务消息队列。
 //
@@ -46,7 +46,7 @@ private:
     MessageBuffer<BusinessCommand>& biz_;
     const CommandParser& parser_;
 
-    ManagedThread thread_;
+    Thread thread_;
     std::atomic<bool> running_{false};
     int tickMs_{50};
 };

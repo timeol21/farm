@@ -2,7 +2,7 @@ src/CMakeFiles/main.dir/presentation/mqtt/uplink_pump.cpp.o: \
  /home/ztl/program/washcar-test/src/presentation/mqtt/uplink_pump.cpp \
  /usr/include/stdc-predef.h \
  /home/ztl/program/washcar-test/include/presentation/mqtt/uplink_pump.h \
- /home/ztl/program/washcar-test/include/common/thread/thread_manager.h \
+ /home/ztl/program/washcar-test/include/common/thread/thread.h \
  /usr/include/c++/9/functional \
  /usr/include/aarch64-linux-gnu/c++/9/bits/c++config.h \
  /usr/include/aarch64-linux-gnu/c++/9/bits/os_defines.h \
@@ -150,13 +150,9 @@ src/CMakeFiles/main.dir/presentation/mqtt/uplink_pump.cpp.o: \
  /usr/include/c++/9/bits/stl_algo.h \
  /usr/include/c++/9/bits/algorithmfwd.h \
  /usr/include/c++/9/bits/stl_heap.h /usr/include/c++/9/bits/stl_tempbuf.h \
- /usr/include/c++/9/bits/uniform_int_dist.h /usr/include/c++/9/mutex \
+ /usr/include/c++/9/bits/uniform_int_dist.h /usr/include/c++/9/thread \
  /usr/include/c++/9/chrono /usr/include/c++/9/ratio \
  /usr/include/c++/9/ctime /usr/include/c++/9/bits/parse_numbers.h \
- /usr/include/c++/9/system_error \
- /usr/include/aarch64-linux-gnu/c++/9/bits/error_constants.h \
- /usr/include/c++/9/bits/std_mutex.h \
- /usr/include/c++/9/bits/unique_lock.h /usr/include/c++/9/thread \
  /usr/include/c++/9/memory /usr/include/c++/9/bits/stl_raw_storage_iter.h \
  /usr/include/c++/9/ext/concurrence.h \
  /usr/include/c++/9/bits/unique_ptr.h \
@@ -173,7 +169,11 @@ src/CMakeFiles/main.dir/presentation/mqtt/uplink_pump.cpp.o: \
  /home/ztl/program/washcar-test/include/common/config/config_object.h \
  /usr/include/c++/9/map /usr/include/c++/9/bits/stl_tree.h \
  /usr/include/c++/9/bits/stl_map.h /usr/include/c++/9/bits/stl_multimap.h \
- /usr/include/c++/9/atomic \
+ /usr/include/c++/9/atomic /usr/include/c++/9/mutex \
+ /usr/include/c++/9/system_error \
+ /usr/include/aarch64-linux-gnu/c++/9/bits/error_constants.h \
+ /usr/include/c++/9/bits/std_mutex.h \
+ /usr/include/c++/9/bits/unique_lock.h \
  /home/ztl/program/washcar-test/include/common/buffer/uplink_buffer.h \
  /home/ztl/program/washcar-test/include/common/message.h \
  /usr/include/nlohmann/json.hpp /usr/include/c++/9/algorithm \

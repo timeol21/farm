@@ -562,6 +562,30 @@ common/sysmon/system_monitor.cpp.s:
 	cd /home/ztl/program/washcar-test/build-box && $(MAKE) $(MAKESILENT) -f src/CMakeFiles/main.dir/build.make src/CMakeFiles/main.dir/common/sysmon/system_monitor.cpp.s
 .PHONY : common/sysmon/system_monitor.cpp.s
 
+common/thread/thread.o: common/thread/thread.cpp.o
+.PHONY : common/thread/thread.o
+
+# target to build an object file
+common/thread/thread.cpp.o:
+	cd /home/ztl/program/washcar-test/build-box && $(MAKE) $(MAKESILENT) -f src/CMakeFiles/main.dir/build.make src/CMakeFiles/main.dir/common/thread/thread.cpp.o
+.PHONY : common/thread/thread.cpp.o
+
+common/thread/thread.i: common/thread/thread.cpp.i
+.PHONY : common/thread/thread.i
+
+# target to preprocess a source file
+common/thread/thread.cpp.i:
+	cd /home/ztl/program/washcar-test/build-box && $(MAKE) $(MAKESILENT) -f src/CMakeFiles/main.dir/build.make src/CMakeFiles/main.dir/common/thread/thread.cpp.i
+.PHONY : common/thread/thread.cpp.i
+
+common/thread/thread.s: common/thread/thread.cpp.s
+.PHONY : common/thread/thread.s
+
+# target to generate assembly for a file
+common/thread/thread.cpp.s:
+	cd /home/ztl/program/washcar-test/build-box && $(MAKE) $(MAKESILENT) -f src/CMakeFiles/main.dir/build.make src/CMakeFiles/main.dir/common/thread/thread.cpp.s
+.PHONY : common/thread/thread.cpp.s
+
 common/thread/thread_manager.o: common/thread/thread_manager.cpp.o
 .PHONY : common/thread/thread_manager.o
 
@@ -1009,6 +1033,9 @@ help:
 	@echo "... common/sysmon/system_monitor.o"
 	@echo "... common/sysmon/system_monitor.i"
 	@echo "... common/sysmon/system_monitor.s"
+	@echo "... common/thread/thread.o"
+	@echo "... common/thread/thread.i"
+	@echo "... common/thread/thread.s"
 	@echo "... common/thread/thread_manager.o"
 	@echo "... common/thread/thread_manager.i"
 	@echo "... common/thread/thread_manager.s"

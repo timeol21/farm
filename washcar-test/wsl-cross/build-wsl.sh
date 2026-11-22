@@ -9,7 +9,7 @@
 #   bash wsl-cross/build-wsl.sh clean        # 删除 build-wsl
 #
 # 环境变量：
-#   JOBS=4              并行编译数（默认 4）
+#   JOBS=3              并行编译数（默认 3，与盒子端一致）
 #   BUILD_TYPE=Debug    CMake 构建类型（默认 Debug）
 #   BUILD_TARGETS=main  只编指定 target（默认 main）
 #   BUILD_DIR=<path>    构建目录（默认 本项目/build-wsl，见下）
@@ -29,7 +29,7 @@ PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 # 项目 .gitignore 里已排除 /build-wsl/, 不会污染仓库。
 #
 # 代价: 源码和构建目录都在 /mnt/e (9p 协议) 上, 比放 WSL 原生盘慢一些。
-# 实测(JOBS=4, 68 个编译单元, ccache 已热):
+# 实测(JOBS=3, 68 个编译单元, ccache 已热):
 #   无改动空跑 0.54s (原生盘 0.19s) / 改单个 .cpp 12.3s (原生盘 3.7s) / 全量 72.5s (原生盘 64s)
 # 绝对时间可以接受。若某次临时需要更快: BUILD_DIR=$HOME/tmp-build bash wsl-cross/build-wsl.sh
 BUILD_DIR="${BUILD_DIR:-${PROJECT_ROOT}/build-wsl}"
@@ -41,7 +41,7 @@ BUILD_DIR="${BUILD_DIR:-${PROJECT_ROOT}/build-wsl}"
 DEPLOY_DIR="${DEPLOY_DIR:-${PROJECT_ROOT}/deployed}"
 
 TOOLCHAIN="${SCRIPT_DIR}/toolchain-aarch64-wsl.cmake"
-JOBS="${JOBS:-4}"
+JOBS="${JOBS:-3}"
 BUILD_TYPE="${BUILD_TYPE:-Debug}"
 ACTION="${1:-build}"
 

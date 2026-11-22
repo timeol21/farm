@@ -249,7 +249,7 @@ BusinessLayer::replySuccess    upBuffer.push({COMMAND_REPLY, {"message":"success
 |---|---|---|---|
 | `commandreply` | 命令成功后立即 | `BusinessLayer::replySuccess` | `{"message":"success","time":<int>}` |
 | `monitor` | ①洗车中每 500ms ②点位变化每 3s | 洗车监控线程 / `executeValueChangeTask` | 平铺点位 + `boxNo` + `time` |
-| `pushalarm` | 故障扫描每 3s；每日物料到点 | `executeFaultReportTask` / `executeDailyReportTask` | 平铺故障点（+`faultName`）+ `boxNo` + `time` |
+| `pushalarm` | 故障扫描每 3s；每日物料到点 | `executeFaultReportTask` / `executeDailyReportTask` | **只含处于故障态的点**（位=1、故障码=`fault` 原值）+ `boxNo` + `time`；全部正常时不发 |
 | `readdata` | 收到 `read` 后 | `BusinessLayer::handleRead` | 平铺点位 + `boxNo` + `time` |
 
 ```
@@ -379,7 +379,7 @@ dataLayer.stop()      → 采集线程停
   "heartbeatSec": 30,
   "reconnectBaseSec": 2,
   "reconnectMaxRetry": 5,
-  "topicSeparator": ".",     // "." 生产抓包格式 | "/" Excel 配置写法
+  "topicSeparator": "/",     // "/" 生产/盒子默认 | "." 测试环境抓包格式
   "rebootEnabled": false     // false = reboot 只记录；true = 触发 SIGTERM 优雅退出
 }
 ```
@@ -439,7 +439,7 @@ dataLayer.stop()      → 采集线程停
 
 | 想做什么 | 改哪里 |
 |---|---|
-| 让上报改走斜杠 | `config.json` 里 `mqtt.topicSeparator` 改 `"/"`，重启 |
+| 让上报改走点号（测试环境） | `config.json` 里 `mqtt.topicSeparator` 改 `"."`，重启 |
 | 加一个上行 endpoint | `common/message.h` 的 `ReportKind` 加一项 → `presentation/endpoint_map.h` 加一行映射 → 业务侧 `sendReport(新kind, payload)` |
 | 加一个下行 endpoint | `src/presentation/mqtt_client.cpp` 的 `kSubscribeEndpoints` 加一项（`common/topics.h` 加宏）→ `CommandParser::parse` 加分支（`endpoint` 字符串判断） |
 | 加一条命令 | `presentation/command_types.h` 加 `CommandType` → `command_parser.cpp::classifyCommand` 加字段判断 → `business_layer.cpp::dispatch` 加 `case` → 服务接口/子类实现 → 点位表 `services` 加写点位 |

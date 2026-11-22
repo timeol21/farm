@@ -264,7 +264,7 @@ src/CMakeFiles/main.dir/main.cpp.o: \
  /usr/include/nlohmann/detail/conversions/to_chars.hpp \
  /usr/include/nlohmann/detail/macro_unscope.hpp \
  /usr/include/nlohmann/thirdparty/hedley/hedley_undef.hpp \
- /home/ztl/program/washcar-test/include/common/thread/thread_manager.h \
+ /home/ztl/program/washcar-test/include/common/thread/thread.h \
  /usr/include/c++/9/thread \
  /home/ztl/program/washcar-test/include/business_layer/washcar/washcar_service.h \
  /home/ztl/program/washcar-test/include/business_layer/washcar/washcar_operation.h \

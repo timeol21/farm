@@ -3,6 +3,7 @@
 #include "business_layer/report/report_scheduler.h"
 #include "business_layer/washcar/washcar_service.h"
 #include "common/config/config_manager.h"
+#include "common/config/point.h"
 #include "common/log/log_manager.h"
 #include "common/time/time.h"
 #include "data_layer/idevice_service.h"
@@ -129,20 +130,40 @@ void BusinessLayer::replySuccess() {
 
 void BusinessLayer::handleRead(const BusinessCommand& cmd) {
     const auto result = service_->readPoints(cmd.points);
-    if (result.getCode() != ErrorCode::Code::SUCCESS) {
-        // 采不到就静默，与"只有成功才回执"的约定一致
-        LOG_ERROR("[Business] readPoints failed: " + result.getMessage() + ", no readdata sent");
-        return;
-    }
+    const bool readOk = (result.getCode() == ErrorCode::Code::SUCCESS);
 
+    // readdata 的约定：**请求里出现的每个点位都必须出现在响应里**，一个都不能少。
+    //   · 缓存里有这个点 → 填实际值
+    //   · 缓存里没有（没采集 / PLC 断线 / 超出点位表）→ 填 null
+    // 用 null 而不是 0，是为了让云端能区分"读不到"和"值确实是 0"。
+    // 顺序按收到请求的顺序走，便于和下发报文逐字段对照。
     nlohmann::json msg = nlohmann::json::object();
-    for (const auto& [key, value] : result.getStatus()) {
-        msg[key] = value;
+    std::size_t got = 0;
+    for (const auto& raw : cmd.points) {
+        const auto parsed = washcar::cfg::parsePoint(raw);
+        if (parsed.type == '?') {
+            continue;   // 不是软元件名，忽略（解析层已过滤，这里再兜一层）
+        }
+        const std::string key = washcar::cfg::formatPoint(parsed);
+        const auto it = result.getStatus().find(key);
+        if (it != result.getStatus().end()) {
+            msg[key] = it->second;
+            ++got;
+        } else {
+            msg[key] = nullptr;
+        }
     }
     msg["boxNo"] = boxNo_;
     msg["time"] = washcar::timeutil::nowSeconds();
 
-    LOG_INFO("[Business] readdata ready, pointCount=" + std::to_string(result.getStatus().size()));
+    if (!readOk) {
+        // 采样失败也照发：一条 read 必有一条 readdata，云端靠超时判断盒子异常
+        LOG_WARNING("[Business] readPoints 失败(" + result.getMessage()
+                    + ")，仍发 readdata，全部点位填 null");
+    }
+    LOG_INFO("[Business] readdata ready, requested=" + std::to_string(cmd.points.size())
+             + ", got=" + std::to_string(got)
+             + ", null=" + std::to_string(msg.size() - got - 2));   // 减去 boxNo / time
     if (sink_ != nullptr) {
         sink_->push(Report{ReportKind::READDATA, msg.dump()});
     }

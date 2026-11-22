@@ -262,8 +262,11 @@ void WashCarServiceBase::executeValueChangeTask() {
                      + std::to_string(pointObj.size()));
             sendReport(ReportKind::MONITOR, msg.dump());
         }
-        deviceService.clearChanged(plcIds);
     }
+
+    // 清变化标记要放在 if 外面：本轮变动的点里可能有非属性类（事件/本地判定用），
+    // 它们不产生 monitor 报文，但同样要销账，否则 getChanged 每轮都会把它们再交回来。
+    deviceService.clearChanged(plcIds);
 }
 
 void WashCarServiceBase::sendReport(ReportKind kind, const std::string& payload) {

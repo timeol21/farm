@@ -531,10 +531,24 @@ src/CMakeFiles/main.dir/common/sysmon/system_monitor.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/main.dir/common/sysmon/system_monitor.cpp.s"
 	cd /home/ztl/program/washcar-test/build-box/src && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ztl/program/washcar-test/src/common/sysmon/system_monitor.cpp -o CMakeFiles/main.dir/common/sysmon/system_monitor.cpp.s
 
+src/CMakeFiles/main.dir/common/thread/thread.cpp.o: src/CMakeFiles/main.dir/flags.make
+src/CMakeFiles/main.dir/common/thread/thread.cpp.o: /home/ztl/program/washcar-test/src/common/thread/thread.cpp
+src/CMakeFiles/main.dir/common/thread/thread.cpp.o: src/CMakeFiles/main.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/ztl/program/washcar-test/build-box/CMakeFiles --progress-num=$(CMAKE_PROGRESS_34) "Building CXX object src/CMakeFiles/main.dir/common/thread/thread.cpp.o"
+	cd /home/ztl/program/washcar-test/build-box/src && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/CMakeFiles/main.dir/common/thread/thread.cpp.o -MF CMakeFiles/main.dir/common/thread/thread.cpp.o.d -o CMakeFiles/main.dir/common/thread/thread.cpp.o -c /home/ztl/program/washcar-test/src/common/thread/thread.cpp
+
+src/CMakeFiles/main.dir/common/thread/thread.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/main.dir/common/thread/thread.cpp.i"
+	cd /home/ztl/program/washcar-test/build-box/src && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ztl/program/washcar-test/src/common/thread/thread.cpp > CMakeFiles/main.dir/common/thread/thread.cpp.i
+
+src/CMakeFiles/main.dir/common/thread/thread.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/main.dir/common/thread/thread.cpp.s"
+	cd /home/ztl/program/washcar-test/build-box/src && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ztl/program/washcar-test/src/common/thread/thread.cpp -o CMakeFiles/main.dir/common/thread/thread.cpp.s
+
 src/CMakeFiles/main.dir/common/thread/thread_manager.cpp.o: src/CMakeFiles/main.dir/flags.make
 src/CMakeFiles/main.dir/common/thread/thread_manager.cpp.o: /home/ztl/program/washcar-test/src/common/thread/thread_manager.cpp
 src/CMakeFiles/main.dir/common/thread/thread_manager.cpp.o: src/CMakeFiles/main.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/ztl/program/washcar-test/build-box/CMakeFiles --progress-num=$(CMAKE_PROGRESS_34) "Building CXX object src/CMakeFiles/main.dir/common/thread/thread_manager.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/ztl/program/washcar-test/build-box/CMakeFiles --progress-num=$(CMAKE_PROGRESS_35) "Building CXX object src/CMakeFiles/main.dir/common/thread/thread_manager.cpp.o"
 	cd /home/ztl/program/washcar-test/build-box/src && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/CMakeFiles/main.dir/common/thread/thread_manager.cpp.o -MF CMakeFiles/main.dir/common/thread/thread_manager.cpp.o.d -o CMakeFiles/main.dir/common/thread/thread_manager.cpp.o -c /home/ztl/program/washcar-test/src/common/thread/thread_manager.cpp
 
 src/CMakeFiles/main.dir/common/thread/thread_manager.cpp.i: cmake_force
@@ -580,6 +594,7 @@ main_OBJECTS = \
 "CMakeFiles/main.dir/common/log/log_manager.cpp.o" \
 "CMakeFiles/main.dir/common/log/log_system.cpp.o" \
 "CMakeFiles/main.dir/common/sysmon/system_monitor.cpp.o" \
+"CMakeFiles/main.dir/common/thread/thread.cpp.o" \
 "CMakeFiles/main.dir/common/thread/thread_manager.cpp.o"
 
 # External object files for target main
@@ -618,11 +633,12 @@ src/main: src/CMakeFiles/main.dir/common/log/log_queue.cpp.o
 src/main: src/CMakeFiles/main.dir/common/log/log_manager.cpp.o
 src/main: src/CMakeFiles/main.dir/common/log/log_system.cpp.o
 src/main: src/CMakeFiles/main.dir/common/sysmon/system_monitor.cpp.o
+src/main: src/CMakeFiles/main.dir/common/thread/thread.cpp.o
 src/main: src/CMakeFiles/main.dir/common/thread/thread_manager.cpp.o
 src/main: src/CMakeFiles/main.dir/build.make
 src/main: third_party-libs/libmosquitto.so
 src/main: src/CMakeFiles/main.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/ztl/program/washcar-test/build-box/CMakeFiles --progress-num=$(CMAKE_PROGRESS_35) "Linking CXX executable main"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/ztl/program/washcar-test/build-box/CMakeFiles --progress-num=$(CMAKE_PROGRESS_36) "Linking CXX executable main"
 	cd /home/ztl/program/washcar-test/build-box/src && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/main.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

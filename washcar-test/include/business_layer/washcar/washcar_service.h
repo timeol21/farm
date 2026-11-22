@@ -1,6 +1,6 @@
 #pragma once
 
-#include "common/thread/thread_manager.h"
+#include "common/thread/thread.h"
 
 // 洗车业务接口与公共实现。
 //
@@ -134,7 +134,7 @@ protected:
     json m_lastValueChangeReport;
 
     WashCarOperation m_monitorOperation;
-    ManagedThread m_monitorThread;
+    Thread m_monitorThread;
     std::atomic<bool> m_monitorStopFlag{false};
 
     WashCarOperationResult m_currentStatus;

@@ -324,13 +324,20 @@ bool HaiTianStateMachine::checkStart(const PlcPointValues& points, WashCarComman
 }
 
 nlohmann::json HaiTianStateMachine::buildFaultReport(const PlcPointValues& points) const {
-    // 海天稠密:事件类点位全带值,故障恢复时对应点位变 0,云端据此清故障
+    // 海天稀疏:只把"当前处于故障态"的点放进报文，正常点一个都不出现。
+    //   判定标准：值 != signal.normalValue（waterLow 的正常值是 1，其余默认 0）
+    //   读不到的点跳过 —— 不拿"读失败"当"有故障"，也不当"无故障"上报。
+    //   D 字量（fault = D28 故障码）带原始数值，位量统一带 1，与协议示例 {"X44":1} 一致。
     nlohmann::json report = nlohmann::json::object();
     for (const auto& signal : pointTable_.signals) {
         if (signal.report != SignalReport::REPORT_EVENT) continue;
+
         int value = 0;
-        readPoint(points, signal.point, value);
-        report[cloudKey(signal.name)] = value;
+        if (!readPoint(points, signal.point, value)) continue;
+        if (value == signal.normalValue) continue;   // 正常 → 不上报
+
+        const bool isWord = !signal.point.empty() && signal.point[0] == 'D';
+        report[cloudKey(signal.name)] = isWord ? value : 1;
     }
     return report;
 }

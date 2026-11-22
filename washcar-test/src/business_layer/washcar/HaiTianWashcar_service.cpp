@@ -625,10 +625,20 @@ void HaiTianWashCarService::executeFaultReportTask() {
     if (fxList.empty()) return;
 
     const auto& fx = fxList;
-    // 故障报文由状态机组(海天稠密:事件类点位全带,读不到的按 0)
+    // 故障报文由状态机组(海天稀疏:只带处于故障态的点)
     json msg = m_stateMachine->buildFaultReport(fx);
 
-    // 状态没变不发;变了才发并记下,等下次变化
+    // 没有故障就不发；但要把"上次报文"基准清空。
+    // 不清的话，同一个故障第二次发生时 msg 会和残留的基准相等，被下面的去重吞掉。
+    if (msg.empty()) {
+        if (!m_lastFaultReport.empty()) {
+            LOG_INFO("[HaiTianWashCarService] 故障已全部恢复, 不发 pushalarm");
+            m_lastFaultReport = json::object();
+        }
+        return;
+    }
+
+    // 故障集合没变不发;变了才发并记下,等下次变化
     if (msg == m_lastFaultReport) return;
     m_lastFaultReport = msg;
 

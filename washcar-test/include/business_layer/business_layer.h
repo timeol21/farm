@@ -15,7 +15,7 @@
 
 #include "common/buffer/message_buffer.h"
 #include "common/message.h"
-#include "common/thread/thread_manager.h"
+#include "common/thread/thread.h"
 #include "business_layer/washcar/washcar_service.h"
 #include "common/message.h"
 
@@ -67,7 +67,7 @@ private:
     void dispatchLoop();
 
     MessageBuffer<BusinessCommand>* bizQueue_{nullptr};
-    ManagedThread dispatchThread_;
+    Thread dispatchThread_;
     std::atomic<bool> running_{false};
 
     IReportSink* sink_{nullptr};

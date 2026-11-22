@@ -8,7 +8,7 @@
 #   bash build-on-box.sh clean       删掉 build-box/ 和 deployed/ 重新来
 #
 # 可用环境变量:
-#   JOBS=4                  并行编译数（默认 2，盒子内存紧张；4G 以上可调 4）
+#   JOBS=3                  并行编译数（默认 3，盒子内存紧张，别开太大）
 #   BUILD_DIR=<自定义>      构建目录（默认 <项目>/build-box）
 #   RUN_DIR=<自定义>        运行目录（默认 <项目>/deployed）
 #

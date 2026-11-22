@@ -64,7 +64,7 @@ void Common::applyThreadBudget() {
     if (budget <= 0) {
         budget = 16;
     }
-    ThreadManager::instance().setLimit(budget);
+    ThreadManager::instance().setMaxCount(budget);
     std::cout << ">>> 线程预算: " << budget << " 条" << std::endl;
 }
 
@@ -150,8 +150,8 @@ void Common::stop() {
     LogSystem::instance().stop();   // 内部 join 线程并写完队列剩余消息
 
     // 走到这里所有线程都该已 join。留一条汇总，方便确认"没有线程泄漏"。
-    std::cout << ">>> 线程已全部回收, 剩余 " << ThreadManager::instance().count()
-              << " 条, 累计拒绝 " << ThreadManager::instance().rejectedCount() << " 次" << std::endl;
+    std::cout << ">>> 线程已全部回收, 剩余 " << ThreadManager::instance().liveCount()
+              << " 条, 累计拒绝 " << ThreadManager::instance().rejectCount() << " 次" << std::endl;
     started_ = false;
 }
 

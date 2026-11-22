@@ -1,6 +1,6 @@
 #pragma once
 
-#include "common/thread/thread_manager.h"
+#include "common/thread/thread.h"
 
 // 业务层的上报调度器。
 //
@@ -34,7 +34,7 @@ private:
 
     IWashCarService& service_;
 
-    ManagedThread thread_;
+    Thread thread_;
     std::atomic<bool> running_{false};
 
     // 启动时从 ConfigManager 固化一份，避免每轮都读配置

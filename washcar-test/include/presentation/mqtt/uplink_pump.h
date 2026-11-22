@@ -1,6 +1,6 @@
 #pragma once
 
-#include "common/thread/thread_manager.h"
+#include "common/thread/thread.h"
 
 // 上行泵：按固定节拍从上行队列取报文，按类别选 endpoint 发布。
 //
@@ -31,7 +31,7 @@ private:
     UplinkBuffer& buffer_;
     MqttClient& mqtt_;
 
-    ManagedThread thread_;
+    Thread thread_;
     std::atomic<bool> running_{false};
     int tickMs_{50};
 };

@@ -285,7 +285,7 @@ cd /home/ztl/program/washcar-test/deployed
 | 文件 | 内容 | 写入节奏 | 谁负责 |
 |---|---|---|---|
 | `log_YYYY-MM-DD.txt` | 业务日志：启动、命令、PLC 读写失败、状态机判定 | 有事件才写，闲时是空的 | `LogSystem`（logger `work`） |
-| `sys_YYYY-MM-DD.txt` | 盒子自身指标：CPU / 内存 / 温度 / 磁盘 / 自身占用 | **固定节拍**，默认每 5 秒一行 | `SystemMonitor`（logger `sysmon`） |
+| `sys_YYYY-MM-DD.txt` | 盒子自身指标：CPU / 内存占用率 / 温度 / 频率 / 自身占用 / 存储 | **固定节拍**，默认每 5 秒一行 | `SystemMonitor`（logger `sysmon`） |
 
 ```bash
 tail -f data/log/sys_$(date +%F).txt     # 现场实时看盒子负载
@@ -294,18 +294,17 @@ tail -f data/log/sys_$(date +%F).txt     # 现场实时看盒子负载
 指标文件长这样（第一行是字段说明，只在文件新建时写一次）：
 
 ```
-[2026-11-01 16:17:56] # sysmon: cpu=CPU使用率 load1/5/15=平均负载 ...
-[2026-11-01 16:17:58] cpu=8.5% load1=0.9 load5=0.5 load15=0.2 mem_used=693MB mem_total=15877MB mem_pct=4.4% mem_avail=15184MB swap_used=0MB swap_total=4096MB temp=na freq=na rss=7.1MB threads=4 disk_free=974922.2GB disk_total=1031018.4GB disk_used_pct=5.4% uptime=97s
+[2026-11-01 16:17:56] # sysmon: cpu=CPU使用率 mem=内存(RAM)占用率 temp=CPU/SoC温度 ...
+[2026-11-01 16:17:58] cpu=8.5% mem=4.4% temp=na freq=na rss=7.1MB threads=4 disk=5.4% uptime=97s
 ```
 
 | 字段 | 达标线 | 异常说明什么 |
 |---|---|---|
 | `cpu` | 长期 < 60% | 持续 80%+ 说明有死循环或线程自旋 |
-| `load1` | 单核 < 1.0 | 长期超标 = 处理不过来 |
-| `mem_used` | **平稳波动** | 单调上涨不回落 = 内存泄漏 |
-| `temp` | < 75℃ | 过 80℃ 会触发降频，表现是"越跑越卡" |
+| `mem` | **平稳波动** | 占用率单调上涨不回落 = 内存泄漏 |
+| `temp` | < 75℃ | CPU/SoC 温度，过 80℃ 会触发降频，表现是"越跑越卡" |
 | `threads` | **恒定** | 持续上涨 = 线程泄漏（本项目的线程数应固定） |
-| `disk_free` | > 500MB | 写满后日志和配置全部失效，是"跑几天就挂"的头号原因 |
+| `disk` | < 85% | 整机存储写满后日志和配置全部失效，是"跑几天就挂"的头号原因 |
 | `na` | — | 该平台取不到（如 WSL 没有 thermal zone / cpufreq） |
 
 两类文件都按 `box.logKeepDays`（默认 7 天）清理，各删各的前缀，互不影响。
@@ -314,7 +313,7 @@ tail -f data/log/sys_$(date +%F).txt     # 现场实时看盒子负载
 ## 9. MQTT 协议
 
 topic 前缀：`flexem{sep}{boxNo}{sep}{endpoint}`，`sep` 由 `mqtt.topicSeparator` 决定，
-**默认 `.`（生产抓包格式）**；改成 `"/"` 即为 Excel 配置写法。
+**默认 `/`（生产/盒子）**；测试环境要抓包时改成 `"."`。
 
 **订阅**（点号与斜杠两种写法都订阅，共 6 条）：
 `command`、`read`、`reboot`
@@ -375,7 +374,7 @@ MQTT 收包 → 下行队列(256) → DownlinkPump(50ms) → CommandParser → B
 | `plcEnabled=false` 调试路径 | ✅ 不注册 PLC 也能起（`[DataLayer] plcEnabled=false, no PLC registered`） |
 | 采集周期读配置 | ✅ 配 700 时横幅打 `采集周期 700ms (来自 config.json 的 machine 段)`；删掉 machine 段后打 `1000ms (来自内置默认表)` |
 | **缓存只写变化值** | ✅ mock PLC 23 项断言全通过：5 轮值不变 → 读 15 次、写 0 次；改 1 点 → 只写 1 点；读失败 → 保留旧值；业务读快照 100 次 → PLC 读 0 次 |
-| **线程统一管理** | ✅ 启动打 `线程预算: 16 条`；退出打 `线程已全部回收, 剩余 0 条`；8 条线程全部有名字；任一循环抛异常只死该线程（`ManagedThread` 内 try/catch） |
+| **线程统一管理** | ✅ 启动打 `线程预算: 16 条`；退出打 `线程已全部回收, 剩余 0 条`；8 条线程全部有名字；任一循环抛异常只死该线程（`Thread` 内 try/catch） |
 | **下行两段队列** | ✅ 假 broker 发 `{"Manual start":1}` → `rawBuffer` → 解析 → `bizBuffer` → 分派线程 → `startWashCar rejected: no PLC`（链路每一段都有对应日志） |
 | **盒子状态监控** | ✅ 实跑 12s 写入 6 行；`cpu` 随负载从 0% 变 8.5%；`uptime` 与 `/proc/uptime` 一致；文件新建时写一次字段说明、重启不重复；`enabled=false` 不建文件；`intervalMs=100` 被夹到 1000 |
 | **指标与业务日志分离** | ✅ `sys_*.txt` 有 10 行指标、`log_*.txt` 里 `cpu=` 命中 0 次 |

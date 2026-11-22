@@ -63,7 +63,9 @@ bool MqttClient::start(const washcar::cfg::MqttConfig& cfg, const std::string& b
     handler_ = std::move(handler);
 
     // 分隔符只认 "." 和 "/"；非法值回落到生产抓包格式 "."
-    separator_ = (cfg.topicSeparator == "/") ? '/' : '.';
+    // 默认走 "/"（生产/盒子）；测试环境把 mqtt.topicSeparator 改成 "."
+    // 其它非法值一律回落到默认 "/"，不做静默降级到点号
+    separator_ = (cfg.topicSeparator == ".") ? '.' : '/';
 
     // 每个 endpoint 同时订阅点号与斜杠两种写法：
     //   生产抓包  flexem.123456.command

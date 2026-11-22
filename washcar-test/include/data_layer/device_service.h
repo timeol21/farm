@@ -26,7 +26,7 @@
 
 #include "common/config/config_object.h"
 #include "common/plc_point.h"
-#include "common/thread/thread_manager.h"
+#include "common/thread/thread.h"
 #include "data_layer/fx_plc/fx_plc_instance_set.h"
 #include "data_layer/idevice_service.h"
 
@@ -103,7 +103,7 @@ private:
     mutable std::mutex keyStateMutex_;
     std::unordered_map<std::string, PlcPointValues> keyStateBaseline_;
 
-    ManagedThread thread_;
+    Thread thread_;
     std::atomic<bool> running_{false};
     int intervalMs_{500};
 };

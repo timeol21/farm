@@ -16,7 +16,7 @@
     "reconnectBaseSec": 2,
     "reconnectMaxRetry": 5,
     "rebootEnabled": false,
-    "topicSeparator": ".",
+    "topicSeparator": "/",
     "username": "admin"
   },
   "plcSerial": {

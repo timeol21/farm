@@ -293,7 +293,7 @@ src/CMakeFiles/main.dir/common/config/config_manager.cpp.o: \
  /usr/include/c++/9/bits/fs_fwd.h /usr/include/c++/9/bits/fs_path.h \
  /usr/include/c++/9/codecvt /usr/include/c++/9/bits/fs_dir.h \
  /usr/include/c++/9/bits/fs_ops.h \
- /home/ztl/program/washcar-test/include/common/thread/thread_manager.h \
+ /home/ztl/program/washcar-test/include/common/thread/thread.h \
  /usr/include/c++/9/set /usr/include/c++/9/bits/stl_set.h \
  /usr/include/c++/9/bits/stl_multiset.h /usr/include/c++/9/unordered_set \
  /usr/include/c++/9/bits/unordered_set.h

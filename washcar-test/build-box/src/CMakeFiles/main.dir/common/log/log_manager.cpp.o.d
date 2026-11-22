@@ -200,7 +200,7 @@ src/CMakeFiles/main.dir/common/log/log_manager.cpp.o: \
  /usr/include/c++/9/bits/fs_fwd.h /usr/include/c++/9/bits/fs_path.h \
  /usr/include/c++/9/codecvt /usr/include/c++/9/bits/fs_dir.h \
  /usr/include/c++/9/bits/fs_ops.h \
- /home/ztl/program/washcar-test/include/common/thread/thread_manager.h \
+ /home/ztl/program/washcar-test/include/common/thread/thread.h \
  /usr/include/c++/9/functional /usr/include/c++/9/bits/std_function.h \
  /usr/include/c++/9/bits/stl_algo.h \
  /usr/include/c++/9/bits/algorithmfwd.h \

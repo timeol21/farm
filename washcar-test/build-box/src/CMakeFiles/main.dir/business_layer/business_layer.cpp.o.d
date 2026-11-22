@@ -265,7 +265,7 @@ src/CMakeFiles/main.dir/business_layer/business_layer.cpp.o: \
  /usr/include/nlohmann/detail/conversions/to_chars.hpp \
  /usr/include/nlohmann/detail/macro_unscope.hpp \
  /usr/include/nlohmann/thirdparty/hedley/hedley_undef.hpp \
- /home/ztl/program/washcar-test/include/common/thread/thread_manager.h \
+ /home/ztl/program/washcar-test/include/common/thread/thread.h \
  /usr/include/c++/9/thread \
  /home/ztl/program/washcar-test/include/business_layer/washcar/washcar_service.h \
  /home/ztl/program/washcar-test/include/business_layer/washcar/washcar_operation.h \
@@ -278,6 +278,7 @@ src/CMakeFiles/main.dir/business_layer/business_layer.cpp.o: \
  /home/ztl/program/washcar-test/include/data_layer/idevice_service.h \
  /usr/include/c++/9/atomic \
  /home/ztl/program/washcar-test/include/business_layer/report/report_scheduler.h \
+ /home/ztl/program/washcar-test/include/common/config/point.h \
  /home/ztl/program/washcar-test/include/common/log/log_manager.h \
  /usr/include/c++/9/shared_mutex \
  /home/ztl/program/washcar-test/include/common/log/log.h \

@@ -294,7 +294,7 @@ src/CMakeFiles/main.dir/presentation/presentation_layer.cpp.o: \
  /usr/include/c++/9/bits/fs_fwd.h /usr/include/c++/9/bits/fs_path.h \
  /usr/include/c++/9/codecvt /usr/include/c++/9/bits/fs_dir.h \
  /usr/include/c++/9/bits/fs_ops.h \
- /home/ztl/program/washcar-test/include/common/thread/thread_manager.h \
+ /home/ztl/program/washcar-test/include/common/thread/thread.h \
  /home/ztl/program/washcar-test/include/common/time/time.h \
  /home/ztl/program/washcar-test/include/presentation/protocol/command_parser.h \
  /home/ztl/program/washcar-test/include/presentation/mqtt/downlink_pump.h \

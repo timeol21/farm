@@ -1,0 +1,34 @@
+监控模式启动: 把图片放入 /home/ztl/program/YIJIU/input , 结果出现在 /home/ztl/program/YIJIU/output
+W rknn-toolkit-lite2 version: 2.3.2
+W Query dynamic range failed. Ret code: RKNN_ERR_MODEL_INVALID. (If it is a static shape RKNN model, please ignore the above warning message.)
+W rknn-toolkit-lite2 version: 2.3.2
+W Query dynamic range failed. Ret code: RKNN_ERR_MODEL_INVALID. (If it is a static shape RKNN model, please ignore the above warning message.)
+模型加载完成, 开始监控...
+---- 处理: test01.jpg (15:56:08) ----
+车牌1: 粤DU4356 | 颜色: 绿色 | 置信度: 0.998 | 框: (958,365,1018,391)
+车牌2: 豫B2V9L7 | 颜色: 蓝色 | 置信度: 0.941 | 框: (242,506,302,574)
+---- 处理: c.jpg (16:14:57) ----
+车牌1: 川35R1 | 颜色: 蓝色 | 置信度: 0.895 | 框: (952,723,1100,832)
+---- 处理: b5f4f15ba60342837adf57f68243145a.jpg (16:17:51) ----
+车牌1: 桂6BJ8F60 | 颜色: 蓝色 | 置信度: 0.846 | 框: (517,420,586,459)
+---- 处理: b5f4f15ba60342837adf57f68243145a.jpg (16:18:14) ----
+车牌1: 桂6BJ8F60 | 颜色: 蓝色 | 置信度: 0.846 | 框: (517,420,586,459)
+---- 处理: a.jpg (16:18:55) ----
+监控模式启动(rec=int8): 把图片放入 /home/ztl/program/YIJIU/input , 结果出现在 /home/ztl/program/YIJIU/output
+W rknn-toolkit-lite2 version: 2.3.2
+W Query dynamic range failed. Ret code: RKNN_ERR_MODEL_INVALID. (If it is a static shape RKNN model, please ignore the above warning message.)
+W rknn-toolkit-lite2 version: 2.3.2
+W Query dynamic range failed. Ret code: RKNN_ERR_MODEL_INVALID. (If it is a static shape RKNN model, please ignore the above warning message.)
+模型加载完成, 开始监控...
+监控模式启动(rec=int8): 把图片放入 /home/ztl/program/YIJIU/input , 结果出现在 /home/ztl/program/YIJIU/output
+W rknn-toolkit-lite2 version: 2.3.2
+W Query dynamic range failed. Ret code: RKNN_ERR_MODEL_INVALID. (If it is a static shape RKNN model, please ignore the above warning message.)
+W rknn-toolkit-lite2 version: 2.3.2
+W Query dynamic range failed. Ret code: RKNN_ERR_MODEL_INVALID. (If it is a static shape RKNN model, please ignore the above warning message.)
+模型加载完成, 开始监控...
+监控模式启动(rec=int8): 把图片放入 /home/ztl/program/YIJIU/input , 结果出现在 /home/ztl/program/YIJIU/output
+W rknn-toolkit-lite2 version: 2.3.2
+W Query dynamic range failed. Ret code: RKNN_ERR_MODEL_INVALID. (If it is a static shape RKNN model, please ignore the above warning message.)
+W rknn-toolkit-lite2 version: 2.3.2
+W Query dynamic range failed. Ret code: RKNN_ERR_MODEL_INVALID. (If it is a static shape RKNN model, please ignore the above warning message.)
+模型加载完成, 开始监控...

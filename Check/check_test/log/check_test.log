@@ -1,0 +1,995 @@
+2026-11-17 21:23:51.374 [INFO ] [main.cpp:152] 配置加载完成: ../config/system.json
+2026-11-17 21:23:51.375 [INFO ] [main.cpp:153] 系统名称: check_test
+2026-11-17 21:23:51.375 [INFO ] [config_dao.cpp:110] ConfigDAO 读取设备配置 6 条: ../config/devices.json
+2026-11-17 21:23:51.376 [INFO ] [network_gateway_service.cpp:26] [STUB] NetworkGatewayService::start（主管理线程已启动）
+2026-11-17 21:23:51.376 [INFO ] [web_server.cpp:24] [STUB] WebServer::start port=8080
+2026-11-17 21:23:51.376 [INFO ] [mqtt_service.cpp:15] [STUB] MqttService::connect broker=127.0.0.1:1883 clientId=check_test
+2026-11-17 21:23:51.376 [INFO ] [tcp_service.cpp:16] [STUB] TcpService::start port=9000
+2026-11-17 21:23:51.376 [INFO ] [device_manager.cpp:68] DeviceManager 装载完成: 4 台（禁用 2，子设备收敛 0）
+2026-11-17 21:23:51.376 [INFO ] [device_factory.cpp:25] [STUB] device[cam_back] start type=SERIAL_CAMERA
+2026-11-17 21:23:51.376 [INFO ] [device_factory.cpp:25] [STUB] device[cam_front] start type=SERIAL_CAMERA
+2026-11-17 21:23:51.376 [INFO ] [device_factory.cpp:25] [STUB] device[cam_left] start type=SERIAL_CAMERA
+2026-11-17 21:23:51.376 [INFO ] [device_factory.cpp:25] [STUB] device[cam_right] start type=SERIAL_CAMERA
+2026-11-17 21:23:51.377 [INFO ] [device_manager.cpp:122] DeviceManager 轮询线程已启动
+2026-11-17 21:23:51.377 [INFO ] [main.cpp:211] 框架启动完成：设备 4 台，协议服务已就绪
+2026-11-17 21:23:51.377 [INFO ] [main.cpp:74] ---- 自检开始 ----
+2026-11-17 21:23:51.377 [INFO ] [main.cpp:78] 自检使用设备: cam_back（共 4 台）
+2026-11-17 21:23:51.377 [DEBUG] [message_codec.cpp:22] MessageCodec::decode type=cmd.device.capture source=selftest
+2026-11-17 21:23:51.377 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=cmd.device.capture source=selftest
+2026-11-17 21:23:51.377 [INFO ] [device_base.cpp:69] [STUB] device[cam_back] writeCommand(CAPTURE) 本地串口链路未接入，按成功处理
+2026-11-17 21:23:51.377 [DEBUG] [message_codec.cpp:22] MessageCodec::decode type=cmd.device.capture source=selftest
+2026-11-17 21:23:51.377 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=cmd.device.capture source=web
+2026-11-17 21:23:51.377 [INFO ] [device_base.cpp:69] [STUB] device[cam_back] writeCommand(CAPTURE) 本地串口链路未接入，按成功处理
+2026-11-17 21:23:51.377 [INFO ] [main.cpp:110] 自检 WebRouter: code=200 body={"ok":true,"requestId":"","type":"cmd.device.capture"}
+2026-11-17 21:23:51.378 [INFO ] [main.cpp:112] ---- 自检结束 ----
+2026-11-17 21:23:51.577 [INFO ] [device_manager.cpp:143] DeviceManager 轮询线程已停止
+2026-11-17 21:23:51.577 [INFO ] [device_base.cpp:52] device[cam_back] stop
+2026-11-17 21:23:51.577 [INFO ] [device_base.cpp:52] device[cam_front] stop
+2026-11-17 21:23:51.578 [INFO ] [device_base.cpp:52] device[cam_left] stop
+2026-11-17 21:23:51.578 [INFO ] [device_base.cpp:52] device[cam_right] stop
+2026-11-17 21:23:51.578 [INFO ] [tcp_service.cpp:27] [STUB] TcpService::stop
+2026-11-17 21:23:51.578 [INFO ] [mqtt_service.cpp:30] [STUB] MqttService::disconnect
+2026-11-17 21:23:51.578 [INFO ] [web_server.cpp:35] [STUB] WebServer::stop
+2026-11-17 21:23:51.777 [INFO ] [network_gateway_service.cpp:48] [STUB] NetworkGatewayService::stop
+2026-11-18 10:24:03.425 [INFO ] [app.cpp:40] ============================================================
+2026-11-18 10:24:03.425 [INFO ] [app.cpp:41]   check_test 启动
+2026-11-18 10:24:03.425 [INFO ] [app.cpp:42]   配置: ../config/system.json
+2026-11-18 10:24:03.425 [INFO ] [app.cpp:43] ============================================================
+2026-11-18 10:24:03.426 [INFO ] [config_dao.cpp:110] ConfigDAO 读取设备配置 6 条: ../config/devices.json
+2026-11-18 10:24:03.426 [INFO ] [device_manager.cpp:68] DeviceManager 装载完成: 4 台（禁用 2，子设备收敛 0）
+2026-11-18 10:24:03.426 [INFO ] [business_layer.cpp:29] 业务层就绪：大厅 / 安全 / 场景 / 指令 / AI
+2026-11-18 10:24:03.426 [INFO ] [presentation_layer.cpp:30] 表现层就绪：web:8080 mqtt tcp qt(预留)
+2026-11-18 10:24:03.426 [INFO ] [network_gateway_service.cpp:26] [STUB] NetworkGatewayService::start（主管理线程已启动）
+2026-11-18 10:24:03.426 [INFO ] [device_factory.cpp:25] [STUB] device[cam_back] start type=SERIAL_CAMERA
+2026-11-18 10:24:03.427 [INFO ] [device_factory.cpp:25] [STUB] device[cam_front] start type=SERIAL_CAMERA
+2026-11-18 10:24:03.427 [INFO ] [device_factory.cpp:25] [STUB] device[cam_left] start type=SERIAL_CAMERA
+2026-11-18 10:24:03.427 [INFO ] [device_factory.cpp:25] [STUB] device[cam_right] start type=SERIAL_CAMERA
+2026-11-18 10:24:03.427 [INFO ] [device_manager.cpp:136] DeviceManager 轮询线程已启动
+2026-11-18 10:24:03.427 [INFO ] [data_layer.cpp:55] 数据层就绪：设备 4 台
+2026-11-18 10:24:03.427 [INFO ] [web_server.cpp:24] [STUB] WebServer::start port=8080
+2026-11-18 10:24:03.427 [INFO ] [mqtt_service.cpp:15] [STUB] MqttService::connect broker=127.0.0.1:1883 clientId=check_test
+2026-11-18 10:24:03.427 [INFO ] [tcp_service.cpp:16] [STUB] TcpService::start port=9000
+2026-11-18 10:24:03.427 [INFO ] [presentation_layer.cpp:51] 表现层已启动
+2026-11-18 10:24:03.427 [INFO ] [selftest.cpp:17] ---- 自检开始 ----
+2026-11-18 10:24:03.427 [DEBUG] [message_codec.cpp:22] MessageCodec::decode type=cmd.device.capture source=selftest
+2026-11-18 10:24:03.427 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=cmd.device.capture source=selftest
+2026-11-18 10:24:03.428 [INFO ] [device_base.cpp:69] [STUB] device[cam_front] writeCommand(CAPTURE) 本地串口链路未接入，按成功处理
+2026-11-18 10:24:03.428 [DEBUG] [message_codec.cpp:22] MessageCodec::decode type=cmd.device.capture source=selftest
+2026-11-18 10:24:03.428 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=cmd.device.capture source=web
+2026-11-18 10:24:03.428 [INFO ] [device_base.cpp:69] [STUB] device[cam_front] writeCommand(CAPTURE) 本地串口链路未接入，按成功处理
+2026-11-18 10:24:03.428 [INFO ] [selftest.cpp:54] 自检 WebRouter: code=200 body={"ok":true,"requestId":"","type":"cmd.device.capture"}
+2026-11-18 10:24:03.428 [INFO ] [selftest.cpp:62] ---- 自检通过 ----
+2026-11-18 10:24:03.428 [INFO ] [tcp_service.cpp:27] [STUB] TcpService::stop
+2026-11-18 10:24:03.428 [INFO ] [mqtt_service.cpp:30] [STUB] MqttService::disconnect
+2026-11-18 10:24:03.428 [INFO ] [web_server.cpp:35] [STUB] WebServer::stop
+2026-11-18 10:24:03.428 [INFO ] [presentation_layer.cpp:67] 表现层已停止
+2026-11-18 10:24:03.428 [INFO ] [business_layer.cpp:55] 业务层已停止
+2026-11-18 10:24:03.627 [INFO ] [device_manager.cpp:157] DeviceManager 轮询线程已停止
+2026-11-18 10:24:03.627 [INFO ] [device_base.cpp:52] device[cam_back] stop
+2026-11-18 10:24:03.627 [INFO ] [device_base.cpp:52] device[cam_front] stop
+2026-11-18 10:24:03.628 [INFO ] [device_base.cpp:52] device[cam_left] stop
+2026-11-18 10:24:03.628 [INFO ] [device_base.cpp:52] device[cam_right] stop
+2026-11-18 10:24:03.827 [INFO ] [network_gateway_service.cpp:48] [STUB] NetworkGatewayService::stop
+2026-11-18 10:24:03.828 [INFO ] [data_layer.cpp:71] 数据层已停止
+2026-11-18 10:24:09.918 [INFO ] [app.cpp:40] ============================================================
+2026-11-18 10:24:09.918 [INFO ] [app.cpp:41]   check_test 启动
+2026-11-18 10:24:09.918 [INFO ] [app.cpp:42]   配置: ../config/system.json
+2026-11-18 10:24:09.918 [INFO ] [app.cpp:43] ============================================================
+2026-11-18 10:24:09.919 [INFO ] [config_dao.cpp:110] ConfigDAO 读取设备配置 6 条: ../config/devices.json
+2026-11-18 10:24:09.919 [INFO ] [device_manager.cpp:68] DeviceManager 装载完成: 4 台（禁用 2，子设备收敛 0）
+2026-11-18 10:24:09.919 [INFO ] [business_layer.cpp:29] 业务层就绪：大厅 / 安全 / 场景 / 指令 / AI
+2026-11-18 10:24:09.919 [INFO ] [presentation_layer.cpp:30] 表现层就绪：web:8080 mqtt tcp qt(预留)
+2026-11-18 10:24:09.920 [INFO ] [network_gateway_service.cpp:26] [STUB] NetworkGatewayService::start（主管理线程已启动）
+2026-11-18 10:24:09.920 [INFO ] [device_factory.cpp:25] [STUB] device[cam_back] start type=SERIAL_CAMERA
+2026-11-18 10:24:09.920 [INFO ] [device_factory.cpp:25] [STUB] device[cam_front] start type=SERIAL_CAMERA
+2026-11-18 10:24:09.920 [INFO ] [device_factory.cpp:25] [STUB] device[cam_left] start type=SERIAL_CAMERA
+2026-11-18 10:24:09.920 [INFO ] [device_factory.cpp:25] [STUB] device[cam_right] start type=SERIAL_CAMERA
+2026-11-18 10:24:09.920 [INFO ] [device_manager.cpp:136] DeviceManager 轮询线程已启动
+2026-11-18 10:24:09.920 [INFO ] [data_layer.cpp:55] 数据层就绪：设备 4 台
+2026-11-18 10:24:09.920 [INFO ] [web_server.cpp:24] [STUB] WebServer::start port=8080
+2026-11-18 10:24:09.920 [INFO ] [mqtt_service.cpp:15] [STUB] MqttService::connect broker=127.0.0.1:1883 clientId=check_test
+2026-11-18 10:24:09.921 [INFO ] [tcp_service.cpp:16] [STUB] TcpService::start port=9000
+2026-11-18 10:24:09.921 [INFO ] [presentation_layer.cpp:51] 表现层已启动
+2026-11-18 10:24:09.921 [INFO ] [app.cpp:58] 运行中，Ctrl+C 退出
+2026-11-18 10:24:12.924 [INFO ] [app.cpp:65] 收到退出信号，开始停止服务
+2026-11-18 10:24:12.924 [INFO ] [tcp_service.cpp:27] [STUB] TcpService::stop
+2026-11-18 10:24:12.924 [INFO ] [mqtt_service.cpp:30] [STUB] MqttService::disconnect
+2026-11-18 10:24:12.924 [INFO ] [web_server.cpp:35] [STUB] WebServer::stop
+2026-11-18 10:24:12.924 [INFO ] [presentation_layer.cpp:67] 表现层已停止
+2026-11-18 10:24:12.924 [INFO ] [business_layer.cpp:55] 业务层已停止
+2026-11-18 10:24:13.124 [INFO ] [device_manager.cpp:157] DeviceManager 轮询线程已停止
+2026-11-18 10:24:13.124 [INFO ] [device_base.cpp:52] device[cam_back] stop
+2026-11-18 10:24:13.125 [INFO ] [device_base.cpp:52] device[cam_front] stop
+2026-11-18 10:24:13.125 [INFO ] [device_base.cpp:52] device[cam_left] stop
+2026-11-18 10:24:13.125 [INFO ] [device_base.cpp:52] device[cam_right] stop
+2026-11-18 10:24:13.325 [INFO ] [network_gateway_service.cpp:48] [STUB] NetworkGatewayService::stop
+2026-11-18 10:24:13.325 [INFO ] [data_layer.cpp:71] 数据层已停止
+2026-11-18 11:18:12.832 [INFO ] [app.cpp:40] ============================================================
+2026-11-18 11:18:12.832 [INFO ] [app.cpp:41]   check_test 启动
+2026-11-18 11:18:12.832 [INFO ] [app.cpp:42]   配置: ../config/system.json
+2026-11-18 11:18:12.832 [INFO ] [app.cpp:43] ============================================================
+2026-11-18 11:18:12.833 [INFO ] [config_dao.cpp:110] ConfigDAO 读取设备配置 6 条: ../config/devices.json
+2026-11-18 11:18:12.833 [INFO ] [device_manager.cpp:68] DeviceManager 装载完成: 4 台（禁用 2，子设备收敛 0）
+2026-11-18 11:18:12.833 [INFO ] [business_layer.cpp:29] 业务层就绪：大厅 / 安全 / 场景 / 指令 / AI
+2026-11-18 11:18:12.833 [INFO ] [presentation_layer.cpp:30] 表现层就绪：web:8080 mqtt tcp qt(预留)
+2026-11-18 11:18:12.833 [INFO ] [network_gateway_service.cpp:26] [STUB] NetworkGatewayService::start（主管理线程已启动）
+2026-11-18 11:18:12.833 [INFO ] [device_factory.cpp:25] [STUB] device[cam_back] start type=SERIAL_CAMERA
+2026-11-18 11:18:12.833 [INFO ] [device_factory.cpp:25] [STUB] device[cam_front] start type=SERIAL_CAMERA
+2026-11-18 11:18:12.833 [INFO ] [device_factory.cpp:25] [STUB] device[cam_left] start type=SERIAL_CAMERA
+2026-11-18 11:18:12.833 [INFO ] [device_factory.cpp:25] [STUB] device[cam_right] start type=SERIAL_CAMERA
+2026-11-18 11:18:12.833 [INFO ] [device_manager.cpp:136] DeviceManager 轮询线程已启动
+2026-11-18 11:18:12.833 [INFO ] [data_layer.cpp:55] 数据层就绪：设备 4 台
+2026-11-18 11:18:12.834 [INFO ] [web_server.cpp:24] [STUB] WebServer::start port=8080
+2026-11-18 11:18:12.834 [INFO ] [mqtt_service.cpp:15] [STUB] MqttService::connect broker=127.0.0.1:1883 clientId=check_test
+2026-11-18 11:18:12.834 [INFO ] [tcp_service.cpp:16] [STUB] TcpService::start port=9000
+2026-11-18 11:18:12.834 [INFO ] [presentation_layer.cpp:51] 表现层已启动
+2026-11-18 11:18:12.834 [INFO ] [selftest.cpp:17] ---- 自检开始 ----
+2026-11-18 11:18:12.834 [DEBUG] [message_codec.cpp:22] MessageCodec::decode type=cmd.device.capture source=selftest
+2026-11-18 11:18:12.834 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=cmd.device.capture source=selftest
+2026-11-18 11:18:12.834 [INFO ] [device_base.cpp:69] [STUB] device[cam_front] writeCommand(CAPTURE) 本地串口链路未接入，按成功处理
+2026-11-18 11:18:12.834 [DEBUG] [message_codec.cpp:22] MessageCodec::decode type=cmd.device.capture source=selftest
+2026-11-18 11:18:12.834 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=cmd.device.capture source=web
+2026-11-18 11:18:12.834 [INFO ] [device_base.cpp:69] [STUB] device[cam_front] writeCommand(CAPTURE) 本地串口链路未接入，按成功处理
+2026-11-18 11:18:12.834 [INFO ] [selftest.cpp:54] 自检 WebRouter: code=200 body={"ok":true,"requestId":"","type":"cmd.device.capture"}
+2026-11-18 11:18:12.834 [INFO ] [selftest.cpp:62] ---- 自检通过 ----
+2026-11-18 11:18:12.834 [INFO ] [tcp_service.cpp:27] [STUB] TcpService::stop
+2026-11-18 11:18:12.834 [INFO ] [mqtt_service.cpp:30] [STUB] MqttService::disconnect
+2026-11-18 11:18:12.835 [INFO ] [web_server.cpp:35] [STUB] WebServer::stop
+2026-11-18 11:18:12.835 [INFO ] [presentation_layer.cpp:67] 表现层已停止
+2026-11-18 11:18:12.835 [INFO ] [business_layer.cpp:55] 业务层已停止
+2026-11-18 11:18:13.034 [INFO ] [device_manager.cpp:157] DeviceManager 轮询线程已停止
+2026-11-18 11:18:13.035 [INFO ] [device_base.cpp:52] device[cam_back] stop
+2026-11-18 11:18:13.035 [INFO ] [device_base.cpp:52] device[cam_front] stop
+2026-11-18 11:18:13.035 [INFO ] [device_base.cpp:52] device[cam_left] stop
+2026-11-18 11:18:13.035 [INFO ] [device_base.cpp:52] device[cam_right] stop
+2026-11-18 11:18:13.234 [INFO ] [network_gateway_service.cpp:48] [STUB] NetworkGatewayService::stop
+2026-11-18 11:18:13.235 [INFO ] [data_layer.cpp:71] 数据层已停止
+2026-11-18 11:18:49.345 [INFO ] [app.cpp:40] ============================================================
+2026-11-18 11:18:49.346 [INFO ] [app.cpp:41]   check_test 启动
+2026-11-18 11:18:49.346 [INFO ] [app.cpp:42]   配置: ../config/system.json
+2026-11-18 11:18:49.346 [INFO ] [app.cpp:43] ============================================================
+2026-11-18 11:18:49.346 [INFO ] [config_dao.cpp:110] ConfigDAO 读取设备配置 6 条: ../config/devices.json
+2026-11-18 11:18:49.346 [INFO ] [device_manager.cpp:68] DeviceManager 装载完成: 4 台（禁用 2，子设备收敛 0）
+2026-11-18 11:18:49.347 [INFO ] [business_layer.cpp:29] 业务层就绪：大厅 / 安全 / 设备 / 指令 / AI
+2026-11-18 11:18:49.347 [INFO ] [presentation_layer.cpp:30] 表现层就绪：web:8080 mqtt tcp qt(预留)
+2026-11-18 11:18:49.347 [INFO ] [network_gateway_service.cpp:26] [STUB] NetworkGatewayService::start（主管理线程已启动）
+2026-11-18 11:18:49.347 [INFO ] [device_factory.cpp:25] [STUB] device[cam_back] start type=SERIAL_CAMERA
+2026-11-18 11:18:49.347 [INFO ] [device_factory.cpp:25] [STUB] device[cam_front] start type=SERIAL_CAMERA
+2026-11-18 11:18:49.347 [INFO ] [device_factory.cpp:25] [STUB] device[cam_left] start type=SERIAL_CAMERA
+2026-11-18 11:18:49.347 [INFO ] [device_factory.cpp:25] [STUB] device[cam_right] start type=SERIAL_CAMERA
+2026-11-18 11:18:49.347 [INFO ] [device_manager.cpp:136] DeviceManager 轮询线程已启动
+2026-11-18 11:18:49.347 [INFO ] [data_layer.cpp:55] 数据层就绪：设备 4 台
+2026-11-18 11:18:49.347 [INFO ] [web_server.cpp:24] [STUB] WebServer::start port=8080
+2026-11-18 11:18:49.348 [INFO ] [mqtt_service.cpp:15] [STUB] MqttService::connect broker=127.0.0.1:1883 clientId=check_test
+2026-11-18 11:18:49.348 [INFO ] [tcp_service.cpp:16] [STUB] TcpService::start port=9000
+2026-11-18 11:18:49.348 [INFO ] [presentation_layer.cpp:51] 表现层已启动
+2026-11-18 11:18:49.348 [INFO ] [selftest.cpp:17] ---- 自检开始 ----
+2026-11-18 11:18:49.348 [DEBUG] [message_codec.cpp:22] MessageCodec::decode type=cmd.device.capture source=selftest
+2026-11-18 11:18:49.348 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=cmd.device.capture source=selftest
+2026-11-18 11:18:49.348 [INFO ] [device_base.cpp:69] [STUB] device[cam_front] writeCommand(CAPTURE) 本地串口链路未接入，按成功处理
+2026-11-18 11:18:49.348 [DEBUG] [message_codec.cpp:22] MessageCodec::decode type=cmd.device.capture source=selftest
+2026-11-18 11:18:49.348 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=cmd.device.capture source=web
+2026-11-18 11:18:49.348 [INFO ] [device_base.cpp:69] [STUB] device[cam_front] writeCommand(CAPTURE) 本地串口链路未接入，按成功处理
+2026-11-18 11:18:49.348 [INFO ] [selftest.cpp:54] 自检 WebRouter: code=200 body={"ok":true,"requestId":"","type":"cmd.device.capture"}
+2026-11-18 11:18:49.348 [INFO ] [selftest.cpp:62] ---- 自检通过 ----
+2026-11-18 11:18:49.348 [INFO ] [tcp_service.cpp:27] [STUB] TcpService::stop
+2026-11-18 11:18:49.348 [INFO ] [mqtt_service.cpp:30] [STUB] MqttService::disconnect
+2026-11-18 11:18:49.348 [INFO ] [web_server.cpp:35] [STUB] WebServer::stop
+2026-11-18 11:18:49.348 [INFO ] [presentation_layer.cpp:67] 表现层已停止
+2026-11-18 11:18:49.348 [INFO ] [business_layer.cpp:55] 业务层已停止
+2026-11-18 11:18:49.548 [INFO ] [device_manager.cpp:157] DeviceManager 轮询线程已停止
+2026-11-18 11:18:49.548 [INFO ] [device_base.cpp:52] device[cam_back] stop
+2026-11-18 11:18:49.548 [INFO ] [device_base.cpp:52] device[cam_front] stop
+2026-11-18 11:18:49.548 [INFO ] [device_base.cpp:52] device[cam_left] stop
+2026-11-18 11:18:49.548 [INFO ] [device_base.cpp:52] device[cam_right] stop
+2026-11-18 11:18:49.748 [INFO ] [network_gateway_service.cpp:48] [STUB] NetworkGatewayService::stop
+2026-11-18 11:18:49.758 [INFO ] [data_layer.cpp:71] 数据层已停止
+2026-11-18 16:19:29.515 [INFO ] [config_manager.cpp:43] 配置加载完成: system / devices / protocols / ai
+2026-11-18 16:19:29.515 [INFO ] [app.cpp:63] ============================================================
+2026-11-18 16:19:29.515 [INFO ] [app.cpp:64]   工件缺陷检测盒  启动
+2026-11-18 16:19:29.515 [INFO ] [app.cpp:65]   盒子编号: BOX-A-01
+2026-11-18 16:19:29.515 [INFO ] [app.cpp:66]   项目根目录: /home/ztl/program/Check/check_test
+2026-11-18 16:19:29.516 [INFO ] [app.cpp:67]   配置目录: /home/ztl/program/Check/check_test/config
+2026-11-18 16:19:29.516 [INFO ] [app.cpp:68]   日志目录: /home/ztl/program/Check/check_test/log
+2026-11-18 16:19:29.516 [INFO ] [app.cpp:69] ============================================================
+2026-11-18 16:19:29.516 [INFO ] [config_dao.cpp:190] ConfigDAO 读取设备配置 7 条: /home/ztl/program/Check/check_test/config/devices.json
+2026-11-18 16:19:29.516 [INFO ] [device_manager.cpp:68] DeviceManager 装载完成: 4 台（禁用 3，子设备收敛 0）
+2026-11-18 16:19:29.519 [INFO ] [data_layer.cpp:83] 图片目录就绪：相机 4 台，当前分区 20261118_16
+2026-11-18 16:19:29.519 [INFO ] [business_layer.cpp:30] 业务层就绪：大厅 / 安全 / 设备 / 指令 / AI
+2026-11-18 16:19:29.519 [INFO ] [presentation_layer.cpp:35] 表现层就绪：web:on(8080) mqtt:on tcp:off(9000) qt(预留)
+2026-11-18 16:19:29.519 [INFO ] [network_gateway_service.cpp:26] [STUB] NetworkGatewayService::start（主管理线程已启动）
+2026-11-18 16:19:29.519 [INFO ] [device_factory.cpp:25] [STUB] device[cam_back] start type=SERIAL_CAMERA
+2026-11-18 16:19:29.519 [INFO ] [device_factory.cpp:25] [STUB] device[cam_front] start type=SERIAL_CAMERA
+2026-11-18 16:19:29.520 [INFO ] [device_factory.cpp:25] [STUB] device[cam_left] start type=SERIAL_CAMERA
+2026-11-18 16:19:29.520 [INFO ] [device_factory.cpp:25] [STUB] device[cam_right] start type=SERIAL_CAMERA
+2026-11-18 16:19:29.520 [INFO ] [device_manager.cpp:136] DeviceManager 轮询线程已启动
+2026-11-18 16:19:29.520 [INFO ] [data_layer.cpp:99] 数据层就绪：设备 4 台
+2026-11-18 16:19:29.520 [INFO ] [business_layer.cpp:111] 存储策略：保留 24 小时，分区=小时，清理周期=600000 ms，相机目录 4 个
+2026-11-18 16:19:29.520 [INFO ] [web_server.cpp:24] [STUB] WebServer::start port=8080
+2026-11-18 16:19:29.520 [INFO ] [mqtt_service.cpp:15] [STUB] MqttService::connect broker=127.0.0.1:1883 clientId=check-A-01
+2026-11-18 16:19:29.520 [INFO ] [presentation_layer.cpp:67] 表现层已启动
+2026-11-18 16:19:29.520 [INFO ] [selftest.cpp:17] ---- 自检开始 ----
+2026-11-18 16:19:29.520 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=cmd.device.capture source=selftest
+2026-11-18 16:19:29.520 [INFO ] [device_base.cpp:69] [STUB] device[cam_front] writeCommand(CAPTURE) 本地串口链路未接入，按成功处理
+2026-11-18 16:19:29.520 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=cmd.device.capture source=web
+2026-11-18 16:19:29.520 [INFO ] [device_base.cpp:69] [STUB] device[cam_front] writeCommand(CAPTURE) 本地串口链路未接入，按成功处理
+2026-11-18 16:19:29.520 [INFO ] [selftest.cpp:54] 自检 WebRouter: code=200 body={"ok":true,"requestId":"","type":"cmd.device.capture"}
+2026-11-18 16:19:29.521 [INFO ] [selftest.cpp:62] ---- 自检通过 ----
+2026-11-18 16:19:29.521 [INFO ] [mqtt_service.cpp:30] [STUB] MqttService::disconnect
+2026-11-18 16:19:29.521 [INFO ] [web_server.cpp:35] [STUB] WebServer::stop
+2026-11-18 16:19:29.521 [INFO ] [presentation_layer.cpp:92] 表现层已停止
+2026-11-18 16:19:29.521 [INFO ] [business_layer.cpp:56] 业务层已停止
+2026-11-18 16:19:29.721 [INFO ] [device_manager.cpp:157] DeviceManager 轮询线程已停止
+2026-11-18 16:19:29.721 [INFO ] [device_base.cpp:52] device[cam_back] stop
+2026-11-18 16:19:29.721 [INFO ] [device_base.cpp:52] device[cam_front] stop
+2026-11-18 16:19:29.722 [INFO ] [device_base.cpp:52] device[cam_left] stop
+2026-11-18 16:19:29.722 [INFO ] [device_base.cpp:52] device[cam_right] stop
+2026-11-18 16:19:29.921 [INFO ] [network_gateway_service.cpp:48] [STUB] NetworkGatewayService::stop
+2026-11-18 16:19:29.921 [INFO ] [data_layer.cpp:115] 数据层已停止
+2026-11-18 17:00:41.721 [INFO ] [config_manager.cpp:43] 配置加载完成: system / devices / protocols / ai
+2026-11-18 17:00:41.722 [INFO ] [app.cpp:188] ============================================================
+2026-11-18 17:00:41.722 [INFO ] [app.cpp:189]   工件缺陷检测盒  启动
+2026-11-18 17:00:41.722 [INFO ] [app.cpp:190]   盒子编号: BOX-A-01
+2026-11-18 17:00:41.722 [INFO ] [app.cpp:191]   项目根目录: /home/ztl/program/Check/check_test
+2026-11-18 17:00:41.722 [INFO ] [app.cpp:192]   配置目录: /home/ztl/program/Check/check_test/config
+2026-11-18 17:00:41.722 [INFO ] [app.cpp:193]   日志目录: /home/ztl/program/Check/check_test/log
+2026-11-18 17:00:41.723 [INFO ] [app.cpp:194]   资源状态: 进程内存=1MB 系统内存=16% 磁盘剩余=17407MB(阈值2048MB) CPU温度=43℃
+2026-11-18 17:00:41.723 [INFO ] [app.cpp:195] ============================================================
+2026-11-18 17:00:41.723 [INFO ] [guard.cpp:531] 保护机制已启动：检查周期 5000ms，暂停标记 /home/ztl/program/Check/check_test/runtime/PAUSED
+2026-11-18 17:00:41.724 [INFO ] [config_dao.cpp:190] ConfigDAO 读取设备配置 7 条: /home/ztl/program/Check/check_test/config/devices.json
+2026-11-18 17:00:41.724 [INFO ] [device_manager.cpp:68] DeviceManager 装载完成: 4 台（禁用 3，子设备收敛 0）
+2026-11-18 17:00:41.726 [INFO ] [data_layer.cpp:83] 图片目录就绪：相机 4 台，当前分区 20261118_17
+2026-11-18 17:00:41.727 [INFO ] [business_layer.cpp:30] 业务层就绪：大厅 / 安全 / 设备 / 指令 / AI
+2026-11-18 17:00:41.727 [INFO ] [presentation_layer.cpp:35] 表现层就绪：web:on(8080) mqtt:on tcp:off(9000) qt(预留)
+2026-11-18 17:00:41.727 [INFO ] [network_gateway_service.cpp:26] [STUB] NetworkGatewayService::start（主管理线程已启动）
+2026-11-18 17:00:41.727 [INFO ] [device_factory.cpp:25] [STUB] device[cam_back] start type=SERIAL_CAMERA
+2026-11-18 17:00:41.727 [INFO ] [device_factory.cpp:25] [STUB] device[cam_front] start type=SERIAL_CAMERA
+2026-11-18 17:00:41.727 [INFO ] [device_factory.cpp:25] [STUB] device[cam_left] start type=SERIAL_CAMERA
+2026-11-18 17:00:41.727 [INFO ] [device_factory.cpp:25] [STUB] device[cam_right] start type=SERIAL_CAMERA
+2026-11-18 17:00:41.727 [INFO ] [device_manager.cpp:136] DeviceManager 轮询线程已启动
+2026-11-18 17:00:41.727 [INFO ] [data_layer.cpp:99] 数据层就绪：设备 4 台
+2026-11-18 17:00:41.727 [INFO ] [business_layer.cpp:111] 存储策略：保留 24 小时，分区=小时，清理周期=600000 ms，相机目录 4 个
+2026-11-18 17:00:41.728 [INFO ] [web_server.cpp:24] [STUB] WebServer::start port=8080
+2026-11-18 17:00:41.728 [INFO ] [mqtt_service.cpp:15] [STUB] MqttService::connect broker=127.0.0.1:1883 clientId=check-A-01
+2026-11-18 17:00:41.728 [INFO ] [presentation_layer.cpp:67] 表现层已启动
+2026-11-18 17:00:41.728 [INFO ] [selftest.cpp:17] ---- 自检开始 ----
+2026-11-18 17:00:41.728 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=cmd.device.capture source=selftest
+2026-11-18 17:00:41.728 [INFO ] [device_base.cpp:69] [STUB] device[cam_front] writeCommand(CAPTURE) 本地串口链路未接入，按成功处理
+2026-11-18 17:00:41.728 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=cmd.device.capture source=web
+2026-11-18 17:00:41.728 [INFO ] [device_base.cpp:69] [STUB] device[cam_front] writeCommand(CAPTURE) 本地串口链路未接入，按成功处理
+2026-11-18 17:00:41.728 [INFO ] [selftest.cpp:54] 自检 WebRouter: code=200 body={"ok":true,"requestId":"","type":"cmd.device.capture"}
+2026-11-18 17:00:41.728 [INFO ] [selftest.cpp:62] ---- 自检通过 ----
+2026-11-18 17:00:41.728 [INFO ] [mqtt_service.cpp:30] [STUB] MqttService::disconnect
+2026-11-18 17:00:41.728 [INFO ] [web_server.cpp:35] [STUB] WebServer::stop
+2026-11-18 17:00:41.728 [INFO ] [presentation_layer.cpp:92] 表现层已停止
+2026-11-18 17:00:41.729 [INFO ] [business_layer.cpp:56] 业务层已停止
+2026-11-18 17:00:41.928 [INFO ] [device_manager.cpp:157] DeviceManager 轮询线程已停止
+2026-11-18 17:00:41.928 [INFO ] [device_base.cpp:52] device[cam_back] stop
+2026-11-18 17:00:41.928 [INFO ] [device_base.cpp:52] device[cam_front] stop
+2026-11-18 17:00:41.928 [INFO ] [device_base.cpp:52] device[cam_left] stop
+2026-11-18 17:00:41.928 [INFO ] [device_base.cpp:52] device[cam_right] stop
+2026-11-18 17:00:42.128 [INFO ] [network_gateway_service.cpp:48] [STUB] NetworkGatewayService::stop
+2026-11-18 17:00:42.128 [INFO ] [data_layer.cpp:115] 数据层已停止
+2026-11-18 17:00:42.225 [INFO ] [guard.cpp:546] 保护机制已停止
+2026-11-18 17:49:01.530 [INFO ] [config_manager.cpp:43] 配置加载完成: system / devices / protocols / ai
+2026-11-18 17:49:01.533 [INFO ] [app.cpp:188] ============================================================
+2026-11-18 17:49:01.534 [INFO ] [app.cpp:189]   工件缺陷检测盒  启动
+2026-11-18 17:49:01.534 [INFO ] [app.cpp:190]   盒子编号: BOX-A-01
+2026-11-18 17:49:01.534 [INFO ] [app.cpp:191]   项目根目录: /home/ztl/program/Check/check_test
+2026-11-18 17:49:01.534 [INFO ] [app.cpp:192]   配置目录: /home/ztl/program/Check/check_test/config
+2026-11-18 17:49:01.534 [INFO ] [app.cpp:193]   日志目录: /home/ztl/program/Check/check_test/log
+2026-11-18 17:49:01.534 [INFO ] [app.cpp:194]   资源状态: 进程内存=1MB 系统内存=17% 磁盘剩余=15420MB(阈值2048MB) CPU温度=41℃
+2026-11-18 17:49:01.534 [INFO ] [app.cpp:195] ============================================================
+2026-11-18 17:49:01.534 [INFO ] [guard.cpp:531] 保护机制已启动：检查周期 5000ms，暂停标记 /home/ztl/program/Check/check_test/runtime/PAUSED
+2026-11-18 17:49:01.535 [INFO ] [config_dao.cpp:190] ConfigDAO 读取设备配置 7 条: /home/ztl/program/Check/check_test/config/devices.json
+2026-11-18 17:49:01.535 [INFO ] [device_manager.cpp:68] DeviceManager 装载完成: 4 台（禁用 3，子设备收敛 0）
+2026-11-18 17:49:01.536 [INFO ] [data_layer.cpp:83] 图片目录就绪：相机 4 台，当前分区 20261118_17
+2026-11-18 17:49:01.536 [INFO ] [business_layer.cpp:30] 业务层就绪：大厅 / 安全 / 设备 / 指令 / AI
+2026-11-18 17:49:01.536 [INFO ] [presentation_layer.cpp:35] 表现层就绪：web:on(8080) mqtt:on tcp:off(9000) qt(预留)
+2026-11-18 17:49:01.536 [INFO ] [network_gateway_service.cpp:26] [STUB] NetworkGatewayService::start（主管理线程已启动）
+2026-11-18 17:49:01.536 [INFO ] [device_factory.cpp:25] [STUB] device[cam_back] start type=SERIAL_CAMERA
+2026-11-18 17:49:01.536 [INFO ] [device_factory.cpp:25] [STUB] device[cam_front] start type=SERIAL_CAMERA
+2026-11-18 17:49:01.536 [INFO ] [device_factory.cpp:25] [STUB] device[cam_left] start type=SERIAL_CAMERA
+2026-11-18 17:49:01.536 [INFO ] [device_factory.cpp:25] [STUB] device[cam_right] start type=SERIAL_CAMERA
+2026-11-18 17:49:01.536 [INFO ] [device_manager.cpp:136] DeviceManager 轮询线程已启动
+2026-11-18 17:49:01.536 [INFO ] [data_layer.cpp:99] 数据层就绪：设备 4 台
+2026-11-18 17:49:01.536 [INFO ] [business_layer.cpp:111] 存储策略：保留 24 小时，分区=小时，清理周期=600000 ms，相机目录 4 个
+2026-11-18 17:49:01.537 [INFO ] [web_server.cpp:24] [STUB] WebServer::start port=8080
+2026-11-18 17:49:01.537 [INFO ] [mqtt_service.cpp:15] [STUB] MqttService::connect broker=127.0.0.1:1883 clientId=check-A-01
+2026-11-18 17:49:01.537 [INFO ] [presentation_layer.cpp:67] 表现层已启动
+2026-11-18 17:49:01.537 [INFO ] [selftest.cpp:17] ---- 自检开始 ----
+2026-11-18 17:49:01.537 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=cmd.device.capture source=selftest
+2026-11-18 17:49:01.537 [INFO ] [device_base.cpp:69] [STUB] device[cam_front] writeCommand(CAPTURE) 本地串口链路未接入，按成功处理
+2026-11-18 17:49:01.537 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=cmd.device.capture source=web
+2026-11-18 17:49:01.537 [INFO ] [device_base.cpp:69] [STUB] device[cam_front] writeCommand(CAPTURE) 本地串口链路未接入，按成功处理
+2026-11-18 17:49:01.537 [INFO ] [selftest.cpp:54] 自检 WebRouter: code=200 body={"ok":true,"requestId":"","type":"cmd.device.capture"}
+2026-11-18 17:49:01.537 [INFO ] [selftest.cpp:62] ---- 自检通过 ----
+2026-11-18 17:49:01.537 [INFO ] [mqtt_service.cpp:30] [STUB] MqttService::disconnect
+2026-11-18 17:49:01.537 [INFO ] [web_server.cpp:35] [STUB] WebServer::stop
+2026-11-18 17:49:01.537 [INFO ] [presentation_layer.cpp:92] 表现层已停止
+2026-11-18 17:49:01.537 [INFO ] [business_layer.cpp:56] 业务层已停止
+2026-11-18 17:49:01.737 [INFO ] [device_manager.cpp:157] DeviceManager 轮询线程已停止
+2026-11-18 17:49:01.737 [INFO ] [device_base.cpp:52] device[cam_back] stop
+2026-11-18 17:49:01.737 [INFO ] [device_base.cpp:52] device[cam_front] stop
+2026-11-18 17:49:01.737 [INFO ] [device_base.cpp:52] device[cam_left] stop
+2026-11-18 17:49:01.737 [INFO ] [device_base.cpp:52] device[cam_right] stop
+2026-11-18 17:49:01.937 [INFO ] [network_gateway_service.cpp:48] [STUB] NetworkGatewayService::stop
+2026-11-18 17:49:01.937 [INFO ] [data_layer.cpp:115] 数据层已停止
+2026-11-18 17:49:02.036 [INFO ] [guard.cpp:546] 保护机制已停止
+2026-11-18 17:49:25.898 [INFO ] [config_manager.cpp:43] 配置加载完成: system / devices / protocols / ai
+2026-11-18 17:49:25.899 [INFO ] [app.cpp:188] ============================================================
+2026-11-18 17:49:25.899 [INFO ] [app.cpp:189]   工件缺陷检测盒  启动
+2026-11-18 17:49:25.899 [INFO ] [app.cpp:190]   盒子编号: BOX-A-01
+2026-11-18 17:49:25.899 [INFO ] [app.cpp:191]   项目根目录: /home/ztl/program/Check/check_test
+2026-11-18 17:49:25.899 [INFO ] [app.cpp:192]   配置目录: /home/ztl/program/Check/check_test/config
+2026-11-18 17:49:25.899 [INFO ] [app.cpp:193]   日志目录: /home/ztl/program/Check/check_test/log
+2026-11-18 17:49:25.899 [INFO ] [app.cpp:194]   资源状态: 进程内存=1MB 系统内存=16% 磁盘剩余=15420MB(阈值2048MB) CPU温度=40℃
+2026-11-18 17:49:25.899 [INFO ] [app.cpp:195] ============================================================
+2026-11-18 17:49:25.900 [INFO ] [guard.cpp:531] 保护机制已启动：检查周期 5000ms，暂停标记 /home/ztl/program/Check/check_test/runtime/PAUSED
+2026-11-18 17:49:25.900 [INFO ] [config_dao.cpp:190] ConfigDAO 读取设备配置 7 条: /home/ztl/program/Check/check_test/config/devices.json
+2026-11-18 17:49:25.901 [INFO ] [device_manager.cpp:68] DeviceManager 装载完成: 4 台（禁用 3，子设备收敛 0）
+2026-11-18 17:49:25.901 [INFO ] [data_layer.cpp:83] 图片目录就绪：相机 4 台，当前分区 20261118_17
+2026-11-18 17:49:25.901 [INFO ] [business_layer.cpp:30] 业务层就绪：大厅 / 安全 / 设备 / 指令 / AI
+2026-11-18 17:49:25.901 [INFO ] [presentation_layer.cpp:35] 表现层就绪：web:on(8080) mqtt:on tcp:off(9000) qt(预留)
+2026-11-18 17:49:25.901 [INFO ] [network_gateway_service.cpp:26] [STUB] NetworkGatewayService::start（主管理线程已启动）
+2026-11-18 17:49:25.901 [INFO ] [device_factory.cpp:25] [STUB] device[cam_back] start type=SERIAL_CAMERA
+2026-11-18 17:49:25.901 [INFO ] [device_factory.cpp:25] [STUB] device[cam_front] start type=SERIAL_CAMERA
+2026-11-18 17:49:25.901 [INFO ] [device_factory.cpp:25] [STUB] device[cam_left] start type=SERIAL_CAMERA
+2026-11-18 17:49:25.902 [INFO ] [device_factory.cpp:25] [STUB] device[cam_right] start type=SERIAL_CAMERA
+2026-11-18 17:49:25.902 [INFO ] [device_manager.cpp:136] DeviceManager 轮询线程已启动
+2026-11-18 17:49:25.902 [INFO ] [data_layer.cpp:99] 数据层就绪：设备 4 台
+2026-11-18 17:49:25.902 [INFO ] [business_layer.cpp:111] 存储策略：保留 24 小时，分区=小时，清理周期=600000 ms，相机目录 4 个
+2026-11-18 17:49:25.902 [INFO ] [web_server.cpp:24] [STUB] WebServer::start port=8080
+2026-11-18 17:49:25.902 [INFO ] [mqtt_service.cpp:15] [STUB] MqttService::connect broker=127.0.0.1:1883 clientId=check-A-01
+2026-11-18 17:49:25.902 [INFO ] [presentation_layer.cpp:67] 表现层已启动
+2026-11-18 17:49:25.902 [INFO ] [selftest.cpp:17] ---- 自检开始 ----
+2026-11-18 17:49:25.902 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=cmd.device.capture source=selftest
+2026-11-18 17:49:25.902 [INFO ] [device_base.cpp:69] [STUB] device[cam_front] writeCommand(CAPTURE) 本地串口链路未接入，按成功处理
+2026-11-18 17:49:25.902 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=cmd.device.capture source=web
+2026-11-18 17:49:25.903 [INFO ] [device_base.cpp:69] [STUB] device[cam_front] writeCommand(CAPTURE) 本地串口链路未接入，按成功处理
+2026-11-18 17:49:25.903 [INFO ] [selftest.cpp:54] 自检 WebRouter: code=200 body={"ok":true,"requestId":"","type":"cmd.device.capture"}
+2026-11-18 17:49:25.903 [INFO ] [selftest.cpp:62] ---- 自检通过 ----
+2026-11-18 17:49:25.903 [INFO ] [mqtt_service.cpp:30] [STUB] MqttService::disconnect
+2026-11-18 17:49:25.903 [INFO ] [web_server.cpp:35] [STUB] WebServer::stop
+2026-11-18 17:49:25.903 [INFO ] [presentation_layer.cpp:92] 表现层已停止
+2026-11-18 17:49:25.903 [INFO ] [business_layer.cpp:56] 业务层已停止
+2026-11-18 17:49:26.103 [INFO ] [device_manager.cpp:157] DeviceManager 轮询线程已停止
+2026-11-18 17:49:26.103 [INFO ] [device_base.cpp:52] device[cam_back] stop
+2026-11-18 17:49:26.104 [INFO ] [device_base.cpp:52] device[cam_front] stop
+2026-11-18 17:49:26.104 [INFO ] [device_base.cpp:52] device[cam_left] stop
+2026-11-18 17:49:26.104 [INFO ] [device_base.cpp:52] device[cam_right] stop
+2026-11-18 17:49:26.302 [INFO ] [network_gateway_service.cpp:48] [STUB] NetworkGatewayService::stop
+2026-11-18 17:49:26.303 [INFO ] [data_layer.cpp:115] 数据层已停止
+2026-11-18 17:49:26.403 [INFO ] [guard.cpp:546] 保护机制已停止
+2026-11-19 15:03:54.536 [INFO ] [device_spec_builder.cpp:228] 设备配置解析完成 7 条: /home/ztl/program/Check/check_test/config/devices.json
+2026-11-19 15:03:54.537 [INFO ] [config_manager.cpp:53] 配置加载完成: system / devices / protocols / ai（设备 7 台）
+2026-11-19 15:03:54.537 [INFO ] [app.cpp:188] ============================================================
+2026-11-19 15:03:54.537 [INFO ] [app.cpp:189]   工件缺陷检测盒  启动
+2026-11-19 15:03:54.537 [INFO ] [app.cpp:190]   盒子编号: BOX-A-01
+2026-11-19 15:03:54.537 [INFO ] [app.cpp:191]   项目根目录: /home/ztl/program/Check/check_test
+2026-11-19 15:03:54.537 [INFO ] [app.cpp:192]   配置目录: /home/ztl/program/Check/check_test/config
+2026-11-19 15:03:54.537 [INFO ] [app.cpp:193]   日志目录: /home/ztl/program/Check/check_test/log
+2026-11-19 15:03:54.538 [INFO ] [app.cpp:194]   资源状态: 进程内存=3MB 系统内存=16% 磁盘剩余=15401MB(阈值2048MB) CPU温度=46℃
+2026-11-19 15:03:54.538 [INFO ] [app.cpp:195] ============================================================
+2026-11-19 15:03:54.538 [INFO ] [guard.cpp:531] 保护机制已启动：检查周期 5000ms，暂停标记 /home/ztl/program/Check/check_test/runtime/PAUSED
+2026-11-19 15:03:54.539 [INFO ] [device_manager.cpp:68] DeviceManager 装载完成: 4 台（禁用 3，子设备收敛 0）
+2026-11-19 15:03:54.541 [INFO ] [data_layer.cpp:83] 图片目录就绪：相机 4 台，当前分区 20261119_15
+2026-11-19 15:03:54.541 [INFO ] [business_layer.cpp:30] 业务层就绪：大厅 / 安全 / 设备 / 指令 / AI
+2026-11-19 15:03:54.541 [INFO ] [presentation_layer.cpp:35] 表现层就绪：web:on(8080) mqtt:on tcp:off(9000) qt(预留)
+2026-11-19 15:03:54.541 [INFO ] [network_gateway_service.cpp:26] [STUB] NetworkGatewayService::start（主管理线程已启动）
+2026-11-19 15:03:54.541 [INFO ] [device_factory.cpp:25] [STUB] device[cam_back] start type=SERIAL_CAMERA
+2026-11-19 15:03:54.541 [INFO ] [device_factory.cpp:25] [STUB] device[cam_front] start type=SERIAL_CAMERA
+2026-11-19 15:03:54.541 [INFO ] [device_factory.cpp:25] [STUB] device[cam_left] start type=SERIAL_CAMERA
+2026-11-19 15:03:54.541 [INFO ] [device_factory.cpp:25] [STUB] device[cam_right] start type=SERIAL_CAMERA
+2026-11-19 15:03:54.542 [INFO ] [device_manager.cpp:136] DeviceManager 轮询线程已启动
+2026-11-19 15:03:54.542 [INFO ] [data_layer.cpp:99] 数据层就绪：设备 4 台
+2026-11-19 15:03:54.542 [INFO ] [business_layer.cpp:111] 存储策略：保留 24 小时，分区=小时，清理周期=600000 ms，相机目录 4 个
+2026-11-19 15:03:54.542 [INFO ] [web_server.cpp:24] [STUB] WebServer::start port=8080
+2026-11-19 15:03:54.542 [INFO ] [mqtt_service.cpp:15] [STUB] MqttService::connect broker=127.0.0.1:1883 clientId=check-A-01
+2026-11-19 15:03:54.542 [INFO ] [presentation_layer.cpp:67] 表现层已启动
+2026-11-19 15:03:54.542 [INFO ] [selftest.cpp:17] ---- 自检开始 ----
+2026-11-19 15:03:54.542 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=cmd.device.capture source=selftest
+2026-11-19 15:03:54.543 [INFO ] [device_base.cpp:69] [STUB] device[cam_front] writeCommand(CAPTURE) 本地串口链路未接入，按成功处理
+2026-11-19 15:03:54.543 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=cmd.device.capture source=web
+2026-11-19 15:03:54.543 [INFO ] [device_base.cpp:69] [STUB] device[cam_front] writeCommand(CAPTURE) 本地串口链路未接入，按成功处理
+2026-11-19 15:03:54.543 [INFO ] [selftest.cpp:54] 自检 WebRouter: code=200 body={"ok":true,"requestId":"","type":"cmd.device.capture"}
+2026-11-19 15:03:54.543 [INFO ] [selftest.cpp:62] ---- 自检通过 ----
+2026-11-19 15:03:54.543 [INFO ] [mqtt_service.cpp:30] [STUB] MqttService::disconnect
+2026-11-19 15:03:54.543 [INFO ] [web_server.cpp:35] [STUB] WebServer::stop
+2026-11-19 15:03:54.543 [INFO ] [presentation_layer.cpp:92] 表现层已停止
+2026-11-19 15:03:54.543 [INFO ] [business_layer.cpp:56] 业务层已停止
+2026-11-19 15:03:54.742 [INFO ] [device_manager.cpp:157] DeviceManager 轮询线程已停止
+2026-11-19 15:03:54.742 [INFO ] [device_base.cpp:52] device[cam_back] stop
+2026-11-19 15:03:54.742 [INFO ] [device_base.cpp:52] device[cam_front] stop
+2026-11-19 15:03:54.742 [INFO ] [device_base.cpp:52] device[cam_left] stop
+2026-11-19 15:03:54.742 [INFO ] [device_base.cpp:52] device[cam_right] stop
+2026-11-19 15:03:54.942 [INFO ] [network_gateway_service.cpp:48] [STUB] NetworkGatewayService::stop
+2026-11-19 15:03:54.942 [INFO ] [data_layer.cpp:115] 数据层已停止
+2026-11-19 15:03:55.040 [INFO ] [guard.cpp:546] 保护机制已停止
+2026-11-20 18:46:25.650 [INFO ] [device_spec_builder.cpp:228] 设备配置解析完成 7 条: /home/ztl/program/Check/check_test/config/devices.json
+2026-11-20 18:46:25.650 [INFO ] [config_manager.cpp:53] 配置加载完成: system / devices / protocols / ai（设备 7 台）
+2026-11-20 18:46:25.651 [INFO ] [app.cpp:188] ============================================================
+2026-11-20 18:46:25.651 [INFO ] [app.cpp:189]   工件缺陷检测盒  启动
+2026-11-20 18:46:25.651 [INFO ] [app.cpp:190]   盒子编号: BOX-A-01
+2026-11-20 18:46:25.651 [INFO ] [app.cpp:191]   项目根目录: /home/ztl/program/Check/check_test
+2026-11-20 18:46:25.651 [INFO ] [app.cpp:192]   配置目录: /home/ztl/program/Check/check_test/config
+2026-11-20 18:46:25.651 [INFO ] [app.cpp:193]   日志目录: /home/ztl/program/Check/check_test/log
+2026-11-20 18:46:25.651 [INFO ] [app.cpp:194]   资源状态: 进程内存=3MB 系统内存=17% 磁盘剩余=15339MB(阈值2048MB) CPU温度=45℃
+2026-11-20 18:46:25.652 [INFO ] [app.cpp:195] ============================================================
+2026-11-20 18:46:25.652 [INFO ] [guard.cpp:531] 保护机制已启动：检查周期 5000ms，暂停标记 /home/ztl/program/Check/check_test/runtime/PAUSED
+2026-11-20 18:46:25.652 [INFO ] [device_factory.cpp:79] 设备工厂注册完成: 串口相机 / 网络相机 / PLC / 网关 / GPIO灯（共 5 类）
+2026-11-20 18:46:25.652 [INFO ] [device_manager.cpp:71] DeviceManager 装载完成: 4 台（禁用 3，子设备收敛 0）
+2026-11-20 18:46:25.654 [INFO ] [data_layer.cpp:83] 图片目录就绪：相机 4 台，当前分区 20261120_18
+2026-11-20 18:46:25.654 [INFO ] [business_layer.cpp:30] 业务层就绪：大厅 / 安全 / 设备 / 指令 / AI
+2026-11-20 18:46:25.654 [INFO ] [presentation_layer.cpp:35] 表现层就绪：web:on(8080) mqtt:on tcp:off(9000) qt(预留)
+2026-11-20 18:46:25.654 [INFO ] [network_gateway_service.cpp:26] [STUB] NetworkGatewayService::start（主管理线程已启动）
+2026-11-20 18:46:25.654 [INFO ] [stub_device.cpp:12] [STUB] device[cam_back] start type=SERIAL_CAMERA
+2026-11-20 18:46:25.654 [INFO ] [stub_device.cpp:12] [STUB] device[cam_front] start type=SERIAL_CAMERA
+2026-11-20 18:46:25.655 [INFO ] [stub_device.cpp:12] [STUB] device[cam_left] start type=SERIAL_CAMERA
+2026-11-20 18:46:25.655 [INFO ] [stub_device.cpp:12] [STUB] device[cam_right] start type=SERIAL_CAMERA
+2026-11-20 18:46:25.655 [INFO ] [device_manager.cpp:139] DeviceManager 轮询线程已启动
+2026-11-20 18:46:25.655 [INFO ] [data_layer.cpp:99] 数据层就绪：设备 4 台
+2026-11-20 18:46:25.655 [INFO ] [business_layer.cpp:111] 存储策略：保留 24 小时，分区=小时，清理周期=600000 ms，相机目录 4 个
+2026-11-20 18:46:25.655 [INFO ] [web_server.cpp:24] [STUB] WebServer::start port=8080
+2026-11-20 18:46:25.655 [INFO ] [mqtt_service.cpp:15] [STUB] MqttService::connect broker=127.0.0.1:1883 clientId=check-A-01
+2026-11-20 18:46:25.655 [INFO ] [presentation_layer.cpp:67] 表现层已启动
+2026-11-20 18:46:25.655 [INFO ] [selftest.cpp:17] ---- 自检开始 ----
+2026-11-20 18:46:25.655 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=cmd.device.capture source=selftest
+2026-11-20 18:46:25.655 [INFO ] [device_base.cpp:69] [STUB] device[cam_front] writeCommand(CAPTURE) 本地串口链路未接入，按成功处理
+2026-11-20 18:46:25.656 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=cmd.device.capture source=web
+2026-11-20 18:46:25.656 [INFO ] [device_base.cpp:69] [STUB] device[cam_front] writeCommand(CAPTURE) 本地串口链路未接入，按成功处理
+2026-11-20 18:46:25.656 [INFO ] [selftest.cpp:54] 自检 WebRouter: code=200 body={"ok":true,"requestId":"","type":"cmd.device.capture"}
+2026-11-20 18:46:25.656 [INFO ] [selftest.cpp:62] ---- 自检通过 ----
+2026-11-20 18:46:25.656 [INFO ] [mqtt_service.cpp:30] [STUB] MqttService::disconnect
+2026-11-20 18:46:25.656 [INFO ] [web_server.cpp:35] [STUB] WebServer::stop
+2026-11-20 18:46:25.656 [INFO ] [presentation_layer.cpp:92] 表现层已停止
+2026-11-20 18:46:25.656 [INFO ] [business_layer.cpp:56] 业务层已停止
+2026-11-20 18:46:25.855 [INFO ] [device_manager.cpp:160] DeviceManager 轮询线程已停止
+2026-11-20 18:46:25.856 [INFO ] [device_base.cpp:52] device[cam_back] stop
+2026-11-20 18:46:25.856 [INFO ] [device_base.cpp:52] device[cam_front] stop
+2026-11-20 18:46:25.856 [INFO ] [device_base.cpp:52] device[cam_left] stop
+2026-11-20 18:46:25.856 [INFO ] [device_base.cpp:52] device[cam_right] stop
+2026-11-20 18:46:26.055 [INFO ] [network_gateway_service.cpp:48] [STUB] NetworkGatewayService::stop
+2026-11-20 18:46:26.056 [INFO ] [data_layer.cpp:115] 数据层已停止
+2026-11-20 18:46:26.153 [INFO ] [guard.cpp:546] 保护机制已停止
+2026-11-20 19:01:11.860 [INFO ] [device_spec_builder.cpp:228] 设备配置解析完成 7 条: /home/ztl/program/Check/check_test/config/devices.json
+2026-11-20 19:01:11.860 [INFO ] [config_manager.cpp:53] 配置加载完成: system / devices / protocols / ai（设备 7 台）
+2026-11-20 19:01:11.860 [INFO ] [app.cpp:188] ============================================================
+2026-11-20 19:01:11.860 [INFO ] [app.cpp:189]   工件缺陷检测盒  启动
+2026-11-20 19:01:11.860 [INFO ] [app.cpp:190]   盒子编号: BOX-A-01
+2026-11-20 19:01:11.860 [INFO ] [app.cpp:191]   项目根目录: /home/ztl/program/Check/check_test
+2026-11-20 19:01:11.860 [INFO ] [app.cpp:192]   配置目录: /home/ztl/program/Check/check_test/config
+2026-11-20 19:01:11.860 [INFO ] [app.cpp:193]   日志目录: /home/ztl/program/Check/check_test/log
+2026-11-20 19:01:11.861 [INFO ] [app.cpp:194]   资源状态: 进程内存=1MB 系统内存=18% 磁盘剩余=15338MB(阈值2048MB) CPU温度=45℃
+2026-11-20 19:01:11.861 [INFO ] [app.cpp:195] ============================================================
+2026-11-20 19:01:11.861 [INFO ] [guard.cpp:531] 保护机制已启动：检查周期 5000ms，暂停标记 /home/ztl/program/Check/check_test/third_party/runtime/PAUSED
+2026-11-20 19:01:11.861 [INFO ] [device_factory.cpp:79] 设备工厂注册完成: 串口相机 / 网络相机 / PLC / 网关 / GPIO灯（共 5 类）
+2026-11-20 19:01:11.861 [INFO ] [device_manager.cpp:71] DeviceManager 装载完成: 4 台（禁用 3，子设备收敛 0）
+2026-11-20 19:01:11.863 [INFO ] [data_layer.cpp:83] 图片目录就绪：相机 4 台，当前分区 20261120_19
+2026-11-20 19:01:11.863 [INFO ] [business_layer.cpp:30] 业务层就绪：大厅 / 安全 / 设备 / 指令 / AI
+2026-11-20 19:01:11.863 [INFO ] [presentation_layer.cpp:35] 表现层就绪：web:on(8080) mqtt:on tcp:off(9000) qt(预留)
+2026-11-20 19:01:11.863 [INFO ] [network_gateway_service.cpp:26] [STUB] NetworkGatewayService::start（主管理线程已启动）
+2026-11-20 19:01:11.863 [INFO ] [stub_device.cpp:12] [STUB] device[cam_back] start type=SERIAL_CAMERA
+2026-11-20 19:01:11.863 [INFO ] [stub_device.cpp:12] [STUB] device[cam_front] start type=SERIAL_CAMERA
+2026-11-20 19:01:11.863 [INFO ] [stub_device.cpp:12] [STUB] device[cam_left] start type=SERIAL_CAMERA
+2026-11-20 19:01:11.863 [INFO ] [stub_device.cpp:12] [STUB] device[cam_right] start type=SERIAL_CAMERA
+2026-11-20 19:01:11.864 [INFO ] [device_manager.cpp:139] DeviceManager 轮询线程已启动
+2026-11-20 19:01:11.864 [INFO ] [data_layer.cpp:99] 数据层就绪：设备 4 台
+2026-11-20 19:01:11.864 [INFO ] [business_layer.cpp:111] 存储策略：保留 24 小时，分区=小时，清理周期=600000 ms，相机目录 4 个
+2026-11-20 19:01:11.864 [INFO ] [web_server.cpp:24] [STUB] WebServer::start port=8080
+2026-11-20 19:01:11.864 [INFO ] [mqtt_service.cpp:15] [STUB] MqttService::connect broker=127.0.0.1:1883 clientId=check-A-01
+2026-11-20 19:01:11.864 [INFO ] [presentation_layer.cpp:67] 表现层已启动
+2026-11-20 19:01:11.864 [INFO ] [selftest.cpp:17] ---- 自检开始 ----
+2026-11-20 19:01:11.864 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=cmd.device.capture source=selftest
+2026-11-20 19:01:11.864 [INFO ] [device_base.cpp:69] [STUB] device[cam_front] writeCommand(CAPTURE) 本地串口链路未接入，按成功处理
+2026-11-20 19:01:11.864 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=cmd.device.capture source=web
+2026-11-20 19:01:11.864 [INFO ] [device_base.cpp:69] [STUB] device[cam_front] writeCommand(CAPTURE) 本地串口链路未接入，按成功处理
+2026-11-20 19:01:11.864 [INFO ] [selftest.cpp:54] 自检 WebRouter: code=200 body={"ok":true,"requestId":"","type":"cmd.device.capture"}
+2026-11-20 19:01:11.864 [INFO ] [selftest.cpp:62] ---- 自检通过 ----
+2026-11-20 19:01:11.864 [INFO ] [mqtt_service.cpp:30] [STUB] MqttService::disconnect
+2026-11-20 19:01:11.864 [INFO ] [web_server.cpp:35] [STUB] WebServer::stop
+2026-11-20 19:01:11.864 [INFO ] [presentation_layer.cpp:92] 表现层已停止
+2026-11-20 19:01:11.865 [INFO ] [business_layer.cpp:56] 业务层已停止
+2026-11-20 19:01:12.064 [INFO ] [device_manager.cpp:160] DeviceManager 轮询线程已停止
+2026-11-20 19:01:12.064 [INFO ] [device_base.cpp:52] device[cam_back] stop
+2026-11-20 19:01:12.064 [INFO ] [device_base.cpp:52] device[cam_front] stop
+2026-11-20 19:01:12.064 [INFO ] [device_base.cpp:52] device[cam_left] stop
+2026-11-20 19:01:12.064 [INFO ] [device_base.cpp:52] device[cam_right] stop
+2026-11-20 19:01:12.264 [INFO ] [network_gateway_service.cpp:48] [STUB] NetworkGatewayService::stop
+2026-11-20 19:01:12.264 [INFO ] [data_layer.cpp:115] 数据层已停止
+2026-11-20 19:01:12.363 [INFO ] [guard.cpp:546] 保护机制已停止
+2026-11-20 19:18:37.706 [INFO ] [device_spec_builder.cpp:228] 设备配置解析完成 7 条: /home/ztl/program/Check/check_test/config/devices.json
+2026-11-20 19:18:37.707 [INFO ] [config_manager.cpp:53] 配置加载完成: system / devices / protocols / ai（设备 7 台）
+2026-11-20 19:18:37.708 [INFO ] [app.cpp:188] ============================================================
+2026-11-20 19:18:37.708 [INFO ] [app.cpp:189]   工件缺陷检测盒  启动
+2026-11-20 19:18:37.708 [INFO ] [app.cpp:190]   盒子编号: BOX-A-01
+2026-11-20 19:18:37.708 [INFO ] [app.cpp:191]   项目根目录: /home/ztl/program/Check/check_test
+2026-11-20 19:18:37.708 [INFO ] [app.cpp:192]   配置目录: /home/ztl/program/Check/check_test/config
+2026-11-20 19:18:37.708 [INFO ] [app.cpp:193]   日志目录: /home/ztl/program/Check/check_test/log
+2026-11-20 19:18:37.709 [INFO ] [app.cpp:194]   资源状态: 进程内存=1MB 系统内存=18% 磁盘剩余=15342MB(阈值2048MB) CPU温度=40℃
+2026-11-20 19:18:37.710 [INFO ] [app.cpp:195] ============================================================
+2026-11-20 19:18:37.710 [INFO ] [guard.cpp:531] 保护机制已启动：检查周期 5000ms，暂停标记 /home/ztl/program/Check/check_test/third_party/runtime/PAUSED
+2026-11-20 19:18:37.711 [INFO ] [device_factory.cpp:79] 设备工厂注册完成: 串口相机 / 网络相机 / PLC / 网关 / GPIO灯（共 5 类）
+2026-11-20 19:18:37.711 [INFO ] [device_manager.cpp:71] DeviceManager 装载完成: 4 台（禁用 3，子设备收敛 0）
+2026-11-20 19:18:37.711 [INFO ] [data_layer.cpp:83] 图片目录就绪：相机 4 台，当前分区 20261120_19
+2026-11-20 19:18:37.711 [INFO ] [business_layer.cpp:30] 业务层就绪：大厅 / 安全 / 设备 / 指令 / AI
+2026-11-20 19:18:37.712 [INFO ] [presentation_layer.cpp:35] 表现层就绪：web:on(8080) mqtt:on tcp:off(9000) qt(预留)
+2026-11-20 19:18:37.712 [INFO ] [network_gateway_service.cpp:26] [STUB] NetworkGatewayService::start（主管理线程已启动）
+2026-11-20 19:18:37.712 [INFO ] [stub_device.cpp:12] [STUB] device[cam_back] start type=SERIAL_CAMERA
+2026-11-20 19:18:37.712 [INFO ] [stub_device.cpp:12] [STUB] device[cam_front] start type=SERIAL_CAMERA
+2026-11-20 19:18:37.713 [INFO ] [stub_device.cpp:12] [STUB] device[cam_left] start type=SERIAL_CAMERA
+2026-11-20 19:18:37.713 [INFO ] [stub_device.cpp:12] [STUB] device[cam_right] start type=SERIAL_CAMERA
+2026-11-20 19:18:37.713 [INFO ] [device_manager.cpp:139] DeviceManager 轮询线程已启动
+2026-11-20 19:18:37.713 [INFO ] [data_layer.cpp:99] 数据层就绪：设备 4 台
+2026-11-20 19:18:37.714 [INFO ] [business_layer.cpp:111] 存储策略：保留 24 小时，分区=小时，清理周期=600000 ms，相机目录 4 个
+2026-11-20 19:18:37.714 [INFO ] [web_server.cpp:24] [STUB] WebServer::start port=8080
+2026-11-20 19:18:37.715 [INFO ] [mqtt_service.cpp:15] [STUB] MqttService::connect broker=127.0.0.1:1883 clientId=check-A-01
+2026-11-20 19:18:37.715 [INFO ] [presentation_layer.cpp:67] 表现层已启动
+2026-11-20 19:18:37.715 [INFO ] [app.cpp:213] 运行中，Ctrl+C 退出（资源越限或异常会由保护机制自动暂停）
+2026-11-20 19:18:37.795 [INFO ] [business_layer.cpp:123] 存储清理：删除过期小时分区 36 个
+2026-11-20 19:18:42.722 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=event.heartbeat source=timer
+2026-11-20 19:18:47.750 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=event.heartbeat source=timer
+2026-11-20 19:18:52.775 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=event.heartbeat source=timer
+2026-11-20 19:18:57.800 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=event.heartbeat source=timer
+2026-11-20 19:19:02.824 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=event.heartbeat source=timer
+2026-11-20 19:19:07.849 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=event.heartbeat source=timer
+2026-11-20 19:19:12.873 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=event.heartbeat source=timer
+2026-11-20 19:19:17.900 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=event.heartbeat source=timer
+2026-11-20 19:19:22.924 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=event.heartbeat source=timer
+2026-11-20 19:19:27.949 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=event.heartbeat source=timer
+2026-11-20 19:19:32.973 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=event.heartbeat source=timer
+2026-11-20 19:19:35.978 [INFO ] [app.cpp:226] 收到退出信号，开始停止服务
+2026-11-20 19:19:35.978 [INFO ] [mqtt_service.cpp:30] [STUB] MqttService::disconnect
+2026-11-20 19:19:35.978 [INFO ] [web_server.cpp:35] [STUB] WebServer::stop
+2026-11-20 19:19:35.978 [INFO ] [presentation_layer.cpp:92] 表现层已停止
+2026-11-20 19:19:35.978 [INFO ] [business_layer.cpp:56] 业务层已停止
+2026-11-20 19:19:36.178 [INFO ] [device_manager.cpp:160] DeviceManager 轮询线程已停止
+2026-11-20 19:19:36.179 [INFO ] [device_base.cpp:52] device[cam_back] stop
+2026-11-20 19:19:36.179 [INFO ] [device_base.cpp:52] device[cam_front] stop
+2026-11-20 19:19:36.179 [INFO ] [device_base.cpp:52] device[cam_left] stop
+2026-11-20 19:19:36.179 [INFO ] [device_base.cpp:52] device[cam_right] stop
+2026-11-20 19:19:36.379 [INFO ] [network_gateway_service.cpp:48] [STUB] NetworkGatewayService::stop
+2026-11-20 19:19:36.379 [INFO ] [data_layer.cpp:115] 数据层已停止
+2026-11-20 19:19:36.456 [INFO ] [guard.cpp:546] 保护机制已停止
+2026-11-20 19:51:59.565 [INFO ] [device_spec_builder.cpp:228] 设备配置解析完成 7 条: /home/ztl/program/Check/check_test/config/devices.json
+2026-11-20 19:51:59.565 [INFO ] [config_manager.cpp:53] 配置加载完成: system / devices / protocols / ai（设备 7 台）
+2026-11-20 19:51:59.566 [INFO ] [app.cpp:188] ============================================================
+2026-11-20 19:51:59.566 [INFO ] [app.cpp:189]   工件缺陷检测盒  启动
+2026-11-20 19:51:59.566 [INFO ] [app.cpp:190]   盒子编号: BOX-A-01
+2026-11-20 19:51:59.566 [INFO ] [app.cpp:191]   项目根目录: /home/ztl/program/Check/check_test
+2026-11-20 19:51:59.566 [INFO ] [app.cpp:192]   配置目录: /home/ztl/program/Check/check_test/config
+2026-11-20 19:51:59.566 [INFO ] [app.cpp:193]   日志目录: /home/ztl/program/Check/check_test/log
+2026-11-20 19:51:59.566 [INFO ] [app.cpp:194]   资源状态: 进程内存=3MB 系统内存=16% 磁盘剩余=14276MB(阈值2048MB) CPU温度=46℃
+2026-11-20 19:51:59.566 [INFO ] [app.cpp:195] ============================================================
+2026-11-20 19:51:59.567 [INFO ] [guard.cpp:531] 保护机制已启动：检查周期 5000ms，暂停标记 /home/ztl/program/Check/check_test/third_party/runtime/PAUSED
+2026-11-20 19:51:59.567 [INFO ] [device_factory.cpp:79] 设备工厂注册完成: 串口相机 / 网络相机 / PLC / 网关 / GPIO灯（共 5 类）
+2026-11-20 19:51:59.567 [INFO ] [device_manager.cpp:71] DeviceManager 装载完成: 4 台（禁用 3，子设备收敛 0）
+2026-11-20 19:51:59.567 [INFO ] [data_layer.cpp:83] 图片目录就绪：相机 4 台，当前分区 20261120_19
+2026-11-20 19:51:59.567 [INFO ] [business_layer.cpp:30] 业务层就绪：大厅 / 安全 / 设备 / 指令 / AI
+2026-11-20 19:51:59.567 [INFO ] [presentation_layer.cpp:35] 表现层就绪：web:on(8080) mqtt:on tcp:off(9000) qt(预留)
+2026-11-20 19:51:59.567 [INFO ] [network_gateway_service.cpp:26] [STUB] NetworkGatewayService::start（主管理线程已启动）
+2026-11-20 19:51:59.568 [INFO ] [stub_device.cpp:12] [STUB] device[cam_back] start type=SERIAL_CAMERA
+2026-11-20 19:51:59.568 [INFO ] [stub_device.cpp:12] [STUB] device[cam_front] start type=SERIAL_CAMERA
+2026-11-20 19:51:59.568 [INFO ] [stub_device.cpp:12] [STUB] device[cam_left] start type=SERIAL_CAMERA
+2026-11-20 19:51:59.568 [INFO ] [stub_device.cpp:12] [STUB] device[cam_right] start type=SERIAL_CAMERA
+2026-11-20 19:51:59.568 [INFO ] [device_manager.cpp:139] DeviceManager 轮询线程已启动
+2026-11-20 19:51:59.568 [INFO ] [data_layer.cpp:99] 数据层就绪：设备 4 台
+2026-11-20 19:51:59.568 [INFO ] [business_layer.cpp:111] 存储策略：保留 24 小时，分区=小时，清理周期=600000 ms，相机目录 4 个
+2026-11-20 19:51:59.568 [INFO ] [web_server.cpp:24] [STUB] WebServer::start port=8080
+2026-11-20 19:51:59.568 [INFO ] [mqtt_service.cpp:15] [STUB] MqttService::connect broker=127.0.0.1:1883 clientId=check-A-01
+2026-11-20 19:51:59.568 [INFO ] [presentation_layer.cpp:67] 表现层已启动
+2026-11-20 19:51:59.568 [INFO ] [selftest.cpp:17] ---- 自检开始 ----
+2026-11-20 19:51:59.569 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=cmd.device.capture source=selftest
+2026-11-20 19:51:59.569 [INFO ] [device_base.cpp:69] [STUB] device[cam_front] writeCommand(CAPTURE) 本地串口链路未接入，按成功处理
+2026-11-20 19:51:59.569 [INFO ] [hall_service.cpp:17] HallService 收到消息 type=cmd.device.capture source=web
+2026-11-20 19:51:59.569 [INFO ] [device_base.cpp:69] [STUB] device[cam_front] writeCommand(CAPTURE) 本地串口链路未接入，按成功处理
+2026-11-20 19:51:59.569 [INFO ] [selftest.cpp:54] 自检 WebRouter: code=200 body={"ok":true,"requestId":"","type":"cmd.device.capture"}
+2026-11-20 19:51:59.569 [INFO ] [selftest.cpp:62] ---- 自检通过 ----
+2026-11-20 19:51:59.569 [INFO ] [mqtt_service.cpp:30] [STUB] MqttService::disconnect
+2026-11-20 19:51:59.569 [INFO ] [web_server.cpp:35] [STUB] WebServer::stop
+2026-11-20 19:51:59.569 [INFO ] [presentation_layer.cpp:92] 表现层已停止
+2026-11-20 19:51:59.619 [INFO ] [business_layer.cpp:56] 业务层已停止
+2026-11-20 19:51:59.779 [INFO ] [device_manager.cpp:160] DeviceManager 轮询线程已停止
+2026-11-20 19:51:59.779 [INFO ] [device_base.cpp:52] device[cam_back] stop
+2026-11-20 19:51:59.779 [INFO ] [device_base.cpp:52] device[cam_front] stop
+2026-11-20 19:51:59.779 [INFO ] [device_base.cpp:52] device[cam_left] stop
+2026-11-20 19:51:59.779 [INFO ] [device_base.cpp:52] device[cam_right] stop
+2026-11-20 19:51:59.969 [INFO ] [network_gateway_service.cpp:48] [STUB] NetworkGatewayService::stop
+2026-11-20 19:51:59.970 [INFO ] [data_layer.cpp:115] 数据层已停止
+2026-11-20 19:51:59.970 [INFO ] [guard.cpp:546] 保护机制已停止
+2026-11-20 20:13:27.670 [INFO ] [device_spec_builder.cpp:257] 设备配置解析完成 12 条: /home/ztl/program/Check/check_test/config/devices.json
+2026-11-20 20:13:27.671 [INFO ] [config_manager.cpp:53] 配置加载完成: system / devices / protocols / ai（设备 12 台）
+2026-11-20 20:13:27.671 [INFO ] [app.cpp:188] ============================================================
+2026-11-20 20:13:27.671 [INFO ] [app.cpp:189]   工件缺陷检测盒  启动
+2026-11-20 20:13:27.671 [INFO ] [app.cpp:190]   盒子编号: BOX-A-01
+2026-11-20 20:13:27.671 [INFO ] [app.cpp:191]   项目根目录: /home/ztl/program/Check/check_test
+2026-11-20 20:13:27.671 [INFO ] [app.cpp:192]   配置目录: /home/ztl/program/Check/check_test/config
+2026-11-20 20:13:27.671 [INFO ] [app.cpp:193]   日志目录: /home/ztl/program/Check/check_test/log
+2026-11-20 20:13:27.672 [INFO ] [app.cpp:194]   资源状态: 进程内存=1MB 系统内存=16% 磁盘剩余=14269MB(阈值2048MB) CPU温度=47℃
+2026-11-20 20:13:27.672 [INFO ] [app.cpp:195] ============================================================
+2026-11-20 20:13:27.672 [INFO ] [guard.cpp:531] 保护机制已启动：检查周期 5000ms，暂停标记 /home/ztl/program/Check/check_test/third_party/runtime/PAUSED
+2026-11-20 20:13:27.672 [INFO ] [device_factory.cpp:81] 设备工厂注册完成: 串口相机 / 网络相机 / PLC / 网关 / GPIO灯 / 传输带（共 6 类）
+2026-11-20 20:13:27.672 [INFO ] [device_manager.cpp:71] DeviceManager 装载完成: 9 台（禁用 3，子设备收敛 0）
+2026-11-20 20:13:27.674 [INFO ] [data_layer.cpp:83] 图片目录就绪：相机 4 台，当前分区 20261120_20
+2026-11-20 20:13:27.674 [INFO ] [business_layer.cpp:31] 业务层就绪：大厅 / 安全 / 设备 / 指令 / AI / 检测流程
+2026-11-20 20:13:27.674 [INFO ] [presentation_layer.cpp:35] 表现层就绪：web:on(8080) mqtt:on tcp:off(9000) qt(预留)
+2026-11-20 20:13:27.675 [INFO ] [network_gateway_service.cpp:26] [STUB] NetworkGatewayService::start（主管理线程已启动）
+2026-11-20 20:13:27.675 [INFO ] [stub_device.cpp:12] [STUB] device[cam_back] start type=SERIAL_CAMERA
+2026-11-20 20:13:27.675 [INFO ] [stub_device.cpp:12] [STUB] device[cam_front] start type=SERIAL_CAMERA
+2026-11-20 20:13:27.675 [INFO ] [stub_device.cpp:12] [STUB] device[cam_left] start type=SERIAL_CAMERA
+2026-11-20 20:13:27.675 [INFO ] [stub_device.cpp:12] [STUB] device[cam_right] start type=SERIAL_CAMERA
+2026-11-20 20:13:27.675 [INFO ] [device_base.cpp:39] device[conveyor_main] start (type=CONVEYOR)
+2026-11-20 20:13:27.675 [INFO ] [conveyor_device.cpp:32] 传输带[conveyor_main] 就绪：送料 3000 ms / 退料 3000 ms / 停稳 500 ms（驱动实现为空）
+2026-11-20 20:13:27.675 [INFO ] [stub_device.cpp:12] [STUB] device[light_back] start type=GPIO_LIGHT
+2026-11-20 20:13:27.675 [INFO ] [stub_device.cpp:12] [STUB] device[light_front] start type=GPIO_LIGHT
+2026-11-20 20:13:27.675 [INFO ] [stub_device.cpp:12] [STUB] device[light_left] start type=GPIO_LIGHT
+2026-11-20 20:13:27.675 [INFO ] [stub_device.cpp:12] [STUB] device[light_right] start type=GPIO_LIGHT
+2026-11-20 20:13:27.675 [INFO ] [device_manager.cpp:139] DeviceManager 轮询线程已启动
+2026-11-20 20:13:27.675 [INFO ] [data_layer.cpp:99] 数据层就绪：设备 9 台
+2026-11-20 20:13:27.675 [INFO ] [inspection_service.cpp:59] 检测流程服务已启动（当前实现为桩：传输带与相机均无真实驱动）
+2026-11-20 20:13:27.676 [INFO ] [business_layer.cpp:117] 存储策略：保留 24 小时，分区=小时，清理周期=600000 ms，相机目录 4 个
+2026-11-20 20:13:27.676 [INFO ] [web_server.cpp:24] [STUB] WebServer::start port=8080
+2026-11-20 20:13:27.676 [INFO ] [mqtt_service.cpp:15] [STUB] MqttService::connect broker=127.0.0.1:1883 clientId=check-A-01
+2026-11-20 20:13:27.676 [INFO ] [presentation_layer.cpp:67] 表现层已启动
+2026-11-20 20:13:27.676 [INFO ] [selftest.cpp:19] ---- 自检开始 ----
+2026-11-20 20:13:27.676 [INFO ] [hall_service.cpp:18] HallService 收到消息 type=cmd.device.capture source=selftest
+2026-11-20 20:13:27.676 [INFO ] [stub_device.cpp:30] [STUB] device[cam_front] writeCommand(CAPTURE) 已接受（无真实驱动）
+2026-11-20 20:13:27.676 [INFO ] [hall_service.cpp:18] HallService 收到消息 type=cmd.inspect.start source=selftest
+2026-11-20 20:13:27.677 [INFO ] [inspection_service.cpp:234] [检测] 开始 id=WP20261120201327000 工件=SELFTEST-001 触发=selftest 机位=4 dryRun=1
+2026-11-20 20:13:27.677 [INFO ] [inspection_service.cpp:240] [检测] 1/5 送料：正转 0 ms
+2026-11-20 20:13:27.677 [INFO ] [conveyor_device.cpp:43] [STUB] 传输带[conveyor_main] 正转（送料）
+2026-11-20 20:13:27.677 [INFO ] [conveyor_device.cpp:61] [STUB] 传输带[conveyor_main] 停止
+2026-11-20 20:13:27.677 [INFO ] [inspection_service.cpp:253] [检测] 1/5 到位停稳 0 ms
+2026-11-20 20:13:27.677 [INFO ] [inspection_service.cpp:260] [检测] 2/5 四机位轮流拍照
+2026-11-20 20:13:27.677 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(ON) 已接受（无真实驱动）
+2026-11-20 20:13:27.677 [INFO ] [stub_device.cpp:30] [STUB] device[cam_front] writeCommand(CAPTURE) 已接受（无真实驱动）
+2026-11-20 20:13:27.677 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-20 20:13:27.677 [WARN ] [inspection_service.cpp:302] [检测] dryRun: 机位 front 无图像，用空帧继续
+2026-11-20 20:13:27.677 [INFO ] [inspection_service.cpp:322] [检测] 机位 front: 识别 ok=1 label=UNKNOWN score=0.00 count=0 → OK
+2026-11-20 20:13:27.677 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(ON) 已接受（无真实驱动）
+2026-11-20 20:13:27.677 [INFO ] [stub_device.cpp:30] [STUB] device[cam_back] writeCommand(CAPTURE) 已接受（无真实驱动）
+2026-11-20 20:13:27.677 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-20 20:13:27.677 [WARN ] [inspection_service.cpp:302] [检测] dryRun: 机位 back 无图像，用空帧继续
+2026-11-20 20:13:27.677 [INFO ] [inspection_service.cpp:322] [检测] 机位 back: 识别 ok=1 label=UNKNOWN score=0.00 count=0 → OK
+2026-11-20 20:13:27.677 [INFO ] [stub_device.cpp:30] [STUB] device[light_left] writeCommand(ON) 已接受（无真实驱动）
+2026-11-20 20:13:27.677 [INFO ] [stub_device.cpp:30] [STUB] device[cam_left] writeCommand(CAPTURE) 已接受（无真实驱动）
+2026-11-20 20:13:27.677 [INFO ] [stub_device.cpp:30] [STUB] device[light_left] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-20 20:13:27.677 [WARN ] [inspection_service.cpp:302] [检测] dryRun: 机位 left 无图像，用空帧继续
+2026-11-20 20:13:27.677 [INFO ] [inspection_service.cpp:322] [检测] 机位 left: 识别 ok=1 label=UNKNOWN score=0.00 count=0 → OK
+2026-11-20 20:13:27.677 [INFO ] [stub_device.cpp:30] [STUB] device[light_right] writeCommand(ON) 已接受（无真实驱动）
+2026-11-20 20:13:27.677 [INFO ] [stub_device.cpp:30] [STUB] device[cam_right] writeCommand(CAPTURE) 已接受（无真实驱动）
+2026-11-20 20:13:27.677 [INFO ] [stub_device.cpp:30] [STUB] device[light_right] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-20 20:13:27.677 [WARN ] [inspection_service.cpp:302] [检测] dryRun: 机位 right 无图像，用空帧继续
+2026-11-20 20:13:27.677 [INFO ] [inspection_service.cpp:322] [检测] 机位 right: 识别 ok=1 label=UNKNOWN score=0.00 count=0 → OK
+2026-11-20 20:13:27.678 [INFO ] [inspection_service.cpp:350] [检测] 3/5 汇总：OK 缺陷数=0 机位=4 用时=1 ms
+2026-11-20 20:13:27.678 [INFO ] [stub_inspection_record_repository.cpp:24] [STUB] 检测记录已入库 id=WP20261120201327000 qualified=1 机位=4 缺陷数=0（内存，未落盘）
+2026-11-20 20:13:27.678 [INFO ] [inspection_service.cpp:369] [检测] 4/5 退料：反转 0 ms（配置 auto_return）
+2026-11-20 20:13:27.678 [INFO ] [conveyor_device.cpp:52] [STUB] 传输带[conveyor_main] 反转（退料）
+2026-11-20 20:13:27.678 [INFO ] [conveyor_device.cpp:61] [STUB] 传输带[conveyor_main] 停止
+2026-11-20 20:13:27.678 [INFO ] [inspection_service.cpp:385] [检测] 5/5 完成 id=WP20261120201327000 结论=OK
+2026-11-20 20:13:27.976 [INFO ] [hall_service.cpp:18] HallService 收到消息 type=cmd.device.capture source=web
+2026-11-20 20:13:27.977 [INFO ] [stub_device.cpp:30] [STUB] device[cam_front] writeCommand(CAPTURE) 已接受（无真实驱动）
+2026-11-20 20:13:27.977 [INFO ] [selftest.cpp:75] 自检 WebRouter: code=200 body={"ok":true,"requestId":"","type":"cmd.device.capture"}
+2026-11-20 20:13:27.977 [INFO ] [selftest.cpp:83] ---- 自检通过 ----
+2026-11-20 20:13:27.977 [INFO ] [mqtt_service.cpp:30] [STUB] MqttService::disconnect
+2026-11-20 20:13:27.977 [INFO ] [web_server.cpp:35] [STUB] WebServer::stop
+2026-11-20 20:13:27.977 [INFO ] [presentation_layer.cpp:92] 表现层已停止
+2026-11-20 20:13:27.977 [INFO ] [inspection_service.cpp:88] 检测流程服务已停止
+2026-11-20 20:13:27.977 [INFO ] [business_layer.cpp:62] 业务层已停止
+2026-11-20 20:13:28.076 [INFO ] [device_manager.cpp:160] DeviceManager 轮询线程已停止
+2026-11-20 20:13:28.076 [INFO ] [device_base.cpp:52] device[cam_back] stop
+2026-11-20 20:13:28.076 [INFO ] [device_base.cpp:52] device[cam_front] stop
+2026-11-20 20:13:28.076 [INFO ] [device_base.cpp:52] device[cam_left] stop
+2026-11-20 20:13:28.076 [INFO ] [device_base.cpp:52] device[cam_right] stop
+2026-11-20 20:13:28.076 [INFO ] [device_base.cpp:52] device[conveyor_main] stop
+2026-11-20 20:13:28.076 [INFO ] [device_base.cpp:52] device[light_back] stop
+2026-11-20 20:13:28.076 [INFO ] [device_base.cpp:52] device[light_front] stop
+2026-11-20 20:13:28.076 [INFO ] [device_base.cpp:52] device[light_left] stop
+2026-11-20 20:13:28.076 [INFO ] [device_base.cpp:52] device[light_right] stop
+2026-11-20 20:13:28.276 [INFO ] [network_gateway_service.cpp:48] [STUB] NetworkGatewayService::stop
+2026-11-20 20:13:28.276 [INFO ] [data_layer.cpp:115] 数据层已停止
+2026-11-20 20:13:28.374 [INFO ] [guard.cpp:546] 保护机制已停止
+2026-11-20 20:59:02.759 [INFO ] [device_spec_builder.cpp:257] 设备配置解析完成 12 条: /home/ztl/program/Check/check_test/config/devices.json
+2026-11-20 20:59:02.760 [INFO ] [config_manager.cpp:53] 配置加载完成: system / devices / protocols / ai（设备 12 台）
+2026-11-20 20:59:02.760 [INFO ] [app.cpp:188] ============================================================
+2026-11-20 20:59:02.760 [INFO ] [app.cpp:189]   工件缺陷检测盒  启动
+2026-11-20 20:59:02.760 [INFO ] [app.cpp:190]   盒子编号: BOX-A-01
+2026-11-20 20:59:02.760 [INFO ] [app.cpp:191]   项目根目录: /home/ztl/program/Check/check_test
+2026-11-20 20:59:02.760 [INFO ] [app.cpp:192]   配置目录: /home/ztl/program/Check/check_test/config
+2026-11-20 20:59:02.760 [INFO ] [app.cpp:193]   日志目录: /home/ztl/program/Check/check_test/log
+2026-11-20 20:59:02.762 [INFO ] [app.cpp:194]   资源状态: 进程内存=1MB 系统内存=15% 磁盘剩余=14264MB(阈值2048MB) CPU温度=50℃
+2026-11-20 20:59:02.762 [INFO ] [app.cpp:195] ============================================================
+2026-11-20 20:59:02.762 [INFO ] [guard.cpp:531] 保护机制已启动：检查周期 5000ms，暂停标记 /home/ztl/program/Check/check_test/third_party/runtime/PAUSED
+2026-11-20 20:59:02.763 [INFO ] [device_factory.cpp:81] 设备工厂注册完成: 串口相机 / 网络相机 / PLC / 网关 / GPIO灯 / 传输带（共 6 类）
+2026-11-20 20:59:02.763 [INFO ] [device_manager.cpp:71] DeviceManager 装载完成: 7 台（禁用 5，子设备收敛 0）
+2026-11-20 20:59:02.763 [INFO ] [data_layer.cpp:83] 图片目录就绪：相机 2 台，当前分区 20261120_20
+2026-11-20 20:59:02.763 [INFO ] [business_layer.cpp:31] 业务层就绪：大厅 / 安全 / 设备 / 指令 / AI / 检测流程
+2026-11-20 20:59:02.763 [INFO ] [presentation_layer.cpp:35] 表现层就绪：web:on(8080) mqtt:on tcp:off(9000) qt(预留)
+2026-11-20 20:59:02.763 [INFO ] [network_gateway_service.cpp:26] [STUB] NetworkGatewayService::start（主管理线程已启动）
+2026-11-20 20:59:02.914 [INFO ] [serial_camera_device.cpp:111] 相机就绪：cam_back → /dev/ttyACM1 @921600（等待 CAPTURE 触发拍照）
+2026-11-20 20:59:03.065 [INFO ] [serial_camera_device.cpp:111] 相机就绪：cam_front → /dev/ttyACM0 @921600（等待 CAPTURE 触发拍照）
+2026-11-20 20:59:03.065 [INFO ] [device_base.cpp:39] device[conveyor_main] start (type=CONVEYOR)
+2026-11-20 20:59:03.065 [INFO ] [conveyor_device.cpp:32] 传输带[conveyor_main] 就绪：送料 3000 ms / 退料 3000 ms / 停稳 500 ms（驱动实现为空）
+2026-11-20 20:59:03.065 [INFO ] [stub_device.cpp:12] [STUB] device[light_back] start type=GPIO_LIGHT
+2026-11-20 20:59:03.065 [INFO ] [stub_device.cpp:12] [STUB] device[light_front] start type=GPIO_LIGHT
+2026-11-20 20:59:03.065 [INFO ] [stub_device.cpp:12] [STUB] device[light_left] start type=GPIO_LIGHT
+2026-11-20 20:59:03.065 [INFO ] [stub_device.cpp:12] [STUB] device[light_right] start type=GPIO_LIGHT
+2026-11-20 20:59:03.065 [INFO ] [device_manager.cpp:139] DeviceManager 轮询线程已启动
+2026-11-20 20:59:03.065 [INFO ] [data_layer.cpp:99] 数据层就绪：设备 7 台
+2026-11-20 20:59:03.066 [INFO ] [inspection_service.cpp:59] 检测流程服务已启动（串口相机 + RKNN 外部推理；传输带仍为桩驱动）
+2026-11-20 20:59:03.066 [INFO ] [business_layer.cpp:133] 存储策略：保留 24 小时，分区=小时，清理周期=600000 ms，相机目录 2 个
+2026-11-20 20:59:03.066 [INFO ] [web_server.cpp:24] [STUB] WebServer::start port=8080
+2026-11-20 20:59:03.066 [INFO ] [mqtt_service.cpp:15] [STUB] MqttService::connect broker=127.0.0.1:1883 clientId=check-A-01
+2026-11-20 20:59:03.066 [INFO ] [presentation_layer.cpp:67] 表现层已启动
+2026-11-20 20:59:03.066 [INFO ] [business_layer.cpp:77] 现场验证：开始一次完整检测（dryRun=0）
+2026-11-20 20:59:03.066 [INFO ] [inspection_service.cpp:234] [检测] 开始 id=WP20261120205903000 工件=- 触发=cli 机位=2 dryRun=0
+2026-11-20 20:59:03.066 [INFO ] [inspection_service.cpp:240] [检测] 1/5 送料：正转 3000 ms
+2026-11-20 20:59:03.066 [INFO ] [conveyor_device.cpp:43] [STUB] 传输带[conveyor_main] 正转（送料）
+2026-11-20 20:59:06.077 [INFO ] [conveyor_device.cpp:61] [STUB] 传输带[conveyor_main] 停止
+2026-11-20 20:59:06.077 [INFO ] [inspection_service.cpp:253] [检测] 1/5 到位停稳 500 ms
+2026-11-20 20:59:06.579 [INFO ] [inspection_service.cpp:260] [检测] 2/5 四机位轮流拍照
+2026-11-20 20:59:06.579 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(ON) 已接受（无真实驱动）
+2026-11-20 20:59:07.408 [INFO ] [serial_camera_device.cpp:446] 相机 cam_front 拍照完成：/home/ztl/program/Check/check_test/photo/raw/front/20261120_20/20261120_205907_407_cam_front.jpg（145275 字节 2560x1440）
+2026-11-20 20:59:07.409 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-20 20:59:07.409 [INFO ] [ai_service.cpp:193] [AI] 推理通道就绪：/home/ztl/program/Check/check_test/third_party/rknn_model_zoo/install/rk356x_linux_aarch64/rknn_yolov5_demo/rknn_yolov5_demo
+2026-11-20 20:59:08.087 [INFO ] [hall_service.cpp:18] HallService 收到消息 type=event.heartbeat source=timer
+2026-11-20 20:59:09.164 [INFO ] [ai_service.cpp:340] [AI] 识别完成：0 个目标 最高=NONE(0.00) 用时=1743ms 结果图=/home/ztl/program/Check/check_test/photo/result/front/20261120_20/20261120_205907_407_cam_front.png
+2026-11-20 20:59:09.165 [INFO ] [inspection_service.cpp:335] [检测] 机位 front: 识别 ok=1 label=NONE score=0.00 count=0 → OK
+2026-11-20 20:59:10.670 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(ON) 已接受（无真实驱动）
+2026-11-20 20:59:11.503 [INFO ] [serial_camera_device.cpp:446] 相机 cam_back 拍照完成：/home/ztl/program/Check/check_test/photo/raw/back/20261120_20/20261120_205911_501_cam_back.jpg（297314 字节 2560x1440）
+2026-11-20 20:59:11.504 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-20 20:59:13.109 [INFO ] [hall_service.cpp:18] HallService 收到消息 type=event.heartbeat source=timer
+2026-11-20 20:59:13.802 [INFO ] [ai_service.cpp:340] [AI] 识别完成：0 个目标 最高=NONE(0.00) 用时=2283ms 结果图=/home/ztl/program/Check/check_test/photo/result/back/20261120_20/20261120_205911_501_cam_back.png
+2026-11-20 20:59:13.802 [INFO ] [inspection_service.cpp:335] [检测] 机位 back: 识别 ok=1 label=NONE score=0.00 count=0 → OK
+2026-11-20 20:59:13.802 [INFO ] [inspection_service.cpp:363] [检测] 3/5 汇总：OK 缺陷数=0 机位=2 用时=10736 ms
+2026-11-20 20:59:13.802 [INFO ] [stub_inspection_record_repository.cpp:24] [STUB] 检测记录已入库 id=WP20261120205903000 qualified=1 机位=2 缺陷数=0（内存，未落盘）
+2026-11-20 20:59:13.802 [INFO ] [inspection_service.cpp:382] [检测] 4/5 退料：反转 3000 ms（配置 auto_return）
+2026-11-20 20:59:13.802 [INFO ] [conveyor_device.cpp:52] [STUB] 传输带[conveyor_main] 反转（退料）
+2026-11-20 20:59:16.819 [INFO ] [conveyor_device.cpp:61] [STUB] 传输带[conveyor_main] 停止
+2026-11-20 20:59:16.820 [INFO ] [inspection_service.cpp:398] [检测] 5/5 完成 id=WP20261120205903000 结论=OK
+2026-11-20 20:59:16.820 [INFO ] [mqtt_service.cpp:30] [STUB] MqttService::disconnect
+2026-11-20 20:59:16.820 [INFO ] [web_server.cpp:35] [STUB] WebServer::stop
+2026-11-20 20:59:16.820 [INFO ] [presentation_layer.cpp:92] 表现层已停止
+2026-11-20 20:59:16.821 [INFO ] [inspection_service.cpp:88] 检测流程服务已停止
+2026-11-20 20:59:16.822 [INFO ] [business_layer.cpp:62] 业务层已停止
+2026-11-20 20:59:16.883 [INFO ] [device_manager.cpp:160] DeviceManager 轮询线程已停止
+2026-11-20 20:59:16.890 [INFO ] [serial_camera_device.cpp:121] 相机已关闭：cam_back
+2026-11-20 20:59:16.949 [INFO ] [serial_camera_device.cpp:121] 相机已关闭：cam_front
+2026-11-20 20:59:16.950 [INFO ] [device_base.cpp:52] device[conveyor_main] stop
+2026-11-20 20:59:16.950 [INFO ] [device_base.cpp:52] device[light_back] stop
+2026-11-20 20:59:16.950 [INFO ] [device_base.cpp:52] device[light_front] stop
+2026-11-20 20:59:16.950 [INFO ] [device_base.cpp:52] device[light_left] stop
+2026-11-20 20:59:16.950 [INFO ] [device_base.cpp:52] device[light_right] stop
+2026-11-20 20:59:16.979 [INFO ] [network_gateway_service.cpp:48] [STUB] NetworkGatewayService::stop
+2026-11-20 20:59:16.979 [INFO ] [data_layer.cpp:115] 数据层已停止
+2026-11-20 20:59:16.995 [INFO ] [guard.cpp:546] 保护机制已停止
+2026-11-20 20:59:27.329 [INFO ] [device_spec_builder.cpp:257] 设备配置解析完成 12 条: /home/ztl/program/Check/check_test/config/devices.json
+2026-11-20 20:59:27.330 [INFO ] [config_manager.cpp:53] 配置加载完成: system / devices / protocols / ai（设备 12 台）
+2026-11-20 20:59:27.330 [INFO ] [app.cpp:188] ============================================================
+2026-11-20 20:59:27.330 [INFO ] [app.cpp:189]   工件缺陷检测盒  启动
+2026-11-20 20:59:27.330 [INFO ] [app.cpp:190]   盒子编号: BOX-A-01
+2026-11-20 20:59:27.330 [INFO ] [app.cpp:191]   项目根目录: /home/ztl/program/Check/check_test
+2026-11-20 20:59:27.330 [INFO ] [app.cpp:192]   配置目录: /home/ztl/program/Check/check_test/config
+2026-11-20 20:59:27.330 [INFO ] [app.cpp:193]   日志目录: /home/ztl/program/Check/check_test/log
+2026-11-20 20:59:27.331 [INFO ] [app.cpp:194]   资源状态: 进程内存=3MB 系统内存=14% 磁盘剩余=14259MB(阈值2048MB) CPU温度=48℃
+2026-11-20 20:59:27.331 [INFO ] [app.cpp:195] ============================================================
+2026-11-20 20:59:27.332 [INFO ] [guard.cpp:531] 保护机制已启动：检查周期 5000ms，暂停标记 /home/ztl/program/Check/check_test/third_party/runtime/PAUSED
+2026-11-20 20:59:27.332 [INFO ] [device_factory.cpp:81] 设备工厂注册完成: 串口相机 / 网络相机 / PLC / 网关 / GPIO灯 / 传输带（共 6 类）
+2026-11-20 20:59:27.332 [INFO ] [device_manager.cpp:71] DeviceManager 装载完成: 7 台（禁用 5，子设备收敛 0）
+2026-11-20 20:59:27.332 [INFO ] [data_layer.cpp:83] 图片目录就绪：相机 2 台，当前分区 20261120_20
+2026-11-20 20:59:27.332 [INFO ] [business_layer.cpp:31] 业务层就绪：大厅 / 安全 / 设备 / 指令 / AI / 检测流程
+2026-11-20 20:59:27.332 [INFO ] [presentation_layer.cpp:35] 表现层就绪：web:on(8080) mqtt:on tcp:off(9000) qt(预留)
+2026-11-20 20:59:27.333 [INFO ] [network_gateway_service.cpp:26] [STUB] NetworkGatewayService::start（主管理线程已启动）
+2026-11-20 20:59:27.484 [INFO ] [serial_camera_device.cpp:111] 相机就绪：cam_back → /dev/ttyACM1 @921600（等待 CAPTURE 触发拍照）
+2026-11-20 20:59:27.635 [INFO ] [serial_camera_device.cpp:111] 相机就绪：cam_front → /dev/ttyACM0 @921600（等待 CAPTURE 触发拍照）
+2026-11-20 20:59:27.635 [INFO ] [device_base.cpp:39] device[conveyor_main] start (type=CONVEYOR)
+2026-11-20 20:59:27.635 [INFO ] [conveyor_device.cpp:32] 传输带[conveyor_main] 就绪：送料 3000 ms / 退料 3000 ms / 停稳 500 ms（驱动实现为空）
+2026-11-20 20:59:27.635 [INFO ] [stub_device.cpp:12] [STUB] device[light_back] start type=GPIO_LIGHT
+2026-11-20 20:59:27.635 [INFO ] [stub_device.cpp:12] [STUB] device[light_front] start type=GPIO_LIGHT
+2026-11-20 20:59:27.635 [INFO ] [stub_device.cpp:12] [STUB] device[light_left] start type=GPIO_LIGHT
+2026-11-20 20:59:27.635 [INFO ] [stub_device.cpp:12] [STUB] device[light_right] start type=GPIO_LIGHT
+2026-11-20 20:59:27.635 [INFO ] [device_manager.cpp:139] DeviceManager 轮询线程已启动
+2026-11-20 20:59:27.635 [INFO ] [data_layer.cpp:99] 数据层就绪：设备 7 台
+2026-11-20 20:59:27.636 [INFO ] [inspection_service.cpp:59] 检测流程服务已启动（串口相机 + RKNN 外部推理；传输带仍为桩驱动）
+2026-11-20 20:59:27.636 [INFO ] [business_layer.cpp:133] 存储策略：保留 24 小时，分区=小时，清理周期=600000 ms，相机目录 2 个
+2026-11-20 20:59:27.636 [INFO ] [web_server.cpp:24] [STUB] WebServer::start port=8080
+2026-11-20 20:59:27.636 [INFO ] [mqtt_service.cpp:15] [STUB] MqttService::connect broker=127.0.0.1:1883 clientId=check-A-01
+2026-11-20 20:59:27.636 [INFO ] [presentation_layer.cpp:67] 表现层已启动
+2026-11-20 20:59:27.636 [INFO ] [business_layer.cpp:77] 现场验证：开始一次完整检测（dryRun=0）
+2026-11-20 20:59:27.636 [INFO ] [inspection_service.cpp:234] [检测] 开始 id=WP20261120205927000 工件=- 触发=cli 机位=2 dryRun=0
+2026-11-20 20:59:27.636 [INFO ] [inspection_service.cpp:240] [检测] 1/5 送料：正转 3000 ms
+2026-11-20 20:59:27.636 [INFO ] [conveyor_device.cpp:43] [STUB] 传输带[conveyor_main] 正转（送料）
+2026-11-20 20:59:30.647 [INFO ] [conveyor_device.cpp:61] [STUB] 传输带[conveyor_main] 停止
+2026-11-20 20:59:30.647 [INFO ] [inspection_service.cpp:253] [检测] 1/5 到位停稳 500 ms
+2026-11-20 20:59:31.149 [INFO ] [inspection_service.cpp:260] [检测] 2/5 四机位轮流拍照
+2026-11-20 20:59:31.150 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(ON) 已接受（无真实驱动）
+2026-11-20 20:59:31.950 [INFO ] [serial_camera_device.cpp:446] 相机 cam_front 拍照完成：/home/ztl/program/Check/check_test/photo/raw/front/20261120_20/20261120_205931_949_cam_front.jpg（145435 字节 2560x1440）
+2026-11-20 20:59:31.951 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-20 20:59:31.951 [INFO ] [ai_service.cpp:193] [AI] 推理通道就绪：/home/ztl/program/Check/check_test/third_party/rknn_model_zoo/install/rk356x_linux_aarch64/rknn_yolov5_demo/rknn_yolov5_demo
+2026-11-20 20:59:32.664 [INFO ] [hall_service.cpp:18] HallService 收到消息 type=event.heartbeat source=timer
+2026-11-20 20:59:33.730 [INFO ] [ai_service.cpp:340] [AI] 识别完成：0 个目标 最高=NONE(0.00) 用时=1768ms 结果图=/home/ztl/program/Check/check_test/photo/result/front/20261120_20/20261120_205931_949_cam_front.png
+2026-11-20 20:59:33.731 [INFO ] [inspection_service.cpp:335] [检测] 机位 front: 识别 ok=1 label=NONE score=0.00 count=0 → OK
+2026-11-20 20:59:35.237 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(ON) 已接受（无真实驱动）
+2026-11-20 20:59:36.051 [INFO ] [serial_camera_device.cpp:446] 相机 cam_back 拍照完成：/home/ztl/program/Check/check_test/photo/raw/back/20261120_20/20261120_205936_049_cam_back.jpg（297875 字节 2560x1440）
+2026-11-20 20:59:36.052 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-20 20:59:37.684 [INFO ] [hall_service.cpp:18] HallService 收到消息 type=event.heartbeat source=timer
+2026-11-20 20:59:38.325 [INFO ] [ai_service.cpp:340] [AI] 识别完成：0 个目标 最高=NONE(0.00) 用时=2258ms 结果图=/home/ztl/program/Check/check_test/photo/result/back/20261120_20/20261120_205936_049_cam_back.png
+2026-11-20 20:59:38.326 [INFO ] [inspection_service.cpp:335] [检测] 机位 back: 识别 ok=1 label=NONE score=0.00 count=0 → OK
+2026-11-20 20:59:38.326 [INFO ] [inspection_service.cpp:363] [检测] 3/5 汇总：OK 缺陷数=0 机位=2 用时=10690 ms
+2026-11-20 20:59:38.326 [INFO ] [stub_inspection_record_repository.cpp:24] [STUB] 检测记录已入库 id=WP20261120205927000 qualified=1 机位=2 缺陷数=0（内存，未落盘）
+2026-11-20 20:59:38.326 [INFO ] [inspection_service.cpp:382] [检测] 4/5 退料：反转 3000 ms（配置 auto_return）
+2026-11-20 20:59:38.326 [INFO ] [conveyor_device.cpp:52] [STUB] 传输带[conveyor_main] 反转（退料）
+2026-11-20 20:59:41.339 [INFO ] [conveyor_device.cpp:61] [STUB] 传输带[conveyor_main] 停止
+2026-11-20 20:59:41.339 [INFO ] [inspection_service.cpp:398] [检测] 5/5 完成 id=WP20261120205927000 结论=OK
+2026-11-20 20:59:41.339 [INFO ] [mqtt_service.cpp:30] [STUB] MqttService::disconnect
+2026-11-20 20:59:41.339 [INFO ] [web_server.cpp:35] [STUB] WebServer::stop
+2026-11-20 20:59:41.339 [INFO ] [presentation_layer.cpp:92] 表现层已停止
+2026-11-20 20:59:41.345 [INFO ] [inspection_service.cpp:88] 检测流程服务已停止
+2026-11-20 20:59:41.345 [INFO ] [business_layer.cpp:62] 业务层已停止
+2026-11-20 20:59:41.464 [INFO ] [device_manager.cpp:160] DeviceManager 轮询线程已停止
+2026-11-20 20:59:41.466 [INFO ] [serial_camera_device.cpp:121] 相机已关闭：cam_back
+2026-11-20 20:59:41.522 [INFO ] [serial_camera_device.cpp:121] 相机已关闭：cam_front
+2026-11-20 20:59:41.522 [INFO ] [device_base.cpp:52] device[conveyor_main] stop
+2026-11-20 20:59:41.522 [INFO ] [device_base.cpp:52] device[light_back] stop
+2026-11-20 20:59:41.522 [INFO ] [device_base.cpp:52] device[light_front] stop
+2026-11-20 20:59:41.522 [INFO ] [device_base.cpp:52] device[light_left] stop
+2026-11-20 20:59:41.522 [INFO ] [device_base.cpp:52] device[light_right] stop
+2026-11-20 20:59:41.547 [INFO ] [network_gateway_service.cpp:48] [STUB] NetworkGatewayService::stop
+2026-11-20 20:59:41.547 [INFO ] [data_layer.cpp:115] 数据层已停止
+2026-11-20 20:59:41.562 [INFO ] [guard.cpp:546] 保护机制已停止
+2026-11-20 21:00:00.158 [INFO ] [device_spec_builder.cpp:257] 设备配置解析完成 12 条: /home/ztl/program/Check/check_test/config/devices.json
+2026-11-20 21:00:00.159 [INFO ] [config_manager.cpp:53] 配置加载完成: system / devices / protocols / ai（设备 12 台）
+2026-11-20 21:00:00.159 [INFO ] [app.cpp:188] ============================================================
+2026-11-20 21:00:00.159 [INFO ] [app.cpp:189]   工件缺陷检测盒  启动
+2026-11-20 21:00:00.159 [INFO ] [app.cpp:190]   盒子编号: BOX-A-01
+2026-11-20 21:00:00.159 [INFO ] [app.cpp:191]   项目根目录: /home/ztl/program/Check/check_test
+2026-11-20 21:00:00.159 [INFO ] [app.cpp:192]   配置目录: /home/ztl/program/Check/check_test/config
+2026-11-20 21:00:00.159 [INFO ] [app.cpp:193]   日志目录: /home/ztl/program/Check/check_test/log
+2026-11-20 21:00:00.160 [INFO ] [app.cpp:194]   资源状态: 进程内存=1MB 系统内存=16% 磁盘剩余=14253MB(阈值2048MB) CPU温度=48℃
+2026-11-20 21:00:00.160 [INFO ] [app.cpp:195] ============================================================
+2026-11-20 21:00:00.160 [INFO ] [guard.cpp:531] 保护机制已启动：检查周期 5000ms，暂停标记 /home/ztl/program/Check/check_test/third_party/runtime/PAUSED
+2026-11-20 21:00:00.161 [INFO ] [device_factory.cpp:81] 设备工厂注册完成: 串口相机 / 网络相机 / PLC / 网关 / GPIO灯 / 传输带（共 6 类）
+2026-11-20 21:00:00.161 [INFO ] [device_manager.cpp:71] DeviceManager 装载完成: 7 台（禁用 5，子设备收敛 0）
+2026-11-20 21:00:00.163 [INFO ] [data_layer.cpp:83] 图片目录就绪：相机 2 台，当前分区 20261120_21
+2026-11-20 21:00:00.163 [INFO ] [business_layer.cpp:31] 业务层就绪：大厅 / 安全 / 设备 / 指令 / AI / 检测流程
+2026-11-20 21:00:00.163 [INFO ] [presentation_layer.cpp:35] 表现层就绪：web:on(8080) mqtt:on tcp:off(9000) qt(预留)
+2026-11-20 21:00:00.164 [INFO ] [network_gateway_service.cpp:26] [STUB] NetworkGatewayService::start（主管理线程已启动）
+2026-11-20 21:00:00.315 [INFO ] [serial_camera_device.cpp:111] 相机就绪：cam_back → /dev/ttyACM1 @921600（等待 CAPTURE 触发拍照）
+2026-11-20 21:00:00.466 [INFO ] [serial_camera_device.cpp:111] 相机就绪：cam_front → /dev/ttyACM0 @921600（等待 CAPTURE 触发拍照）
+2026-11-20 21:00:00.466 [INFO ] [device_base.cpp:39] device[conveyor_main] start (type=CONVEYOR)
+2026-11-20 21:00:00.466 [INFO ] [conveyor_device.cpp:32] 传输带[conveyor_main] 就绪：送料 3000 ms / 退料 3000 ms / 停稳 500 ms（驱动实现为空）
+2026-11-20 21:00:00.466 [INFO ] [stub_device.cpp:12] [STUB] device[light_back] start type=GPIO_LIGHT
+2026-11-20 21:00:00.466 [INFO ] [stub_device.cpp:12] [STUB] device[light_front] start type=GPIO_LIGHT
+2026-11-20 21:00:00.466 [INFO ] [stub_device.cpp:12] [STUB] device[light_left] start type=GPIO_LIGHT
+2026-11-20 21:00:00.466 [INFO ] [stub_device.cpp:12] [STUB] device[light_right] start type=GPIO_LIGHT
+2026-11-20 21:00:00.467 [INFO ] [device_manager.cpp:139] DeviceManager 轮询线程已启动
+2026-11-20 21:00:00.467 [INFO ] [data_layer.cpp:99] 数据层就绪：设备 7 台
+2026-11-20 21:00:00.467 [INFO ] [inspection_service.cpp:59] 检测流程服务已启动（串口相机 + RKNN 外部推理；传输带仍为桩驱动）
+2026-11-20 21:00:00.467 [INFO ] [business_layer.cpp:133] 存储策略：保留 24 小时，分区=小时，清理周期=600000 ms，相机目录 2 个
+2026-11-20 21:00:00.467 [INFO ] [web_server.cpp:24] [STUB] WebServer::start port=8080
+2026-11-20 21:00:00.467 [INFO ] [mqtt_service.cpp:15] [STUB] MqttService::connect broker=127.0.0.1:1883 clientId=check-A-01
+2026-11-20 21:00:00.468 [INFO ] [presentation_layer.cpp:67] 表现层已启动
+2026-11-20 21:00:00.468 [INFO ] [selftest.cpp:20] ---- 自检开始 ----
+2026-11-20 21:00:00.468 [INFO ] [hall_service.cpp:18] HallService 收到消息 type=cmd.device.capture source=selftest
+2026-11-20 21:00:01.148 [INFO ] [serial_camera_device.cpp:446] 相机 cam_front 拍照完成：/home/ztl/program/Check/check_test/photo/raw/front/20261120_21/20261120_210001_147_cam_front.jpg（145165 字节 2560x1440）
+2026-11-20 21:00:01.149 [INFO ] [hall_service.cpp:18] HallService 收到消息 type=cmd.inspect.start source=selftest
+2026-11-20 21:00:01.149 [INFO ] [inspection_service.cpp:234] [检测] 开始 id=WP20261120210001000 工件=SELFTEST-001 触发=selftest 机位=2 dryRun=1
+2026-11-20 21:00:01.149 [INFO ] [inspection_service.cpp:240] [检测] 1/5 送料：正转 0 ms
+2026-11-20 21:00:01.149 [INFO ] [conveyor_device.cpp:43] [STUB] 传输带[conveyor_main] 正转（送料）
+2026-11-20 21:00:01.149 [INFO ] [conveyor_device.cpp:61] [STUB] 传输带[conveyor_main] 停止
+2026-11-20 21:00:01.149 [INFO ] [inspection_service.cpp:253] [检测] 1/5 到位停稳 0 ms
+2026-11-20 21:00:01.149 [INFO ] [inspection_service.cpp:260] [检测] 2/5 四机位轮流拍照
+2026-11-20 21:00:01.149 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(ON) 已接受（无真实驱动）
+2026-11-20 21:00:01.449 [INFO ] [hall_service.cpp:18] HallService 收到消息 type=cmd.device.capture source=web
+2026-11-20 21:00:01.798 [INFO ] [serial_camera_device.cpp:446] 相机 cam_front 拍照完成：/home/ztl/program/Check/check_test/photo/raw/front/20261120_21/20261120_210001_797_cam_front.jpg（145482 字节 2560x1440）
+2026-11-20 21:00:01.799 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-20 21:00:01.799 [INFO ] [ai_service.cpp:193] [AI] 推理通道就绪：/home/ztl/program/Check/check_test/third_party/rknn_model_zoo/install/rk356x_linux_aarch64/rknn_yolov5_demo/rknn_yolov5_demo
+2026-11-20 21:00:02.448 [INFO ] [serial_camera_device.cpp:446] 相机 cam_front 拍照完成：/home/ztl/program/Check/check_test/photo/raw/front/20261120_21/20261120_210002_447_cam_front.jpg（145048 字节 2560x1440）
+2026-11-20 21:00:02.449 [INFO ] [selftest.cpp:76] 自检 WebRouter: code=200 body={"ok":true,"requestId":"","type":"cmd.device.capture"}
+2026-11-20 21:00:02.449 [INFO ] [selftest.cpp:103] ---- 自检通过 ----
+2026-11-20 21:00:02.449 [INFO ] [mqtt_service.cpp:30] [STUB] MqttService::disconnect
+2026-11-20 21:00:02.449 [INFO ] [web_server.cpp:35] [STUB] WebServer::stop
+2026-11-20 21:00:02.449 [INFO ] [presentation_layer.cpp:92] 表现层已停止
+2026-11-20 21:00:03.489 [INFO ] [ai_service.cpp:340] [AI] 识别完成：0 个目标 最高=NONE(0.00) 用时=1681ms 结果图=/home/ztl/program/Check/check_test/photo/result/front/20261120_21/20261120_210001_797_cam_front.png
+2026-11-20 21:00:03.490 [INFO ] [inspection_service.cpp:335] [检测] 机位 front: 识别 ok=1 label=NONE score=0.00 count=0 → OK
+2026-11-20 21:00:03.490 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(ON) 已接受（无真实驱动）
+2026-11-20 21:00:04.149 [INFO ] [serial_camera_device.cpp:446] 相机 cam_back 拍照完成：/home/ztl/program/Check/check_test/photo/raw/back/20261120_21/20261120_210004_147_cam_back.jpg（298236 字节 2560x1440）
+2026-11-20 21:00:04.150 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-20 21:00:06.363 [INFO ] [ai_service.cpp:340] [AI] 识别完成：0 个目标 最高=NONE(0.00) 用时=2199ms 结果图=/home/ztl/program/Check/check_test/photo/result/back/20261120_21/20261120_210004_147_cam_back.png
+2026-11-20 21:00:06.364 [INFO ] [inspection_service.cpp:335] [检测] 机位 back: 识别 ok=1 label=NONE score=0.00 count=0 → OK
+2026-11-20 21:00:06.364 [INFO ] [inspection_service.cpp:363] [检测] 3/5 汇总：OK 缺陷数=0 机位=2 用时=5215 ms
+2026-11-20 21:00:06.364 [INFO ] [stub_inspection_record_repository.cpp:24] [STUB] 检测记录已入库 id=WP20261120210001000 qualified=1 机位=2 缺陷数=0（内存，未落盘）
+2026-11-20 21:00:06.364 [INFO ] [inspection_service.cpp:382] [检测] 4/5 退料：反转 0 ms（配置 auto_return）
+2026-11-20 21:00:06.364 [INFO ] [conveyor_device.cpp:52] [STUB] 传输带[conveyor_main] 反转（退料）
+2026-11-20 21:00:06.364 [INFO ] [conveyor_device.cpp:61] [STUB] 传输带[conveyor_main] 停止
+2026-11-20 21:00:06.364 [INFO ] [inspection_service.cpp:398] [检测] 5/5 完成 id=WP20261120210001000 结论=OK
+2026-11-20 21:00:06.364 [INFO ] [inspection_service.cpp:88] 检测流程服务已停止
+2026-11-20 21:00:06.364 [INFO ] [business_layer.cpp:62] 业务层已停止
+2026-11-20 21:00:06.476 [INFO ] [device_manager.cpp:160] DeviceManager 轮询线程已停止
+2026-11-20 21:00:06.479 [INFO ] [serial_camera_device.cpp:121] 相机已关闭：cam_back
+2026-11-20 21:00:06.535 [INFO ] [serial_camera_device.cpp:121] 相机已关闭：cam_front
+2026-11-20 21:00:06.535 [INFO ] [device_base.cpp:52] device[conveyor_main] stop
+2026-11-20 21:00:06.535 [INFO ] [device_base.cpp:52] device[light_back] stop
+2026-11-20 21:00:06.535 [INFO ] [device_base.cpp:52] device[light_front] stop
+2026-11-20 21:00:06.535 [INFO ] [device_base.cpp:52] device[light_left] stop
+2026-11-20 21:00:06.535 [INFO ] [device_base.cpp:52] device[light_right] stop
+2026-11-20 21:00:06.571 [INFO ] [network_gateway_service.cpp:48] [STUB] NetworkGatewayService::stop
+2026-11-20 21:00:06.571 [INFO ] [data_layer.cpp:115] 数据层已停止
+2026-11-20 21:00:06.576 [INFO ] [guard.cpp:546] 保护机制已停止
+2026-11-20 21:46:35.626 [INFO ] [device_spec_builder.cpp:257] 设备配置解析完成 12 条: /home/ztl/program/Check/check_test/config/devices.json
+2026-11-20 21:46:35.627 [INFO ] [config_manager.cpp:53] 配置加载完成: system / devices / protocols / ai（设备 12 台）
+2026-11-20 21:46:35.628 [INFO ] [app.cpp:189] ============================================================
+2026-11-20 21:46:35.628 [INFO ] [app.cpp:190]   工件缺陷检测盒  启动
+2026-11-20 21:46:35.628 [INFO ] [app.cpp:191]   盒子编号: BOX-A-01
+2026-11-20 21:46:35.628 [INFO ] [app.cpp:192]   项目根目录: /home/ztl/program/Check/check_test
+2026-11-20 21:46:35.628 [INFO ] [app.cpp:193]   配置目录: /home/ztl/program/Check/check_test/config
+2026-11-20 21:46:35.628 [INFO ] [app.cpp:194]   日志目录: /home/ztl/program/Check/check_test/log
+2026-11-20 21:46:35.629 [INFO ] [app.cpp:195]   资源状态: 进程内存=3MB 系统内存=18% 磁盘剩余=14256MB(阈值2048MB) CPU温度=48℃
+2026-11-20 21:46:35.629 [INFO ] [app.cpp:196] ============================================================
+2026-11-20 21:46:35.629 [INFO ] [guard.cpp:531] 保护机制已启动：检查周期 5000ms，暂停标记 /home/ztl/program/Check/check_test/third_party/runtime/PAUSED
+2026-11-20 21:46:35.630 [INFO ] [device_factory.cpp:81] 设备工厂注册完成: 串口相机 / 网络相机 / PLC / 网关 / GPIO灯 / 传输带（共 6 类）
+2026-11-20 21:46:35.630 [INFO ] [device_manager.cpp:71] DeviceManager 装载完成: 7 台（禁用 5，子设备收敛 0）
+2026-11-20 21:46:35.630 [INFO ] [data_layer.cpp:89] 图片目录就绪：相机 2 台，当前分区 20261120_21
+2026-11-20 21:46:35.631 [INFO ] [business_layer.cpp:31] 业务层就绪：大厅 / 安全 / 设备 / 指令 / AI / 检测流程
+2026-11-20 21:46:35.631 [INFO ] [presentation_layer.cpp:35] 表现层就绪：web:on(8080) mqtt:on tcp:off(9000) qt(预留)
+2026-11-20 21:46:35.631 [INFO ] [network_gateway_service.cpp:26] [STUB] NetworkGatewayService::start（主管理线程已启动）
+2026-11-20 21:46:35.782 [INFO ] [serial_camera_device.cpp:111] 相机就绪：cam_back → /dev/ttyACM1 @921600（等待 CAPTURE 触发拍照）
+2026-11-20 21:46:35.933 [INFO ] [serial_camera_device.cpp:111] 相机就绪：cam_front → /dev/ttyACM0 @921600（等待 CAPTURE 触发拍照）
+2026-11-20 21:46:35.933 [INFO ] [device_base.cpp:39] device[conveyor_main] start (type=CONVEYOR)
+2026-11-20 21:46:35.933 [INFO ] [conveyor_device.cpp:32] 传输带[conveyor_main] 就绪：送料 3000 ms / 退料 3000 ms / 停稳 500 ms（驱动实现为空）
+2026-11-20 21:46:35.933 [INFO ] [stub_device.cpp:12] [STUB] device[light_back] start type=GPIO_LIGHT
+2026-11-20 21:46:35.934 [INFO ] [stub_device.cpp:12] [STUB] device[light_front] start type=GPIO_LIGHT
+2026-11-20 21:46:35.934 [INFO ] [stub_device.cpp:12] [STUB] device[light_left] start type=GPIO_LIGHT
+2026-11-20 21:46:35.934 [INFO ] [stub_device.cpp:12] [STUB] device[light_right] start type=GPIO_LIGHT
+2026-11-20 21:46:35.934 [INFO ] [device_manager.cpp:139] DeviceManager 轮询线程已启动
+2026-11-20 21:46:35.934 [INFO ] [data_layer.cpp:105] 数据层就绪：设备 7 台
+2026-11-20 21:46:35.934 [INFO ] [inspection_service.cpp:59] 检测流程服务已启动（串口相机 + RKNN 外部推理；传输带仍为桩驱动）
+2026-11-20 21:46:35.934 [INFO ] [business_layer.cpp:135] 存储策略：保留 24 小时，分区=小时，清理周期=600000 ms，相机目录 2 个
+2026-11-20 21:46:35.935 [INFO ] [web_server.cpp:24] [STUB] WebServer::start port=8080
+2026-11-20 21:46:35.935 [INFO ] [mqtt_service.cpp:15] [STUB] MqttService::connect broker=127.0.0.1:1883 clientId=check-A-01
+2026-11-20 21:46:35.935 [INFO ] [presentation_layer.cpp:67] 表现层已启动
+2026-11-20 21:46:35.935 [INFO ] [business_layer.cpp:77] 现场验证：开始一次完整检测（dryRun=0）
+2026-11-20 21:46:35.935 [INFO ] [inspection_service.cpp:234] [检测] 开始 id=WP20261120214635000 工件=- 触发=cli 机位=2 dryRun=0
+2026-11-20 21:46:35.935 [INFO ] [inspection_service.cpp:240] [检测] 1/5 送料：正转 3000 ms
+2026-11-20 21:46:35.935 [INFO ] [conveyor_device.cpp:43] [STUB] 传输带[conveyor_main] 正转（送料）
+2026-11-20 21:46:38.947 [INFO ] [conveyor_device.cpp:61] [STUB] 传输带[conveyor_main] 停止
+2026-11-20 21:46:38.948 [INFO ] [inspection_service.cpp:253] [检测] 1/5 到位停稳 500 ms
+2026-11-20 21:46:39.449 [INFO ] [inspection_service.cpp:260] [检测] 2/5 四机位轮流拍照
+2026-11-20 21:46:39.449 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(ON) 已接受（无真实驱动）
+2026-11-20 21:46:40.256 [INFO ] [serial_camera_device.cpp:446] 相机 cam_front 拍照完成：/home/ztl/program/Check/check_test/photo/raw/front/20261120_21/20261120_214640_253_cam_front.jpg（419955 字节 2560x1440）
+2026-11-20 21:46:40.264 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-20 21:46:40.264 [INFO ] [ai_service.cpp:251] [AI] 推理通道就绪：/home/ztl/program/Check/check_test/third_party/rknn_model_zoo/install/rk356x_linux_aarch64/rknn_yolov5_demo/rknn_yolov5_demo
+2026-11-20 21:46:40.955 [INFO ] [hall_service.cpp:18] HallService 收到消息 type=event.heartbeat source=timer
+2026-11-20 21:46:43.997 [INFO ] [ai_service.cpp:485] [AI] 结果文本: /home/ztl/program/Check/check_test/photo/result_txt/front/20261120_21/20261120_214640_253_cam_front.txt
+2026-11-20 21:46:43.997 [INFO ] [ai_service.cpp:405] [AI] 识别完成：8 个目标 最高=jiaohuance(0.94) 用时=3695ms 结果图=/home/ztl/program/Check/check_test/photo/result/front/20261120_21/20261120_214640_253_cam_front.png
+2026-11-20 21:46:43.997 [INFO ] [inspection_service.cpp:336] [检测] 机位 front: 识别 ok=1 label=jiaohuance score=0.94 count=8 → NG
+2026-11-20 21:46:45.504 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(ON) 已接受（无真实驱动）
+2026-11-20 21:46:45.984 [INFO ] [hall_service.cpp:18] HallService 收到消息 type=event.heartbeat source=timer
+2026-11-20 21:46:46.360 [INFO ] [serial_camera_device.cpp:446] 相机 cam_back 拍照完成：/home/ztl/program/Check/check_test/photo/raw/back/20261120_21/20261120_214646_352_cam_back.jpg（279833 字节 2560x1440）
+2026-11-20 21:46:46.361 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-20 21:46:48.637 [INFO ] [ai_service.cpp:485] [AI] 结果文本: /home/ztl/program/Check/check_test/photo/result_txt/back/20261120_21/20261120_214646_352_cam_back.txt
+2026-11-20 21:46:48.637 [INFO ] [ai_service.cpp:405] [AI] 识别完成：1 个目标 最高=jiaozuoshang(0.08) 用时=2248ms 结果图=/home/ztl/program/Check/check_test/photo/result/back/20261120_21/20261120_214646_352_cam_back.png
+2026-11-20 21:46:48.637 [INFO ] [inspection_service.cpp:336] [检测] 机位 back: 识别 ok=1 label=jiaozuoshang score=0.08 count=1 → OK
+2026-11-20 21:46:48.637 [INFO ] [inspection_service.cpp:364] [检测] 3/5 汇总：NG 缺陷数=9 机位=2 用时=12702 ms
+2026-11-20 21:46:48.637 [INFO ] [stub_inspection_record_repository.cpp:24] [STUB] 检测记录已入库 id=WP20261120214635000 qualified=0 机位=2 缺陷数=9（内存，未落盘）
+2026-11-20 21:46:48.637 [INFO ] [inspection_service.cpp:383] [检测] 4/5 退料：反转 3000 ms（NG 必须退出）
+2026-11-20 21:46:48.637 [INFO ] [conveyor_device.cpp:52] [STUB] 传输带[conveyor_main] 反转（退料）
+2026-11-20 21:46:51.010 [INFO ] [hall_service.cpp:18] HallService 收到消息 type=event.heartbeat source=timer
+2026-11-20 21:46:51.652 [INFO ] [conveyor_device.cpp:61] [STUB] 传输带[conveyor_main] 停止
+2026-11-20 21:46:51.653 [INFO ] [inspection_service.cpp:399] [检测] 5/5 完成 id=WP20261120214635000 结论=NG
+2026-11-20 21:46:51.653 [INFO ] [mqtt_service.cpp:30] [STUB] MqttService::disconnect
+2026-11-20 21:46:51.653 [INFO ] [web_server.cpp:35] [STUB] WebServer::stop
+2026-11-20 21:46:51.653 [INFO ] [presentation_layer.cpp:92] 表现层已停止
+2026-11-20 21:46:51.653 [INFO ] [inspection_service.cpp:88] 检测流程服务已停止
+2026-11-20 21:46:51.654 [INFO ] [business_layer.cpp:62] 业务层已停止
+2026-11-20 21:46:51.755 [INFO ] [device_manager.cpp:160] DeviceManager 轮询线程已停止
+2026-11-20 21:46:51.758 [INFO ] [serial_camera_device.cpp:121] 相机已关闭：cam_back
+2026-11-20 21:46:51.815 [INFO ] [serial_camera_device.cpp:121] 相机已关闭：cam_front
+2026-11-20 21:46:51.815 [INFO ] [device_base.cpp:52] device[conveyor_main] stop
+2026-11-20 21:46:51.815 [INFO ] [device_base.cpp:52] device[light_back] stop
+2026-11-20 21:46:51.815 [INFO ] [device_base.cpp:52] device[light_front] stop
+2026-11-20 21:46:51.815 [INFO ] [device_base.cpp:52] device[light_left] stop
+2026-11-20 21:46:51.815 [INFO ] [device_base.cpp:52] device[light_right] stop
+2026-11-20 21:46:51.850 [INFO ] [network_gateway_service.cpp:48] [STUB] NetworkGatewayService::stop
+2026-11-20 21:46:51.850 [INFO ] [data_layer.cpp:121] 数据层已停止
+2026-11-20 21:46:51.867 [INFO ] [guard.cpp:546] 保护机制已停止

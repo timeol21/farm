@@ -211,7 +211,7 @@ src/CMakeFiles/main.dir/presentation/mqtt/mqtt_client.cpp.o: \
  /usr/include/c++/9/bits/fs_fwd.h /usr/include/c++/9/bits/fs_path.h \
  /usr/include/c++/9/codecvt /usr/include/c++/9/bits/fs_dir.h \
  /usr/include/c++/9/bits/fs_ops.h \
- /home/ztl/program/washcar-test/include/common/thread/thread_manager.h \
+ /home/ztl/program/washcar-test/include/common/thread/thread.h \
  /home/ztl/program/washcar-test/include/common/topics.h \
  /home/ztl/program/washcar-test/third_party/mosquitto/include/mosquitto.h \
  /usr/include/c++/9/algorithm \

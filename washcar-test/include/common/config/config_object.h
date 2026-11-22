@@ -27,7 +27,7 @@ struct MqttConfig {
     // topic 分隔符: 繁易盒子生产抓包是 "flexem.{boxNo}.{endpoint}"(点号),
     // Excel 配置写法是 "flexem/{boxNo}/{endpoint}"(斜杠)。
     // 发布按本字段,订阅恒为两种写法都收(见 MqttClient::start)。
-    std::string topicSeparator = "."; // "." (默认) 或 "/"
+    std::string topicSeparator = "/"; // "/" (默认, 生产/盒子) 或 "." (测试环境)
 
     // reboot 命令是否真的执行退出(由 systemd/守护脚本拉起)。
     // 繁易协议约定: 盒子只识别并记录 reboot,不直接重启 → 默认 false。

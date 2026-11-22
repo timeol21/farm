@@ -19,3 +19,7 @@ bin/
 *.pcd
 # 如果某些小的 txt 需要保留，可以改写为特定路径
 # 但像 result.txt 和 scans.txt 这种动态生成的必须忽略
+
+Check/check_main/rknn_model_zoo/
+Check/check_test/third_party/rknn_model_zoo/
+Check/check_test.old.1120/third_party/rknn_model_zoo/

@@ -7,7 +7,7 @@
 #include <atomic>
 #include "common/log/log_queue.h"
 #include "common/log/log_sink.h"
-#include "common/thread/thread_manager.h"
+#include "common/thread/thread.h"
 class ILogger {
 public:
     virtual ~ILogger() = default;
@@ -43,7 +43,7 @@ private:
 
     std::vector<std::shared_ptr<ILogSink>> m_sinks;
 
-    ManagedThread m_workerThread;   // 统一由 ThreadManager 管
+    Thread m_workerThread;   // 统一由 ThreadManager 管
     std::atomic<bool> m_running{false};
 
     LogLevel m_level = LogLevel::INFO;

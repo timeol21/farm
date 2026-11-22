@@ -16,7 +16,7 @@
 # 环境变量（一般不用改）：
 #   BUILD_DIR=<path>   构建目录，默认 本项目/build-wsl（与其他项目隔离，互不覆盖）
 #   SYSROOT=<path>     sysroot，默认 /opt/rk3568-sysroot
-#   JOBS=<n>           并行度，默认 4
+#   JOBS=<n>           并行度，默认 3
 #   QEMU=<cmd>         qemu 命令，默认 qemu-aarch64-static
 #   MAIN_TIMEOUT=<s>   run 跑多久自动停，默认 20 秒
 # =============================================================================
@@ -26,7 +26,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 BUILD_DIR="${BUILD_DIR:-${PROJECT_ROOT}/build-wsl}"
 SYSROOT="${SYSROOT:-/opt/rk3568-sysroot}"
-JOBS="${JOBS:-4}"
+JOBS="${JOBS:-3}"
 QEMU="${QEMU:-qemu-aarch64-static}"
 MAIN_TIMEOUT="${MAIN_TIMEOUT:-20}"
 

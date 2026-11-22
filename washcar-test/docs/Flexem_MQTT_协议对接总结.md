@@ -113,11 +113,11 @@
 | 发布 `flexem.{boxNo}.{endpoint}` | 已完成（分隔符可配 `mqtt.topicSeparator`） | `presentation/mqtt_client.cpp` `buildTopic` |
 | 订阅兼容 `flexem/{boxNo}/{endpoint}` | 已完成（点号/斜杠两种都订阅，共 6 条） | `presentation/mqtt_client.cpp` `start` |
 | `command` 订阅与下发 | 已完成 | `presentation/command_parser.cpp` `classifyCommand` → `business_layer.cpp` `dispatch` |
-| `read` → `readdata` | 已完成（解析平铺点位 → 采样 → 回发） | `CommandParser::extractRequestedPoints` + `BusinessLayer::handleRead` + `WashCarServiceBase::readPoints` |
+| `read` → `readdata` | 已完成：**请求里每个点都会出现在回执里**，读不到填 `null`；无 PLC 数据也照发一条全 `null` | `CommandParser::extractRequestedPoints` + `BusinessLayer::handleRead` + `WashCarServiceBase::readPoints` |
 | `reboot` 只识别记录 | 已完成（默认只记录；`mqtt.rebootEnabled=true` 时优雅退出，由守护脚本拉起） | `BusinessLayer::dispatch` 的 `REBOOT` 分支 |
 | `commandreply` 仅成功、`time` 整型 | 已完成 | `BusinessLayer::replySuccess` |
-| `monitor` 变化上报 | 已完成 | `ReportScheduler` + `executeValueChangeTask` |
-| `pushalarm` 故障上报 | 已完成 | `ReportScheduler` + `executeFaultReportTask` |
+| `monitor` 变化上报 | 已完成：**只发本轮变化的属性点**（`report=property` 且 `points.has()`），无变化不发 | `ReportScheduler` + `executeValueChangeTask` + `buildValueChangeReport` |
+| `pushalarm` 故障上报 | 已完成：**只发处于故障态的点**（位=1、故障码=`fault` 原值），全正常不发；恢复时不发（清空去重基准） | `ReportScheduler` + `executeFaultReportTask` + `HaiTianStateMachine::buildFaultReport` |
 | `pushalarm` 每日物料上报 | 已完成 | `ReportScheduler` + `executeDailyReportTask` |
 | 平铺 payload / `boxNo`、`time` 同级 | 已完成 | `addCommonFlexemFields` |
 | MQTT 回调不阻塞（命令不再在网络线程里执行） | 已完成（本轮重构） | `presentation` 队列 + `DownlinkPump` |

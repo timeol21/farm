@@ -290,5 +290,5 @@ src/CMakeFiles/main.dir/business_layer/washcar/washcar_state_machine.cpp.o: \
  /usr/include/c++/9/bits/fs_fwd.h /usr/include/c++/9/bits/fs_path.h \
  /usr/include/c++/9/codecvt /usr/include/c++/9/bits/fs_dir.h \
  /usr/include/c++/9/bits/fs_ops.h \
- /home/ztl/program/washcar-test/include/common/thread/thread_manager.h \
+ /home/ztl/program/washcar-test/include/common/thread/thread.h \
  /home/ztl/program/washcar-test/include/data_layer/idevice_service.h

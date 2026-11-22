@@ -84,8 +84,6 @@ struct MemInfo {
     unsigned long long totalKb{0};
     unsigned long long availKb{0};
     unsigned long long freeKb{0};
-    unsigned long long swapTotalKb{0};
-    unsigned long long swapFreeKb{0};
     bool hasAvail{false};
 };
 
@@ -104,24 +102,12 @@ bool readMemInfo(MemInfo& out) {
             out.hasAvail = true;
         } else if (std::sscanf(line.c_str(), "MemFree: %llu", &kb) == 1) {
             out.freeKb = kb;
-        } else if (std::sscanf(line.c_str(), "SwapTotal: %llu", &kb) == 1) {
-            out.swapTotalKb = kb;
-        } else if (std::sscanf(line.c_str(), "SwapFree: %llu", &kb) == 1) {
-            out.swapFreeKb = kb;
         }
     }
     if (!out.hasAvail) {
         out.availKb = out.freeKb;   // 老内核没有 MemAvailable
     }
     return out.totalKb > 0;
-}
-
-bool readLoadAvg(double& l1, double& l5, double& l15) {
-    std::ifstream f("/proc/loadavg");
-    if (!f.is_open()) {
-        return false;
-    }
-    return static_cast<bool>(f >> l1 >> l5 >> l15);
 }
 
 bool readUptimeSeconds(double& seconds) {
@@ -132,22 +118,58 @@ bool readUptimeSeconds(double& seconds) {
     return static_cast<bool>(f >> seconds);
 }
 
-/// RK3568 的 SoC 温度在 thermal_zoneN，单位毫摄氏度。
-/// 不同内核 zone 顺序不一样（有的是 GPU），所以取值合理就采用。
+/// 读一个 thermal zone 的 type（如 "cpu-thermal" / "soc-thermal" / "gpu-thermal"）
+std::string readThermalType(int index) {
+    std::ifstream f("/sys/class/thermal/thermal_zone" + std::to_string(index) + "/type");
+    std::string type;
+    if (!(f >> type)) {
+        return std::string();
+    }
+    return type;
+}
+
+/// 读一个 thermal zone 的温度（毫摄氏度 → 摄氏度），量纲异常返回 false
+bool readThermalTemp(int index, double& celsius) {
+    std::ifstream f("/sys/class/thermal/thermal_zone" + std::to_string(index) + "/temp");
+    long milli = 0;
+    if (!(f >> milli)) {
+        return false;
+    }
+    const double c = static_cast<double>(milli) / 1000.0;
+    if (c < -40.0 || c > 150.0) {
+        return false;
+    }
+    celsius = c;
+    return true;
+}
+
+/// 取 CPU/SoC 温度。RK3568 上 thermal_zone 的顺序各内核不同（cpu / gpu / board 混排），
+/// 所以先按 type 找 cpu/soc 节点；找不到才退回"第一个量程合理的节点"，
+/// 保证取到的是 CPU 温度而不是某个外设或电池的温度。
 bool readCpuTemp(double& celsius) {
-    for (int i = 0; i < 6; ++i) {
-        const std::string path =
-            "/sys/class/thermal/thermal_zone" + std::to_string(i) + "/temp";
-        std::ifstream f(path);
-        long milli = 0;
-        if (!(f >> milli)) {
+    constexpr int kZoneMax = 6;
+
+    int fallbackIndex = -1;
+    double fallbackC = 0.0;
+
+    for (int i = 0; i < kZoneMax; ++i) {
+        double c = 0.0;
+        if (!readThermalTemp(i, c)) {
             continue;
         }
-        const double c = static_cast<double>(milli) / 1000.0;
-        if (c < -40.0 || c > 150.0) {
-            continue;   // 量纲异常的节点，跳过
+        const std::string type = readThermalType(i);
+        if (type.find("cpu") != std::string::npos || type.find("soc") != std::string::npos) {
+            celsius = c;
+            return true;
         }
-        celsius = c;
+        if (fallbackIndex < 0) {
+            fallbackIndex = i;
+            fallbackC = c;
+        }
+    }
+
+    if (fallbackIndex >= 0) {
+        celsius = fallbackC;
         return true;
     }
     return false;
@@ -261,10 +283,9 @@ bool SystemMonitor::init() {
     if (needHeader) {
         LoggerManager::instance().log(
             kSysLoggerName, LogLevel::INFO,
-            "# sysmon: cpu=CPU使用率 load1/5/15=平均负载 "
-            "mem_used/total/pct/avail=内存 swap_used/total=交换区 "
-            "temp=SoC温度 freq=CPU频率 rss=本进程常驻内存 threads=本进程线程数 "
-            "disk_free/total/used_pct=日志分区 uptime=开机时长; na=该平台取不到");
+            "# sysmon: cpu=CPU使用率 mem=内存(RAM)占用率 temp=CPU/SoC温度 "
+            "freq=CPU频率 rss=本进程常驻内存 threads=本进程线程数 "
+            "disk=整机存储已用百分比 uptime=开机时长; na=该平台取不到");
     }
     return true;
 }
@@ -402,29 +423,14 @@ std::string SystemMonitor::sampleNow() {
     }
     kv("cpu", cpuOk, f1(cpuPct) + "%");
 
-    // ---- 负载 ----
-    double l1 = 0.0, l5 = 0.0, l15 = 0.0;
-    const bool loadOk = readLoadAvg(l1, l5, l15);
-    kv("load1", loadOk, f1(l1));
-    kv("load5", loadOk, f1(l5));
-    kv("load15", loadOk, f1(l15));
-
-    // ---- 内存 ----
+    // ---- 内存：只报占用率（运行内存 / RAM） ----
     MemInfo mem;
     const bool memOk = readMemInfo(mem);
     const unsigned long long usedKb = memOk ? (mem.totalKb - mem.availKb) : 0;
     const double memPct = (memOk && mem.totalKb > 0)
                               ? 100.0 * static_cast<double>(usedKb) / static_cast<double>(mem.totalKb)
                               : 0.0;
-    kv("mem_used", memOk, std::to_string(usedKb / 1024) + "MB");
-    kv("mem_total", memOk, std::to_string(mem.totalKb / 1024) + "MB");
-    kv("mem_pct", memOk, f1(memPct) + "%");
-    kv("mem_avail", memOk, std::to_string(mem.availKb / 1024) + "MB");
-
-    const bool swapOk = memOk && mem.swapTotalKb > 0;
-    kv("swap_used", swapOk,
-       std::to_string((mem.swapTotalKb - mem.swapFreeKb) / 1024) + "MB");
-    kv("swap_total", swapOk, std::to_string(mem.swapTotalKb / 1024) + "MB");
+    kv("mem", memOk, f1(memPct) + "%");
 
     // ---- 温度 / 频率 ----
     // 注意：必须先读进局部变量再拼字符串。
@@ -445,18 +451,15 @@ std::string SystemMonitor::sampleNow() {
     kv("rss", selfOk, f1(static_cast<double>(rssKb) / 1024.0) + "MB");
     kv("threads", selfOk, std::to_string(threads));
 
-    // ---- 日志所在分区：Flash 写满是最常见的"跑几天就挂"原因 ----
+    // ---- 整机存储：只报已用百分比。Flash 写满是最常见的"跑几天就挂"原因 ----
     unsigned long long diskTotal = 0;
     unsigned long long diskAvail = 0;
     const bool diskOk = !logDir_.empty() && readDiskUsage(logDir_, diskTotal, diskAvail);
-    const double kbPerGb = 1024.0 * 1024.0;
-    kv("disk_free", diskOk, f1(static_cast<double>(diskAvail) / kbPerGb) + "GB");
-    kv("disk_total", diskOk, f1(static_cast<double>(diskTotal) / kbPerGb) + "GB");
     const double diskUsedPct =
         (diskOk && diskTotal > 0)
             ? 100.0 * (1.0 - static_cast<double>(diskAvail) / static_cast<double>(diskTotal))
             : 0.0;
-    kv("disk_used_pct", diskOk, f1(diskUsedPct) + "%");
+    kv("disk", diskOk, f1(diskUsedPct) + "%");
 
     // ---- 开机时长 ----
     double uptimeSec = 0.0;

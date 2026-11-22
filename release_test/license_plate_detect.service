@@ -1,0 +1,18 @@
+[Unit]
+Description=License Plate Detect Auto Start
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/userdata/workspace/algo_data/license_plate_detection
+ExecStart=/userdata/workspace/algo_data/license_plate_detection/build/main
+Restart=always
+RestartSec=5
+User=root
+StandardOutput=journal
+StandardError=journal
+LimitNOFILE=1048576
+
+[Install]
+WantedBy=multi-user.target
