@@ -1,0 +1,74 @@
+#ifndef CHECK_COMMON_TYPES_H
+#define CHECK_COMMON_TYPES_H
+
+#include <cstdint>
+#include <string>
+#include <vector>
+
+namespace check
+{
+
+// 设备唯一标识
+typedef std::string DeviceId;
+
+// 设备类型（数据层工厂按此创建具体设备对象）
+enum class DeviceType
+{
+    UNKNOWN = 0,
+    SERIAL_CAMERA,      // 串口拍照相机（当前硬件）
+    NETWORK_CAMERA,     // 网络相机 RTSP/海康 SDK
+    PLC,                // PLC / Modbus
+    GATEWAY,            // 网关类（含子设备）
+    GPIO_LIGHT          // GPIO 报警灯 / 指示灯
+};
+
+// 设备状态
+enum class DeviceState
+{
+    OFFLINE = 0,
+    CONNECTING,
+    ONLINE,
+    ERROR
+};
+
+// 统一错误码
+enum class ErrorCode
+{
+    OK = 0,
+    INVALID_PARAM,
+    NOT_FOUND,
+    TIMEOUT,
+    NOT_READY,
+    INTERNAL
+};
+
+// 一帧原始图像
+struct Frame
+{
+    std::vector<uint8_t> data;
+    int      width       = 0;
+    int      height      = 0;
+    uint64_t timestampMs = 0;
+
+    // 该帧对应的原图绝对路径（相机落盘后回填；AI 直接用这个路径做推理输入）
+    std::string sourcePath;
+};
+
+// 设备数据快照（写入设备数据缓冲）
+struct DeviceData
+{
+    DeviceState              state = DeviceState::OFFLINE;
+    std::string              payload;      // 原始数据（JSON 字符串，具体格式由设备决定）
+    std::vector<std::string> alarms;       // 告警信息
+    uint64_t                 timestampMs = 0;
+};
+
+uint64_t    nowMs();
+const char* toString(DeviceState state);
+const char* toString(DeviceType type);
+const char* toString(ErrorCode code);
+DeviceType  deviceTypeFromString(const std::string& name);
+
+} // namespace check
+
+#endif // CHECK_COMMON_TYPES_H

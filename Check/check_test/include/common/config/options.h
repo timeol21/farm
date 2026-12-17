@@ -17,6 +17,9 @@ namespace check
     --log-dir     日志目录；相对路径按项目根解析，缺省取配置项 log.dir
     --selftest    跑一遍全链路自检后退出
     --inspect     现场验证：真实跑一次检测流程（真拍照、真推理、真落盘）后退出
+    --flow-test   无硬件联调：用仿真产线代替 PLC 探头与电机，跑完整条自动流程后退出
+    --stub        全桩模式：无相机、无 PLC、无传感器、无电机驱动，整条链路照常跑
+                  （叶子实现只返回成功；探头信号由虚拟产线给出；AI 不推理直接按合格返回）
     --preflight   只读预检：检查环境后立即退出，不启动任何线程、不做推理
     --resume      忽略 third_party/runtime/PAUSED 标记强行启动（人工确认故障已排除后才用）
 */
@@ -24,6 +27,8 @@ struct Options
 {
     bool        selfTest  = false;
     bool        inspect   = false;
+    bool        flowTest  = false;
+    bool        stub      = false;
     bool        preflight = false;
     bool        resume    = false;
     std::string rootDir;                // 空 = 自动推导
@@ -43,6 +48,14 @@ struct Options
             else if (::strcmp(argv[i], "--inspect") == 0)
             {
                 options.inspect = true;
+            }
+            else if (::strcmp(argv[i], "--flow-test") == 0)
+            {
+                options.flowTest = true;
+            }
+            else if (::strcmp(argv[i], "--stub") == 0)
+            {
+                options.stub = true;
             }
             else if (::strcmp(argv[i], "--preflight") == 0)
             {

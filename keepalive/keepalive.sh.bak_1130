@@ -1,0 +1,211 @@
+#!/bin/sh
+# ---------------------------------------------------------------------------
+# keepalive.sh — 板端网络/SSH 连接保活守护
+#
+# 解决的问题（本机实测环境）:
+#   板端同时连着 eth0(192.168.3.105) 和 wlan0(192.168.3.126)，两块网卡在
+#   同一个 192.168.3.0/24 网段，而默认路由走 eth0(metric 100 < 600)。
+#   于是: 你从 wlan0 的 .126 连进来，回包却从 eth0 的 .105 出去；
+#   空闲一段时间后 wlan0 侧的 ARP / 路由器 Wi-Fi 客户端表老化(STALE)，
+#   再次连接就超时 —— 表现为"不用就断开"。
+#
+# 本程序做三件事:
+#   1) 每 INTERVAL 秒从指定网卡向 网关 + 客户端 发 1 个 ping，维持 ARP
+#      与路由器 NAT 映射（这是"保活"的核心）
+#   2) 给每个 PEER 加 /32 主机路由，强制往返都走同一块网卡（路由对称）
+#   3) 网卡掉线(operstate down / 连续 ping 失败)时，自动执行重连命令
+#
+# 用法:
+#   ./keepalive.sh            前台运行（Ctrl-C 退出）
+#   ./keepalive.sh --once     只自检一次并打印状态（不常驻，用于验证）
+#   ./keepalive.sh --status   查看是否在运行 + 最近日志
+#   ./keepalive.sh --stop     停止正在运行的实例
+#   ./keepalive.sh --daemon   后台运行（写 pid 文件）
+#
+# 依赖: iproute2(ip)、iputils(ping)、nmcli 或 wpa_cli（仅在需要重连时用）
+# 需要 root 才能改路由；无 root 时自动降级为"只保活不改路由"，并只告警一次。
+# ---------------------------------------------------------------------------
+
+set -u
+
+DIR=$(cd "$(dirname "$0")" && pwd)
+CONF=${KEEPALIVE_CONF:-$DIR/keepalive.conf}
+[ -f "$CONF" ] && . "$CONF"
+
+IFACE=${IFACE:-wlan0}
+GATEWAY=${GATEWAY:-192.168.3.1}
+PEERS=${PEERS:-192.168.3.200}
+INTERVAL=${INTERVAL:-15}
+FAIL_THRESHOLD=${FAIL_THRESHOLD:-3}
+FIX_ROUTE=${FIX_ROUTE:-1}
+RECONNECT_CMD=${RECONNECT_CMD:-"nmcli device connect $IFACE"}
+LOG=${LOG:-$DIR/keepalive.log}
+LOG_MAX_KB=${LOG_MAX_KB:-1024}
+HEARTBEAT_MIN=${HEARTBEAT_MIN:-30}
+PIDFILE=${PIDFILE:-$DIR/keepalive.pid}
+
+TS()  { date '+%F %T'; }
+log() { printf '%s %s\n' "$(TS)" "$*" >>"$LOG" 2>/dev/null; printf '%s %s\n' "$(date '+%H:%M:%S')" "$*"; }
+
+rotate() {
+    [ -f "$LOG" ] || return 0
+    kb=$(du -k "$LOG" 2>/dev/null | cut -f1)
+    [ "${kb:-0}" -gt "$LOG_MAX_KB" ] && mv -f "$LOG" "$LOG.1"
+}
+
+iface_ip() {
+    ip -4 -o addr show dev "$IFACE" 2>/dev/null | awk '{print $4}' | cut -d/ -f1 | head -1
+}
+
+iface_up() {
+    [ "$(cat "/sys/class/net/$IFACE/operstate" 2>/dev/null)" = "up" ]
+}
+
+ping1() { ping -c 1 -W 1 "$1" >/dev/null 2>&1; }
+
+# 让到某个 IP 的流量固定从 $IFACE 出去（往返对称）；无 root 时静默降级
+pin_route() {
+    _ip=$1
+    _src=$2
+    [ "$FIX_ROUTE" = "1" ] || return 0
+    [ -n "$_src" ] || return 0
+    cur=$(ip route get "$_ip" 2>/dev/null | awk '{for(i=1;i<=NF;i++) if($i=="dev") print $(i+1); exit}')
+    [ "$cur" = "$IFACE" ] && return 0
+    if sudo -n ip route replace "$_ip/32" dev "$IFACE" src "$_src" 2>/dev/null; then
+        log "[路由] 已固定 $_ip -> dev $IFACE src $_src（原出口: ${cur:-未知}）"
+    else
+        if [ "${WARNED_SUDO:-0}" = "0" ]; then
+            log "[警告] 无免密 sudo，跳过路由固定（保活仍生效）。如需修复可执行 install-service.sh"
+            WARNED_SUDO=1
+        fi
+    fi
+}
+
+reconnect() {
+    log "[重连] $IFACE 异常，执行: $RECONNECT_CMD"
+    sh -c "$RECONNECT_CMD" >>"$LOG" 2>&1
+    sleep 5
+}
+
+check_once() {
+    _ip=$(iface_ip)
+    if ! iface_up; then
+        echo "状态: DOWN   $IFACE 没有 up"
+        return 1
+    fi
+    if [ -z "$_ip" ]; then
+        echo "状态: NOADDR $IFACE 没有 IPv4 地址"
+        return 1
+    fi
+    ok_gw=0; ok_peer=0
+    ping1 "$GATEWAY" && ok_gw=1 || ok_gw=0
+    for p in $PEERS; do ping1 "$p" && ok_peer=1; done
+    echo "网卡: $IFACE ($_ip)"
+    echo "网关: $GATEWAY -> $([ $ok_gw -eq 1 ] && echo 通 || echo 不通)"
+    for p in $PEERS; do
+        echo "对端: $p -> $(ping1 "$p" && echo 通 || echo 不通)"
+        echo "回程: $(ip route get "$p" 2>/dev/null | head -1)"
+    done
+    [ $ok_gw -eq 1 ] && [ $ok_peer -eq 1 ]
+}
+
+status() {
+    if [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE" 2>/dev/null)" 2>/dev/null; then
+        echo "运行中  pid=$(cat "$PIDFILE")"
+    else
+        echo "未运行"
+    fi
+    echo "--- 最近 10 行日志 ---"
+    tail -n 10 "$LOG" 2>/dev/null || echo "(无日志)"
+}
+
+stop() {
+    if [ -f "$PIDFILE" ]; then
+        _p=$(cat "$PIDFILE")
+        kill "$_p" 2>/dev/null && echo "已停止 pid=$_p" || echo "进程不存在"
+        rm -f "$PIDFILE"
+    else
+        echo "未运行（无 pid 文件）"
+    fi
+}
+
+run() {
+    if [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE" 2>/dev/null)" 2>/dev/null; then
+        echo "已有实例在运行 pid=$(cat "$PIDFILE")，退出"
+        return 1
+    fi
+    echo $$ >"$PIDFILE"
+    trap 'log "[退出] 收到信号，停止保活"; rm -f "$PIDFILE"; exit 0' INT TERM HUP
+
+    rotate
+    log "[启动] iface=$IFACE gw=$GATEWAY peers=[$PEERS] interval=${INTERVAL}s fix_route=$FIX_ROUTE"
+
+    _ip=$(iface_ip)
+    for p in $PEERS; do pin_route "$p" "$_ip"; done
+
+    fails=0
+    beat=$(( HEARTBEAT_MIN * 60 / INTERVAL ))
+    n=0
+    while :; do
+        n=$((n + 1))
+        _ip=$(iface_ip)
+
+        if ! iface_up || [ -z "$_ip" ]; then
+            log "[异常] $IFACE 掉线或无地址，尝试重连"
+            reconnect
+            fails=0
+            continue
+        fi
+
+        # 保活: 网关 + 所有对端，各 1 个包
+        ping1 "$GATEWAY" && gw_ok=1 || gw_ok=0
+        peer_ok=0
+        for p in $PEERS; do
+            if ping1 "$p"; then peer_ok=1; else
+                # 对端可能只是临时休眠，不算断网；单独记一次
+                log "[提示] 对端 $p 无响应（第 $((fails + 1)) 次）"
+            fi
+        done
+
+        if [ "$gw_ok" -eq 1 ]; then
+            if [ "$fails" -ge "$FAIL_THRESHOLD" ]; then
+                log "[恢复] 网关恢复连通"
+            fi
+            fails=0
+            # 路由可能被 DHCP 刷新，周期性复核
+            if [ $((n % 20)) -eq 0 ]; then
+                for p in $PEERS; do pin_route "$p" "$_ip"; done
+            fi
+        else
+            fails=$((fails + 1))
+            log "[异常] 网关 $GATEWAY 不通（连续 $fails 次）"
+            if [ "$fails" -ge "$FAIL_THRESHOLD" ]; then
+                reconnect
+                fails=0
+            fi
+        fi
+
+        # 心跳: 每 HEARTBEAT_MIN 分钟记一行，便于回看是否稳定
+        if [ $((n % beat)) -eq 0 ]; then
+            log "[心跳] ip=$_ip gw=$([ $gw_ok -eq 1 ] && echo up || echo down) peer=$([ $peer_ok -eq 1 ] && echo up || echo down)"
+            rotate
+        fi
+
+        sleep "$INTERVAL"
+    done
+}
+
+case "${1:-}" in
+    --once)   check_once ;;
+    --status) status ;;
+    --stop)   stop ;;
+    --daemon)
+        ( run >>"$DIR/keepalive.out" 2>&1 & )
+        sleep 1
+        status
+        ;;
+    ""|--run) run ;;
+    *|-h|--help)
+        sed -n '2,40p' "$0" | sed 's/^# \{0,1\}//'
+        ;;
+esac

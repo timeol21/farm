@@ -83,7 +83,7 @@ int main()
     }
 
 
-    // ��ѯ״̬
+    // 查询状态
     if(warningLight.getState())
     {
         std::cout << "Light is ON" << std::endl;

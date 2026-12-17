@@ -11,8 +11,8 @@
 #include <algorithm>
 
 
-// ±àÒë: g++ -std=c++11 tjc_send_image.cpp -o tjc_send_image
-// ÓÃ·¨: ./tjc_send_image /dev/ttyUSB0 a.jpg ram/a.jpg
+// ç¼–è¯‘: g++ -std=c++11 tjc_send_image.cpp -o tjc_send_image
+// ç”¨æ³•: ./tjc_send_image /dev/ttyUSB0 a.jpg ram/a.jpg
 
 
 // g++ picture_f.cpp -o picture_f -std=c++11
@@ -26,19 +26,19 @@ public:
 
         fd_ = ::open(dev, O_RDWR | O_NOCTTY | O_NDELAY);
         if (fd_ < 0) { perror("open"); return -1; }
-        fcntl(fd_, F_SETFL, 0);              // ¸ÄÓÉ VTIME ¿ØÖÆ³¬Ê±
+        fcntl(fd_, F_SETFL, 0);              // æ”¹ç”± VTIME æ§åˆ¶è¶…æ—¶
 
         struct termios tio;
         if (tcgetattr(fd_, &tio) != 0) { perror("tcgetattr"); return -1; }
-        cfmakeraw(&tio);                     // raw Ä£Ê½£¬±ØĞë
+        cfmakeraw(&tio);                     // raw æ¨¡å¼ï¼Œå¿…é¡»
         tio.c_cflag |= (CLOCAL | CREAD);
         tio.c_cflag &= ~CSIZE;
-        tio.c_cflag |= CS8;                  // 8 Î»Êı¾İÎ»
-        tio.c_cflag &= ~PARENB;              // ÎŞĞ£Ñé
-        tio.c_cflag &= ~CSTOPB;              // 1 Î»Í£Ö¹Î»
-        tio.c_cflag &= ~CRTSCTS;             // ¹ØÓ²¼şÁ÷¿Ø
+        tio.c_cflag |= CS8;                  // 8 ä½æ•°æ®ä½
+        tio.c_cflag &= ~PARENB;              // æ— æ ¡éªŒ
+        tio.c_cflag &= ~CSTOPB;              // 1 ä½åœæ­¢ä½
+        tio.c_cflag &= ~CRTSCTS;             // å…³ç¡¬ä»¶æµæ§
         tio.c_cflag &= ~HUPCL;
-        tio.c_iflag &= ~(IXON | IXOFF | IXANY); // ¹ØÈí¼şÁ÷¿Ø
+        tio.c_iflag &= ~(IXON | IXOFF | IXANY); // å…³è½¯ä»¶æµæ§
         cfsetispeed(&tio, baud);
         cfsetospeed(&tio, baud);
         tio.c_cc[VMIN]  = 0;
@@ -60,7 +60,7 @@ public:
         return 0;
     }
 
-    // ÆÕÍ¨Ö¸Áî£¬×Ô¶¯²¹ FF FF FF
+    // æ™®é€šæŒ‡ä»¤ï¼Œè‡ªåŠ¨è¡¥ FF FF FF
     int writeCmd(const std::string& cmd, int gap_ms = 50) {
         std::vector<unsigned char> buf(cmd.begin(), cmd.end());
         buf.push_back(0xFF); buf.push_back(0xFF); buf.push_back(0xFF);
@@ -69,7 +69,7 @@ public:
         return 0;
     }
 
-    // µÈÆÁÄ»·µ»Ø£ºÌø¹ı½áÊø·ûÀïµÄ 0xFF£¬·µ»ØµÚÒ»¸öÓĞĞ§×Ö½Ú£»³¬Ê±·µ»Ø -1
+    // ç­‰å±å¹•è¿”å›ï¼šè·³è¿‡ç»“æŸç¬¦é‡Œçš„ 0xFFï¼Œè¿”å›ç¬¬ä¸€ä¸ªæœ‰æ•ˆå­—èŠ‚ï¼›è¶…æ—¶è¿”å› -1
     int waitAck(int timeout_ms) {
         int c = readByte(timeout_ms);
         while (c == 0xFF) c = readByte(50);
@@ -95,19 +95,19 @@ private:
     int fd_ = -1;
 };
 
-static const size_t CHUNK = 4096;   // µ¥°üÊı¾İÉÏÏŞ 4096 ×Ö½Ú
+static const size_t CHUNK = 4096;   // å•åŒ…æ•°æ®ä¸Šé™ 4096 å­—èŠ‚
 
-// ×é°ü£º12 ×Ö½Ú°üÍ· + Êı¾İ£¨ÎŞĞ£ÑéÄ£Ê½£©
+// ç»„åŒ…ï¼š12 å­—èŠ‚åŒ…å¤´ + æ•°æ®ï¼ˆæ— æ ¡éªŒæ¨¡å¼ï¼‰
 static void buildPacket(uint16_t id, const unsigned char* data, uint16_t len,
                         std::vector<unsigned char>& out) {
     out.clear();
     const unsigned char head[7] = {0x3A, 0xA1, 0xBB, 0x44, 0x7F, 0xFF, 0xFE};
     out.insert(out.end(), head, head + 7);
-    out.push_back(0x00);                 // Ğ£ÑéÀàĞÍ£º0x00 ÎŞĞ£Ñé
-    out.push_back(id & 0xFF);            // °üID µÍ×Ö½Ú
-    out.push_back((id >> 8) & 0xFF);     // °üID ¸ß×Ö½Ú
-    out.push_back(len & 0xFF);           // Êı¾İ´óĞ¡ µÍ×Ö½Ú
-    out.push_back((len >> 8) & 0xFF);    // Êı¾İ´óĞ¡ ¸ß×Ö½Ú
+    out.push_back(0x00);                 // æ ¡éªŒç±»å‹ï¼š0x00 æ— æ ¡éªŒ
+    out.push_back(id & 0xFF);            // åŒ…ID ä½å­—èŠ‚
+    out.push_back((id >> 8) & 0xFF);     // åŒ…ID é«˜å­—èŠ‚
+    out.push_back(len & 0xFF);           // æ•°æ®å¤§å° ä½å­—èŠ‚
+    out.push_back((len >> 8) & 0xFF);    // æ•°æ®å¤§å° é«˜å­—èŠ‚
     out.insert(out.end(), data, data + len);
 }
 
@@ -139,8 +139,8 @@ bool sendFileToScreen(TjcSerial& s, const std::string& path,
         for (int retry = 0; retry < 3 && !ok; ++retry) {
             if (s.writeAll(pkt.data(), pkt.size()) != 0) continue;
             int r = s.waitAck(500);
-            if (r == 0x05)      { ok = true; }                       // ±¾°ü³É¹¦
-            else if (r == 0xFD) { ok = true; finished = true; }       // ´«ÊäÒÑ½áÊø
+            if (r == 0x05)      { ok = true; }                       // æœ¬åŒ…æˆåŠŸ
+            else if (r == 0xFD) { ok = true; finished = true; }       // ä¼ è¾“å·²ç»“æŸ
             else printf("Packet %u failed (0x%02X), resend same packet with same ID\n", id, r & 0xFF);
         }
         if (!ok) { printf("Packet %u retry failed, abort transfer\n", id); return false; }
@@ -175,11 +175,11 @@ int main(int argc, char** argv) {
     printf("Image size: %lu bytes\n", (unsigned long)file.size());
 
     TjcSerial s;
-    if (s.openPort(dev, B115200) != 0) return 1;   // ²¨ÌØÂÊ±ØĞëÓë¹¤³Ì baud Ò»ÖÂ
+    if (s.openPort(dev, B115200) != 0) return 1;   // æ³¢ç‰¹ç‡å¿…é¡»ä¸å·¥ç¨‹ baud ä¸€è‡´
 
     if (!sendFileToScreen(s, path, file)) return 1;
 
-    // ÈÃÍâ²¿Í¼Æ¬¿Ø¼şÏÔÊ¾¸Õ´«ÉÏÈ¥µÄÍ¼£¨¿Ø¼şÃû°´Äã¹¤³ÌÊµ¼ÊÌîĞ´£©
+    // è®©å¤–éƒ¨å›¾ç‰‡æ§ä»¶æ˜¾ç¤ºåˆšä¼ ä¸Šå»çš„å›¾ï¼ˆæ§ä»¶åæŒ‰ä½ å·¥ç¨‹å®é™…å¡«å†™ï¼‰
     s.writeCmd(std::string("exp0.path=\"") + path + "\"");
 
 

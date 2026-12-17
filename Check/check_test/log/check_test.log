@@ -993,3 +993,771 @@
 2026-11-20 21:46:51.850 [INFO ] [network_gateway_service.cpp:48] [STUB] NetworkGatewayService::stop
 2026-11-20 21:46:51.850 [INFO ] [data_layer.cpp:121] 数据层已停止
 2026-11-20 21:46:51.867 [INFO ] [guard.cpp:546] 保护机制已停止
+2026-11-22 22:28:39.487 [INFO ] [device_spec_builder.cpp:351] 设备配置解析完成 13 条: /home/ztl/program/Check/check_test/config/devices.json
+2026-11-22 22:28:39.488 [INFO ] [config_manager.cpp:53] 配置加载完成: system / devices / protocols / ai（设备 13 台）
+2026-11-22 22:28:39.488 [INFO ] [app.cpp:189] ============================================================
+2026-11-22 22:28:39.488 [INFO ] [app.cpp:190]   工件缺陷检测盒  启动
+2026-11-22 22:28:39.488 [INFO ] [app.cpp:191]   盒子编号: BOX-A-01
+2026-11-22 22:28:39.488 [INFO ] [app.cpp:192]   项目根目录: /home/ztl/program/Check/check_test
+2026-11-22 22:28:39.488 [INFO ] [app.cpp:193]   配置目录: /home/ztl/program/Check/check_test/config
+2026-11-22 22:28:39.489 [INFO ] [app.cpp:194]   日志目录: /home/ztl/program/Check/check_test/log
+2026-11-22 22:28:39.489 [INFO ] [app.cpp:195]   资源状态: 进程内存=3MB 系统内存=15% 磁盘剩余=13654MB(阈值2048MB) CPU温度=46℃
+2026-11-22 22:28:39.489 [INFO ] [app.cpp:196] ============================================================
+2026-11-22 22:28:39.489 [INFO ] [guard.cpp:531] 保护机制已启动：检查周期 5000ms，暂停标记 /home/ztl/program/Check/check_test/third_party/runtime/PAUSED
+2026-11-22 22:28:39.490 [INFO ] [device_factory.cpp:83] 设备工厂注册完成: 串口相机 / 网络相机 / PLC / 网关 / GPIO灯 / 传输带 / 探头（共 7 类）
+2026-11-22 22:28:39.490 [INFO ] [device_manager.cpp:91] DeviceManager 装载完成: 10 台（禁用 3，子设备收敛 0）
+2026-11-22 22:28:39.491 [INFO ] [data_layer.cpp:89] 图片目录就绪：相机 2 台，当前分区 20261122_22
+2026-11-22 22:28:39.491 [INFO ] [business_layer.cpp:51] 业务层就绪：大厅 / 安全 / 设备 / 指令 / AI / 检测流程
+2026-11-22 22:28:39.491 [INFO ] [presentation_layer.cpp:35] 表现层就绪：web:on(8080) mqtt:on tcp:off(9000) qt(预留)
+2026-11-22 22:28:39.492 [INFO ] [network_gateway_service.cpp:26] [STUB] NetworkGatewayService::start（主管理线程已启动）
+2026-11-22 22:28:39.492 [INFO ] [plc_device.cpp:58] PLC[plc_main] 配置：/dev/ttyS4 9600 8N1 站号=1 起始=0x0400 点数=8 超时=200 ms
+2026-11-22 22:28:39.492 [INFO ] [probe_device.cpp:76] 探头[probe_inlet] 点位=X1(bit1) 所属PLC=plc_main 消抖=40 ms 
+2026-11-22 22:28:39.492 [INFO ] [probe_device.cpp:76] 探头[probe_station] 点位=X2(bit2) 所属PLC=plc_main 消抖=40 ms 
+2026-11-22 22:28:39.492 [ERROR] [serial_camera_device.cpp:137] open(/dev/ttyACM1) 失败: No such file or directory
+2026-11-22 22:28:39.492 [ERROR] [serial_camera_device.cpp:105] 相机 cam_back 打开失败：/dev/ttyACM1（检查是否插好、是否被其它进程占用）
+2026-11-22 22:28:39.492 [ERROR] [serial_camera_device.cpp:137] open(/dev/ttyACM0) 失败: No such file or directory
+2026-11-22 22:28:39.492 [ERROR] [serial_camera_device.cpp:105] 相机 cam_front 打开失败：/dev/ttyACM0（检查是否插好、是否被其它进程占用）
+2026-11-22 22:28:39.492 [INFO ] [device_base.cpp:39] device[conveyor_main] start (type=CONVEYOR)
+2026-11-22 22:28:39.492 [INFO ] [conveyor_device.cpp:32] 传输带[conveyor_main] 就绪：送料 3000 ms / 退料 3000 ms / 停稳 500 ms（驱动实现为空）
+2026-11-22 22:28:39.492 [INFO ] [stub_device.cpp:12] [STUB] device[light_back] start type=GPIO_LIGHT
+2026-11-22 22:28:39.492 [INFO ] [stub_device.cpp:12] [STUB] device[light_front] start type=GPIO_LIGHT
+2026-11-22 22:28:39.492 [INFO ] [stub_device.cpp:12] [STUB] device[light_left] start type=GPIO_LIGHT
+2026-11-22 22:28:39.492 [INFO ] [stub_device.cpp:12] [STUB] device[light_right] start type=GPIO_LIGHT
+2026-11-22 22:28:39.492 [INFO ] [device_base.cpp:39] device[plc_main] start (type=PLC)
+2026-11-22 22:28:39.493 [INFO ] [plc_device.cpp:83] PLC[plc_main] 串口就绪：/dev/ttyS4 @ 9600
+2026-11-22 22:28:39.493 [INFO ] [device_base.cpp:39] device[probe_inlet] start (type=PROBE)
+2026-11-22 22:28:39.493 [INFO ] [device_base.cpp:39] device[probe_station] start (type=PROBE)
+2026-11-22 22:28:39.494 [INFO ] [device_manager.cpp:159] DeviceManager 轮询线程已启动
+2026-11-22 22:28:39.494 [INFO ] [data_layer.cpp:105] 数据层就绪：设备 10 台
+2026-11-22 22:28:39.494 [INFO ] [inspection_service.cpp:77] 检测流程服务已启动（单次模式：等待 cmd.inspect.start 或 --inspect）
+2026-11-22 22:28:39.494 [INFO ] [business_layer.cpp:198] 存储策略：保留 24 小时，分区=小时，清理周期=600000 ms，相机目录 2 个
+2026-11-22 22:28:39.495 [INFO ] [web_server.cpp:24] [STUB] WebServer::start port=8080
+2026-11-22 22:28:39.495 [INFO ] [mqtt_service.cpp:15] [STUB] MqttService::connect broker=127.0.0.1:1883 clientId=check-A-01
+2026-11-22 22:28:39.495 [INFO ] [presentation_layer.cpp:67] 表现层已启动
+2026-11-22 22:28:39.495 [INFO ] [selftest.cpp:150] ---- 自检开始 ----
+2026-11-22 22:28:39.495 [INFO ] [selftest.cpp:143] 自检流程状态机: 12 项断言全部通过
+2026-11-22 22:28:39.495 [INFO ] [hall_service.cpp:18] HallService 收到消息 type=cmd.device.capture source=selftest
+2026-11-22 22:28:39.495 [ERROR] [serial_camera_device.cpp:313] 相机 cam_front 未打开，无法拍照
+2026-11-22 22:28:39.495 [WARN ] [serial_camera_device.cpp:300] 相机 cam_front 第 1 次拍照失败
+2026-11-22 22:28:39.495 [WARN ] [selftest.cpp:188] 自检: 业务处理返回失败（无硬件时属预期）
+2026-11-22 22:28:39.495 [INFO ] [hall_service.cpp:18] HallService 收到消息 type=cmd.inspect.start source=selftest
+2026-11-22 22:28:39.495 [INFO ] [inspection_service.cpp:450] [检测] 1/5 送料：正转 0 ms
+2026-11-22 22:28:39.496 [INFO ] [conveyor_device.cpp:43] [STUB] 传输带[conveyor_main] 正转（送料）
+2026-11-22 22:28:39.496 [INFO ] [conveyor_device.cpp:61] [STUB] 传输带[conveyor_main] 停止
+2026-11-22 22:28:39.496 [INFO ] [inspection_service.cpp:463] [检测] 1/5 到位停稳 0 ms
+2026-11-22 22:28:39.496 [INFO ] [inspection_service.cpp:541] [检测] 开始 id=WP20261122222839000 工件=SELFTEST-001 触发=selftest 机位=2 dryRun=1
+2026-11-22 22:28:39.496 [INFO ] [inspection_service.cpp:546] [检测] 2/5 四机位轮流拍照
+2026-11-22 22:28:39.496 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(ON) 已接受（无真实驱动）
+2026-11-22 22:28:39.496 [ERROR] [serial_camera_device.cpp:313] 相机 cam_front 未打开，无法拍照
+2026-11-22 22:28:39.496 [WARN ] [serial_camera_device.cpp:300] 相机 cam_front 第 1 次拍照失败
+2026-11-22 22:28:39.496 [WARN ] [inspection_service.cpp:762] 相机 cam_front 拍照指令下发失败
+2026-11-22 22:28:39.496 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-22 22:28:39.496 [WARN ] [inspection_service.cpp:583] [检测] dryRun: 机位 front 无图像，跳过识别
+2026-11-22 22:28:39.496 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(ON) 已接受（无真实驱动）
+2026-11-22 22:28:39.496 [ERROR] [serial_camera_device.cpp:313] 相机 cam_back 未打开，无法拍照
+2026-11-22 22:28:39.496 [WARN ] [serial_camera_device.cpp:300] 相机 cam_back 第 1 次拍照失败
+2026-11-22 22:28:39.496 [WARN ] [inspection_service.cpp:762] 相机 cam_back 拍照指令下发失败
+2026-11-22 22:28:39.496 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-22 22:28:39.496 [WARN ] [inspection_service.cpp:583] [检测] dryRun: 机位 back 无图像，跳过识别
+2026-11-22 22:28:39.496 [INFO ] [inspection_service.cpp:651] [检测] 3/5 汇总：OK 缺陷数=0 机位=2 用时=0 ms
+2026-11-22 22:28:39.496 [INFO ] [stub_inspection_record_repository.cpp:24] [STUB] 检测记录已入库 id=WP20261122222839000 qualified=1 机位=2 缺陷数=0（内存，未落盘）
+2026-11-22 22:28:39.496 [INFO ] [inspection_service.cpp:478] [检测] 4/5 退料：反转 0 ms（配置 auto_return）
+2026-11-22 22:28:39.496 [INFO ] [conveyor_device.cpp:52] [STUB] 传输带[conveyor_main] 反转（退料）
+2026-11-22 22:28:39.496 [INFO ] [conveyor_device.cpp:61] [STUB] 传输带[conveyor_main] 停止
+2026-11-22 22:28:39.496 [INFO ] [inspection_service.cpp:493] [检测] 5/5 完成 id=WP20261122222839000 结论=OK
+2026-11-22 22:28:39.553 [INFO ] [business_layer.cpp:211] 存储清理：删除过期小时分区 26 个
+2026-11-22 22:28:39.707 [WARN ] [plc_device.cpp:298] PLC[plc_main] 读取超时或 CRC 错（/dev/ttyS4），沿用上一次位图
+2026-11-22 22:28:39.796 [INFO ] [hall_service.cpp:18] HallService 收到消息 type=cmd.device.capture source=web
+2026-11-22 22:28:39.796 [ERROR] [serial_camera_device.cpp:313] 相机 cam_front 未打开，无法拍照
+2026-11-22 22:28:39.796 [WARN ] [serial_camera_device.cpp:300] 相机 cam_front 第 1 次拍照失败
+2026-11-22 22:28:39.796 [INFO ] [selftest.cpp:214] 自检 WebRouter: code=500 body={"ok":false,"requestId":"","type":"cmd.device.capture"}
+2026-11-22 22:28:39.796 [WARN ] [selftest.cpp:221] 自检: 设备拍照返回 code=500（无硬件环境属预期）
+2026-11-22 22:28:39.796 [INFO ] [selftest.cpp:241] ---- 自检通过 ----
+2026-11-22 22:28:39.796 [INFO ] [mqtt_service.cpp:30] [STUB] MqttService::disconnect
+2026-11-22 22:28:39.796 [INFO ] [web_server.cpp:35] [STUB] WebServer::stop
+2026-11-22 22:28:39.796 [INFO ] [presentation_layer.cpp:92] 表现层已停止
+2026-11-22 22:28:39.797 [INFO ] [inspection_service.cpp:111] 检测流程服务已停止
+2026-11-22 22:28:39.797 [INFO ] [business_layer.cpp:92] 业务层已停止
+2026-11-22 22:28:39.907 [INFO ] [device_manager.cpp:180] DeviceManager 轮询线程已停止
+2026-11-22 22:28:39.908 [INFO ] [serial_camera_device.cpp:121] 相机已关闭：cam_back
+2026-11-22 22:28:39.908 [INFO ] [serial_camera_device.cpp:121] 相机已关闭：cam_front
+2026-11-22 22:28:39.908 [INFO ] [device_base.cpp:52] device[conveyor_main] stop
+2026-11-22 22:28:39.908 [INFO ] [device_base.cpp:52] device[light_back] stop
+2026-11-22 22:28:39.908 [INFO ] [device_base.cpp:52] device[light_front] stop
+2026-11-22 22:28:39.908 [INFO ] [device_base.cpp:52] device[light_left] stop
+2026-11-22 22:28:39.908 [INFO ] [device_base.cpp:52] device[light_right] stop
+2026-11-22 22:28:39.908 [INFO ] [device_base.cpp:52] device[plc_main] stop
+2026-11-22 22:28:39.908 [INFO ] [device_base.cpp:52] device[probe_inlet] stop
+2026-11-22 22:28:39.908 [INFO ] [device_base.cpp:52] device[probe_station] stop
+2026-11-22 22:28:40.093 [INFO ] [network_gateway_service.cpp:48] [STUB] NetworkGatewayService::stop
+2026-11-22 22:28:40.093 [INFO ] [data_layer.cpp:121] 数据层已停止
+2026-11-22 22:28:40.191 [INFO ] [guard.cpp:546] 保护机制已停止
+2026-11-22 22:28:50.530 [INFO ] [device_spec_builder.cpp:351] 设备配置解析完成 13 条: /home/ztl/program/Check/check_test/config/devices.json
+2026-11-22 22:28:50.530 [INFO ] [config_manager.cpp:53] 配置加载完成: system / devices / protocols / ai（设备 13 台）
+2026-11-22 22:28:50.530 [INFO ] [app.cpp:189] ============================================================
+2026-11-22 22:28:50.531 [INFO ] [app.cpp:190]   工件缺陷检测盒  启动
+2026-11-22 22:28:50.531 [INFO ] [app.cpp:191]   盒子编号: BOX-A-01
+2026-11-22 22:28:50.531 [INFO ] [app.cpp:192]   项目根目录: /home/ztl/program/Check/check_test
+2026-11-22 22:28:50.531 [INFO ] [app.cpp:193]   配置目录: /home/ztl/program/Check/check_test/config
+2026-11-22 22:28:50.531 [INFO ] [app.cpp:194]   日志目录: /home/ztl/program/Check/check_test/log
+2026-11-22 22:28:50.531 [INFO ] [app.cpp:195]   资源状态: 进程内存=3MB 系统内存=14% 磁盘剩余=13668MB(阈值2048MB) CPU温度=43℃
+2026-11-22 22:28:50.531 [INFO ] [app.cpp:196] ============================================================
+2026-11-22 22:28:50.532 [INFO ] [guard.cpp:531] 保护机制已启动：检查周期 5000ms，暂停标记 /home/ztl/program/Check/check_test/third_party/runtime/PAUSED
+2026-11-22 22:28:50.532 [INFO ] [device_factory.cpp:83] 设备工厂注册完成: 串口相机 / 网络相机 / PLC / 网关 / GPIO灯 / 传输带 / 探头（共 7 类）
+2026-11-22 22:28:50.532 [INFO ] [device_manager.cpp:91] DeviceManager 装载完成: 10 台（禁用 3，子设备收敛 0）
+2026-11-22 22:28:50.532 [INFO ] [data_layer.cpp:89] 图片目录就绪：相机 2 台，当前分区 20261122_22
+2026-11-22 22:28:50.532 [INFO ] [business_layer.cpp:51] 业务层就绪：大厅 / 安全 / 设备 / 指令 / AI / 检测流程
+2026-11-22 22:28:50.532 [INFO ] [presentation_layer.cpp:35] 表现层就绪：web:on(8080) mqtt:on tcp:off(9000) qt(预留)
+2026-11-22 22:28:50.533 [INFO ] [network_gateway_service.cpp:26] [STUB] NetworkGatewayService::start（主管理线程已启动）
+2026-11-22 22:28:50.533 [INFO ] [plc_device.cpp:58] PLC[plc_main] 配置：/dev/ttyS4 9600 8N1 站号=1 起始=0x0400 点数=8 超时=200 ms
+2026-11-22 22:28:50.533 [INFO ] [probe_device.cpp:76] 探头[probe_inlet] 点位=X1(bit1) 所属PLC=plc_main 消抖=40 ms 
+2026-11-22 22:28:50.533 [INFO ] [probe_device.cpp:76] 探头[probe_station] 点位=X2(bit2) 所属PLC=plc_main 消抖=40 ms 
+2026-11-22 22:28:50.533 [ERROR] [serial_camera_device.cpp:137] open(/dev/ttyACM1) 失败: No such file or directory
+2026-11-22 22:28:50.533 [ERROR] [serial_camera_device.cpp:105] 相机 cam_back 打开失败：/dev/ttyACM1（检查是否插好、是否被其它进程占用）
+2026-11-22 22:28:50.533 [ERROR] [serial_camera_device.cpp:137] open(/dev/ttyACM0) 失败: No such file or directory
+2026-11-22 22:28:50.533 [ERROR] [serial_camera_device.cpp:105] 相机 cam_front 打开失败：/dev/ttyACM0（检查是否插好、是否被其它进程占用）
+2026-11-22 22:28:50.533 [INFO ] [device_base.cpp:39] device[conveyor_main] start (type=CONVEYOR)
+2026-11-22 22:28:50.533 [INFO ] [conveyor_device.cpp:32] 传输带[conveyor_main] 就绪：送料 3000 ms / 退料 3000 ms / 停稳 500 ms（驱动实现为空）
+2026-11-22 22:28:50.534 [INFO ] [stub_device.cpp:12] [STUB] device[light_back] start type=GPIO_LIGHT
+2026-11-22 22:28:50.534 [INFO ] [stub_device.cpp:12] [STUB] device[light_front] start type=GPIO_LIGHT
+2026-11-22 22:28:50.534 [INFO ] [stub_device.cpp:12] [STUB] device[light_left] start type=GPIO_LIGHT
+2026-11-22 22:28:50.534 [INFO ] [stub_device.cpp:12] [STUB] device[light_right] start type=GPIO_LIGHT
+2026-11-22 22:28:50.534 [INFO ] [device_base.cpp:39] device[plc_main] start (type=PLC)
+2026-11-22 22:28:50.534 [INFO ] [plc_device.cpp:83] PLC[plc_main] 串口就绪：/dev/ttyS4 @ 9600
+2026-11-22 22:28:50.534 [INFO ] [device_base.cpp:39] device[probe_inlet] start (type=PROBE)
+2026-11-22 22:28:50.534 [INFO ] [device_base.cpp:39] device[probe_station] start (type=PROBE)
+2026-11-22 22:28:50.534 [INFO ] [device_manager.cpp:159] DeviceManager 轮询线程已启动
+2026-11-22 22:28:50.535 [INFO ] [data_layer.cpp:105] 数据层就绪：设备 10 台
+2026-11-22 22:28:50.535 [INFO ] [inspection_service.cpp:77] 检测流程服务已启动（单次模式：等待 cmd.inspect.start 或 --inspect）
+2026-11-22 22:28:50.535 [INFO ] [business_layer.cpp:198] 存储策略：保留 24 小时，分区=小时，清理周期=600000 ms，相机目录 2 个
+2026-11-22 22:28:50.535 [INFO ] [web_server.cpp:24] [STUB] WebServer::start port=8080
+2026-11-22 22:28:50.535 [INFO ] [mqtt_service.cpp:15] [STUB] MqttService::connect broker=127.0.0.1:1883 clientId=check-A-01
+2026-11-22 22:28:50.535 [INFO ] [presentation_layer.cpp:67] 表现层已启动
+2026-11-22 22:28:50.535 [INFO ] [selftest.cpp:150] ---- 自检开始 ----
+2026-11-22 22:28:50.535 [INFO ] [selftest.cpp:143] 自检流程状态机: 12 项断言全部通过
+2026-11-22 22:28:50.536 [INFO ] [hall_service.cpp:18] HallService 收到消息 type=cmd.device.capture source=selftest
+2026-11-22 22:28:50.536 [ERROR] [serial_camera_device.cpp:313] 相机 cam_front 未打开，无法拍照
+2026-11-22 22:28:50.536 [WARN ] [serial_camera_device.cpp:300] 相机 cam_front 第 1 次拍照失败
+2026-11-22 22:28:50.536 [WARN ] [selftest.cpp:188] 自检: 业务处理返回失败（无硬件时属预期）
+2026-11-22 22:28:50.536 [INFO ] [hall_service.cpp:18] HallService 收到消息 type=cmd.inspect.start source=selftest
+2026-11-22 22:28:50.536 [INFO ] [inspection_service.cpp:450] [检测] 1/5 送料：正转 0 ms
+2026-11-22 22:28:50.536 [INFO ] [conveyor_device.cpp:43] [STUB] 传输带[conveyor_main] 正转（送料）
+2026-11-22 22:28:50.536 [INFO ] [conveyor_device.cpp:61] [STUB] 传输带[conveyor_main] 停止
+2026-11-22 22:28:50.536 [INFO ] [inspection_service.cpp:463] [检测] 1/5 到位停稳 0 ms
+2026-11-22 22:28:50.537 [INFO ] [inspection_service.cpp:541] [检测] 开始 id=WP20261122222850000 工件=SELFTEST-001 触发=selftest 机位=2 dryRun=1
+2026-11-22 22:28:50.537 [INFO ] [inspection_service.cpp:546] [检测] 2/5 四机位轮流拍照
+2026-11-22 22:28:50.537 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(ON) 已接受（无真实驱动）
+2026-11-22 22:28:50.537 [ERROR] [serial_camera_device.cpp:313] 相机 cam_front 未打开，无法拍照
+2026-11-22 22:28:50.537 [WARN ] [serial_camera_device.cpp:300] 相机 cam_front 第 1 次拍照失败
+2026-11-22 22:28:50.537 [WARN ] [inspection_service.cpp:762] 相机 cam_front 拍照指令下发失败
+2026-11-22 22:28:50.537 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-22 22:28:50.537 [WARN ] [inspection_service.cpp:583] [检测] dryRun: 机位 front 无图像，跳过识别
+2026-11-22 22:28:50.537 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(ON) 已接受（无真实驱动）
+2026-11-22 22:28:50.537 [ERROR] [serial_camera_device.cpp:313] 相机 cam_back 未打开，无法拍照
+2026-11-22 22:28:50.537 [WARN ] [serial_camera_device.cpp:300] 相机 cam_back 第 1 次拍照失败
+2026-11-22 22:28:50.537 [WARN ] [inspection_service.cpp:762] 相机 cam_back 拍照指令下发失败
+2026-11-22 22:28:50.537 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-22 22:28:50.537 [WARN ] [inspection_service.cpp:583] [检测] dryRun: 机位 back 无图像，跳过识别
+2026-11-22 22:28:50.537 [INFO ] [inspection_service.cpp:651] [检测] 3/5 汇总：OK 缺陷数=0 机位=2 用时=0 ms
+2026-11-22 22:28:50.537 [INFO ] [stub_inspection_record_repository.cpp:24] [STUB] 检测记录已入库 id=WP20261122222850000 qualified=1 机位=2 缺陷数=0（内存，未落盘）
+2026-11-22 22:28:50.538 [INFO ] [inspection_service.cpp:478] [检测] 4/5 退料：反转 0 ms（配置 auto_return）
+2026-11-22 22:28:50.538 [INFO ] [conveyor_device.cpp:52] [STUB] 传输带[conveyor_main] 反转（退料）
+2026-11-22 22:28:50.538 [INFO ] [conveyor_device.cpp:61] [STUB] 传输带[conveyor_main] 停止
+2026-11-22 22:28:50.538 [INFO ] [inspection_service.cpp:493] [检测] 5/5 完成 id=WP20261122222850000 结论=OK
+2026-11-22 22:28:50.747 [WARN ] [plc_device.cpp:298] PLC[plc_main] 读取超时或 CRC 错（/dev/ttyS4），沿用上一次位图
+2026-11-22 22:28:50.837 [INFO ] [hall_service.cpp:18] HallService 收到消息 type=cmd.device.capture source=web
+2026-11-22 22:28:50.837 [ERROR] [serial_camera_device.cpp:313] 相机 cam_front 未打开，无法拍照
+2026-11-22 22:28:50.837 [WARN ] [serial_camera_device.cpp:300] 相机 cam_front 第 1 次拍照失败
+2026-11-22 22:28:50.837 [INFO ] [selftest.cpp:214] 自检 WebRouter: code=500 body={"ok":false,"requestId":"","type":"cmd.device.capture"}
+2026-11-22 22:28:50.837 [WARN ] [selftest.cpp:221] 自检: 设备拍照返回 code=500（无硬件环境属预期）
+2026-11-22 22:28:50.838 [INFO ] [selftest.cpp:241] ---- 自检通过 ----
+2026-11-22 22:28:50.838 [INFO ] [mqtt_service.cpp:30] [STUB] MqttService::disconnect
+2026-11-22 22:28:50.838 [INFO ] [web_server.cpp:35] [STUB] WebServer::stop
+2026-11-22 22:28:50.838 [INFO ] [presentation_layer.cpp:92] 表现层已停止
+2026-11-22 22:28:50.839 [INFO ] [inspection_service.cpp:111] 检测流程服务已停止
+2026-11-22 22:28:50.839 [INFO ] [business_layer.cpp:92] 业务层已停止
+2026-11-22 22:28:50.948 [INFO ] [device_manager.cpp:180] DeviceManager 轮询线程已停止
+2026-11-22 22:28:50.949 [INFO ] [serial_camera_device.cpp:121] 相机已关闭：cam_back
+2026-11-22 22:28:50.949 [INFO ] [serial_camera_device.cpp:121] 相机已关闭：cam_front
+2026-11-22 22:28:50.949 [INFO ] [device_base.cpp:52] device[conveyor_main] stop
+2026-11-22 22:28:50.949 [INFO ] [device_base.cpp:52] device[light_back] stop
+2026-11-22 22:28:50.949 [INFO ] [device_base.cpp:52] device[light_front] stop
+2026-11-22 22:28:50.949 [INFO ] [device_base.cpp:52] device[light_left] stop
+2026-11-22 22:28:50.949 [INFO ] [device_base.cpp:52] device[light_right] stop
+2026-11-22 22:28:50.949 [INFO ] [device_base.cpp:52] device[plc_main] stop
+2026-11-22 22:28:50.950 [INFO ] [device_base.cpp:52] device[probe_inlet] stop
+2026-11-22 22:28:50.950 [INFO ] [device_base.cpp:52] device[probe_station] stop
+2026-11-22 22:28:51.134 [INFO ] [network_gateway_service.cpp:48] [STUB] NetworkGatewayService::stop
+2026-11-22 22:28:51.135 [INFO ] [data_layer.cpp:121] 数据层已停止
+2026-11-22 22:28:51.234 [INFO ] [guard.cpp:546] 保护机制已停止
+2026-11-22 22:29:04.559 [INFO ] [device_spec_builder.cpp:351] 设备配置解析完成 13 条: /home/ztl/program/Check/check_test/config/devices.json
+2026-11-22 22:29:04.559 [INFO ] [config_manager.cpp:53] 配置加载完成: system / devices / protocols / ai（设备 13 台）
+2026-11-22 22:29:04.560 [INFO ] [app.cpp:189] ============================================================
+2026-11-22 22:29:04.560 [INFO ] [app.cpp:190]   工件缺陷检测盒  启动
+2026-11-22 22:29:04.560 [INFO ] [app.cpp:191]   盒子编号: BOX-A-01
+2026-11-22 22:29:04.560 [INFO ] [app.cpp:192]   项目根目录: /home/ztl/program/Check/check_test
+2026-11-22 22:29:04.560 [INFO ] [app.cpp:193]   配置目录: /home/ztl/program/Check/check_test/config
+2026-11-22 22:29:04.560 [INFO ] [app.cpp:194]   日志目录: /home/ztl/program/Check/check_test/log
+2026-11-22 22:29:04.561 [INFO ] [app.cpp:195]   资源状态: 进程内存=3MB 系统内存=15% 磁盘剩余=13668MB(阈值2048MB) CPU温度=46℃
+2026-11-22 22:29:04.561 [INFO ] [app.cpp:196] ============================================================
+2026-11-22 22:29:04.561 [INFO ] [guard.cpp:531] 保护机制已启动：检查周期 5000ms，暂停标记 /home/ztl/program/Check/check_test/third_party/runtime/PAUSED
+2026-11-22 22:29:04.562 [INFO ] [device_factory.cpp:83] 设备工厂注册完成: 串口相机 / 网络相机 / PLC / 网关 / GPIO灯 / 传输带 / 探头（共 7 类）
+2026-11-22 22:29:04.562 [INFO ] [device_manager.cpp:91] DeviceManager 装载完成: 10 台（禁用 3，子设备收敛 0）
+2026-11-22 22:29:04.562 [INFO ] [data_layer.cpp:89] 图片目录就绪：相机 2 台，当前分区 20261122_22
+2026-11-22 22:29:04.562 [INFO ] [inspection_service.cpp:254] 检测流程已切换为仿真信号源（探头与电机动作由外部注入）
+2026-11-22 22:29:04.562 [INFO ] [business_layer.cpp:48] [仿真] 已启用仿真产线联调模式（不驱动真实电机，不依赖 PLC）
+2026-11-22 22:29:04.562 [INFO ] [business_layer.cpp:51] 业务层就绪：大厅 / 安全 / 设备 / 指令 / AI / 检测流程
+2026-11-22 22:29:04.562 [INFO ] [presentation_layer.cpp:35] 表现层就绪：web:on(8080) mqtt:on tcp:off(9000) qt(预留)
+2026-11-22 22:29:04.562 [INFO ] [network_gateway_service.cpp:26] [STUB] NetworkGatewayService::start（主管理线程已启动）
+2026-11-22 22:29:04.562 [INFO ] [plc_device.cpp:58] PLC[plc_main] 配置：/dev/ttyS4 9600 8N1 站号=1 起始=0x0400 点数=8 超时=200 ms
+2026-11-22 22:29:04.563 [INFO ] [probe_device.cpp:76] 探头[probe_inlet] 点位=X1(bit1) 所属PLC=plc_main 消抖=40 ms 
+2026-11-22 22:29:04.563 [INFO ] [probe_device.cpp:76] 探头[probe_station] 点位=X2(bit2) 所属PLC=plc_main 消抖=40 ms 
+2026-11-22 22:29:04.563 [ERROR] [serial_camera_device.cpp:137] open(/dev/ttyACM1) 失败: No such file or directory
+2026-11-22 22:29:04.563 [ERROR] [serial_camera_device.cpp:105] 相机 cam_back 打开失败：/dev/ttyACM1（检查是否插好、是否被其它进程占用）
+2026-11-22 22:29:04.563 [ERROR] [serial_camera_device.cpp:137] open(/dev/ttyACM0) 失败: No such file or directory
+2026-11-22 22:29:04.563 [ERROR] [serial_camera_device.cpp:105] 相机 cam_front 打开失败：/dev/ttyACM0（检查是否插好、是否被其它进程占用）
+2026-11-22 22:29:04.563 [INFO ] [device_base.cpp:39] device[conveyor_main] start (type=CONVEYOR)
+2026-11-22 22:29:04.563 [INFO ] [conveyor_device.cpp:32] 传输带[conveyor_main] 就绪：送料 3000 ms / 退料 3000 ms / 停稳 500 ms（驱动实现为空）
+2026-11-22 22:29:04.563 [INFO ] [stub_device.cpp:12] [STUB] device[light_back] start type=GPIO_LIGHT
+2026-11-22 22:29:04.563 [INFO ] [stub_device.cpp:12] [STUB] device[light_front] start type=GPIO_LIGHT
+2026-11-22 22:29:04.563 [INFO ] [stub_device.cpp:12] [STUB] device[light_left] start type=GPIO_LIGHT
+2026-11-22 22:29:04.563 [INFO ] [stub_device.cpp:12] [STUB] device[light_right] start type=GPIO_LIGHT
+2026-11-22 22:29:04.563 [INFO ] [device_base.cpp:39] device[plc_main] start (type=PLC)
+2026-11-22 22:29:04.564 [INFO ] [plc_device.cpp:83] PLC[plc_main] 串口就绪：/dev/ttyS4 @ 9600
+2026-11-22 22:29:04.564 [INFO ] [device_base.cpp:39] device[probe_inlet] start (type=PROBE)
+2026-11-22 22:29:04.564 [INFO ] [device_base.cpp:39] device[probe_station] start (type=PROBE)
+2026-11-22 22:29:04.564 [INFO ] [device_manager.cpp:159] DeviceManager 轮询线程已启动
+2026-11-22 22:29:04.564 [INFO ] [data_layer.cpp:105] 数据层就绪：设备 10 台
+2026-11-22 22:29:04.564 [INFO ] [inspection_service.cpp:72] 检测流程服务已启动（自动流程：探头触发 → 送料 → 四机位拍照 → 判定 → 退料/送出）
+2026-11-22 22:29:04.565 [INFO ] [flow_plant.cpp:57] [仿真] 产线启动：目标 4 件，上料间隔 3500 ms
+2026-11-22 22:29:04.565 [INFO ] [business_layer.cpp:198] 存储策略：保留 24 小时，分区=小时，清理周期=600000 ms，相机目录 2 个
+2026-11-22 22:29:04.565 [INFO ] [web_server.cpp:24] [STUB] WebServer::start port=8080
+2026-11-22 22:29:04.565 [INFO ] [mqtt_service.cpp:15] [STUB] MqttService::connect broker=127.0.0.1:1883 clientId=check-A-01
+2026-11-22 22:29:04.565 [INFO ] [presentation_layer.cpp:67] 表现层已启动
+2026-11-22 22:29:04.566 [INFO ] [business_layer.cpp:119] [仿真] 开始联调：目标 0 件，最多等待 90 秒
+2026-11-22 22:29:04.566 [INFO ] [business_layer.cpp:130] [仿真] 进度：上料 0 / 进箱 0 / 拿走 0 / 当前状态=IDLE
+2026-11-22 22:29:04.570 [INFO ] [inspection_service.cpp:323] [流程] 自动流程启动：入口=inject 检测位=inject 节拍=20 ms （送料上限 8000 ms / 退回上限 8000 ms / 拿走确认 800 ms）
+2026-11-22 22:29:04.590 [INFO ] [flow_plant.cpp:240] [仿真] 上料第 1 件
+2026-11-22 22:29:04.610 [INFO ] [inspection_service.cpp:363] [流程] 状态 → FEEDING（P1=1 P2=0 沿=1）
+2026-11-22 22:29:04.611 [INFO ] [flow_plant.cpp:94] [仿真] 电机 → 正转
+2026-11-22 22:29:04.777 [WARN ] [plc_device.cpp:298] PLC[plc_main] 读取超时或 CRC 错（/dev/ttyS4），沿用上一次位图
+2026-11-22 22:29:06.307 [INFO ] [inspection_service.cpp:363] [流程] 状态 → INSPECTING（P1=0 P2=1 沿=1）
+2026-11-22 22:29:06.308 [INFO ] [flow_plant.cpp:94] [仿真] 电机 → 停止
+2026-11-22 22:29:06.308 [INFO ] [inspection_service.cpp:541] [检测] 开始 id=WP20261122222906000 工件=P20261122222906001 触发=probe 机位=2 dryRun=1
+2026-11-22 22:29:06.308 [INFO ] [inspection_service.cpp:546] [检测] 2/5 四机位轮流拍照
+2026-11-22 22:29:06.308 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(ON) 已接受（无真实驱动）
+2026-11-22 22:29:06.308 [ERROR] [serial_camera_device.cpp:313] 相机 cam_front 未打开，无法拍照
+2026-11-22 22:29:06.308 [WARN ] [serial_camera_device.cpp:300] 相机 cam_front 第 1 次拍照失败
+2026-11-22 22:29:06.308 [WARN ] [inspection_service.cpp:762] 相机 cam_front 拍照指令下发失败
+2026-11-22 22:29:06.308 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-22 22:29:06.308 [WARN ] [inspection_service.cpp:583] [检测] dryRun: 机位 front 无图像，跳过识别
+2026-11-22 22:29:06.308 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(ON) 已接受（无真实驱动）
+2026-11-22 22:29:06.308 [ERROR] [serial_camera_device.cpp:313] 相机 cam_back 未打开，无法拍照
+2026-11-22 22:29:06.308 [WARN ] [serial_camera_device.cpp:300] 相机 cam_back 第 1 次拍照失败
+2026-11-22 22:29:06.308 [WARN ] [inspection_service.cpp:762] 相机 cam_back 拍照指令下发失败
+2026-11-22 22:29:06.308 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-22 22:29:06.308 [WARN ] [inspection_service.cpp:583] [检测] dryRun: 机位 back 无图像，跳过识别
+2026-11-22 22:29:06.308 [INFO ] [inspection_service.cpp:651] [检测] 3/5 汇总：OK 缺陷数=0 机位=2 用时=0 ms
+2026-11-22 22:29:06.308 [INFO ] [stub_inspection_record_repository.cpp:24] [STUB] 检测记录已入库 id=WP20261122222906000 qualified=1 机位=2 缺陷数=0（内存，未落盘）
+2026-11-22 22:29:06.308 [INFO ] [inspection_service.cpp:392] [流程] 判定完成 id=WP20261122222906000 → 合格，送出
+2026-11-22 22:29:06.329 [INFO ] [flow_plant.cpp:94] [仿真] 电机 → 正转
+2026-11-22 22:29:06.551 [INFO ] [inspection_service.cpp:363] [流程] 状态 → IDLE（P1=0 P2=0 沿=1）
+2026-11-22 22:29:06.551 [INFO ] [flow_plant.cpp:94] [仿真] 电机 → 停止
+2026-11-22 22:29:08.107 [INFO ] [flow_plant.cpp:240] [仿真] 上料第 2 件
+2026-11-22 22:29:08.107 [INFO ] [inspection_service.cpp:363] [流程] 状态 → FEEDING（P1=1 P2=0 沿=2）
+2026-11-22 22:29:08.107 [INFO ] [flow_plant.cpp:94] [仿真] 电机 → 正转
+2026-11-22 22:29:08.633 [INFO ] [flow_plant.cpp:175] [仿真] 工件进箱（累计 1）
+2026-11-22 22:29:09.573 [INFO ] [business_layer.cpp:130] [仿真] 进度：上料 2 / 进箱 1 / 拿走 0 / 当前状态=FEEDING
+2026-11-22 22:29:09.592 [INFO ] [hall_service.cpp:18] HallService 收到消息 type=event.heartbeat source=timer
+2026-11-22 22:29:09.856 [INFO ] [inspection_service.cpp:363] [流程] 状态 → INSPECTING（P1=0 P2=1 沿=2）
+2026-11-22 22:29:09.856 [INFO ] [flow_plant.cpp:94] [仿真] 电机 → 停止
+2026-11-22 22:29:09.856 [INFO ] [inspection_service.cpp:541] [检测] 开始 id=WP20261122222909001 工件=P20261122222909002 触发=probe 机位=2 dryRun=1
+2026-11-22 22:29:09.856 [INFO ] [inspection_service.cpp:546] [检测] 2/5 四机位轮流拍照
+2026-11-22 22:29:09.856 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(ON) 已接受（无真实驱动）
+2026-11-22 22:29:09.856 [ERROR] [serial_camera_device.cpp:313] 相机 cam_front 未打开，无法拍照
+2026-11-22 22:29:09.856 [WARN ] [serial_camera_device.cpp:300] 相机 cam_front 第 1 次拍照失败
+2026-11-22 22:29:09.856 [WARN ] [inspection_service.cpp:762] 相机 cam_front 拍照指令下发失败
+2026-11-22 22:29:09.856 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-22 22:29:09.856 [WARN ] [inspection_service.cpp:583] [检测] dryRun: 机位 front 无图像，跳过识别
+2026-11-22 22:29:09.856 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(ON) 已接受（无真实驱动）
+2026-11-22 22:29:09.856 [ERROR] [serial_camera_device.cpp:313] 相机 cam_back 未打开，无法拍照
+2026-11-22 22:29:09.856 [WARN ] [serial_camera_device.cpp:300] 相机 cam_back 第 1 次拍照失败
+2026-11-22 22:29:09.856 [WARN ] [inspection_service.cpp:762] 相机 cam_back 拍照指令下发失败
+2026-11-22 22:29:09.857 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-22 22:29:09.857 [WARN ] [inspection_service.cpp:583] [检测] dryRun: 机位 back 无图像，跳过识别
+2026-11-22 22:29:09.857 [INFO ] [inspection_service.cpp:645] [仿真] 第 2 件强制判 NG（每 2 件一次）
+2026-11-22 22:29:09.857 [INFO ] [inspection_service.cpp:651] [检测] 3/5 汇总：NG 缺陷数=1 机位=2 用时=1 ms
+2026-11-22 22:29:09.857 [INFO ] [stub_inspection_record_repository.cpp:24] [STUB] 检测记录已入库 id=WP20261122222909001 qualified=0 机位=2 缺陷数=1（内存，未落盘）
+2026-11-22 22:29:09.857 [INFO ] [inspection_service.cpp:392] [流程] 判定完成 id=WP20261122222909001 → 不合格，退回
+2026-11-22 22:29:09.877 [INFO ] [flow_plant.cpp:94] [仿真] 电机 → 反转
+2026-11-22 22:29:11.534 [INFO ] [inspection_service.cpp:363] [流程] 状态 → WAIT_REMOVAL（P1=1 P2=0 沿=3）
+2026-11-22 22:29:11.534 [INFO ] [flow_plant.cpp:94] [仿真] 电机 → 停止
+2026-11-22 22:29:13.558 [INFO ] [flow_plant.cpp:198] [仿真] 工作人员拿走不合格件（累计 1）
+2026-11-22 22:29:14.368 [INFO ] [inspection_service.cpp:363] [流程] 状态 → RECOVERING（P1=0 P2=0 沿=3）
+2026-11-22 22:29:14.368 [INFO ] [flow_plant.cpp:94] [仿真] 电机 → 正转
+2026-11-22 22:29:14.584 [INFO ] [business_layer.cpp:130] [仿真] 进度：上料 2 / 进箱 1 / 拿走 1 / 当前状态=RECOVERING
+2026-11-22 22:29:14.616 [INFO ] [hall_service.cpp:18] HallService 收到消息 type=event.heartbeat source=timer
+2026-11-22 22:29:14.773 [INFO ] [flow_plant.cpp:240] [仿真] 上料第 3 件
+2026-11-22 22:29:15.117 [WARN ] [plc_device.cpp:298] PLC[plc_main] 读取超时或 CRC 错（/dev/ttyS4），沿用上一次位图
+2026-11-22 22:29:16.517 [INFO ] [inspection_service.cpp:363] [流程] 状态 → INSPECTING（P1=0 P2=1 沿=4）
+2026-11-22 22:29:16.518 [INFO ] [flow_plant.cpp:94] [仿真] 电机 → 停止
+2026-11-22 22:29:16.518 [INFO ] [inspection_service.cpp:541] [检测] 开始 id=WP20261122222916002 工件=P20261122222916003 触发=probe 机位=2 dryRun=1
+2026-11-22 22:29:16.519 [INFO ] [inspection_service.cpp:546] [检测] 2/5 四机位轮流拍照
+2026-11-22 22:29:16.519 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(ON) 已接受（无真实驱动）
+2026-11-22 22:29:16.519 [ERROR] [serial_camera_device.cpp:313] 相机 cam_front 未打开，无法拍照
+2026-11-22 22:29:16.519 [WARN ] [serial_camera_device.cpp:300] 相机 cam_front 第 1 次拍照失败
+2026-11-22 22:29:16.519 [WARN ] [inspection_service.cpp:762] 相机 cam_front 拍照指令下发失败
+2026-11-22 22:29:16.519 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-22 22:29:16.520 [WARN ] [inspection_service.cpp:583] [检测] dryRun: 机位 front 无图像，跳过识别
+2026-11-22 22:29:16.520 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(ON) 已接受（无真实驱动）
+2026-11-22 22:29:16.520 [ERROR] [serial_camera_device.cpp:313] 相机 cam_back 未打开，无法拍照
+2026-11-22 22:29:16.520 [WARN ] [serial_camera_device.cpp:300] 相机 cam_back 第 1 次拍照失败
+2026-11-22 22:29:16.520 [WARN ] [inspection_service.cpp:762] 相机 cam_back 拍照指令下发失败
+2026-11-22 22:29:16.521 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-22 22:29:16.521 [WARN ] [inspection_service.cpp:583] [检测] dryRun: 机位 back 无图像，跳过识别
+2026-11-22 22:29:16.521 [INFO ] [inspection_service.cpp:651] [检测] 3/5 汇总：OK 缺陷数=0 机位=2 用时=3 ms
+2026-11-22 22:29:16.521 [INFO ] [stub_inspection_record_repository.cpp:24] [STUB] 检测记录已入库 id=WP20261122222916002 qualified=1 机位=2 缺陷数=0（内存，未落盘）
+2026-11-22 22:29:16.521 [INFO ] [inspection_service.cpp:392] [流程] 判定完成 id=WP20261122222916002 → 合格，送出
+2026-11-22 22:29:16.542 [INFO ] [flow_plant.cpp:94] [仿真] 电机 → 正转
+2026-11-22 22:29:16.746 [INFO ] [inspection_service.cpp:363] [流程] 状态 → IDLE（P1=0 P2=0 沿=4）
+2026-11-22 22:29:16.747 [INFO ] [flow_plant.cpp:94] [仿真] 电机 → 停止
+2026-11-22 22:29:18.277 [INFO ] [flow_plant.cpp:240] [仿真] 上料第 4 件
+2026-11-22 22:29:18.284 [INFO ] [inspection_service.cpp:363] [流程] 状态 → FEEDING（P1=1 P2=0 沿=5）
+2026-11-22 22:29:18.284 [INFO ] [flow_plant.cpp:94] [仿真] 电机 → 正转
+2026-11-22 22:29:18.804 [INFO ] [flow_plant.cpp:175] [仿真] 工件进箱（累计 2）
+2026-11-22 22:29:19.595 [INFO ] [business_layer.cpp:130] [仿真] 进度：上料 4 / 进箱 2 / 拿走 1 / 当前状态=FEEDING
+2026-11-22 22:29:19.639 [INFO ] [hall_service.cpp:18] HallService 收到消息 type=event.heartbeat source=timer
+2026-11-22 22:29:20.002 [INFO ] [inspection_service.cpp:363] [流程] 状态 → INSPECTING（P1=0 P2=1 沿=5）
+2026-11-22 22:29:20.003 [INFO ] [flow_plant.cpp:94] [仿真] 电机 → 停止
+2026-11-22 22:29:20.003 [INFO ] [inspection_service.cpp:541] [检测] 开始 id=WP20261122222920003 工件=P20261122222920004 触发=probe 机位=2 dryRun=1
+2026-11-22 22:29:20.004 [INFO ] [inspection_service.cpp:546] [检测] 2/5 四机位轮流拍照
+2026-11-22 22:29:20.004 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(ON) 已接受（无真实驱动）
+2026-11-22 22:29:20.004 [ERROR] [serial_camera_device.cpp:313] 相机 cam_front 未打开，无法拍照
+2026-11-22 22:29:20.004 [WARN ] [serial_camera_device.cpp:300] 相机 cam_front 第 1 次拍照失败
+2026-11-22 22:29:20.004 [WARN ] [inspection_service.cpp:762] 相机 cam_front 拍照指令下发失败
+2026-11-22 22:29:20.005 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-22 22:29:20.005 [WARN ] [inspection_service.cpp:583] [检测] dryRun: 机位 front 无图像，跳过识别
+2026-11-22 22:29:20.005 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(ON) 已接受（无真实驱动）
+2026-11-22 22:29:20.005 [ERROR] [serial_camera_device.cpp:313] 相机 cam_back 未打开，无法拍照
+2026-11-22 22:29:20.005 [WARN ] [serial_camera_device.cpp:300] 相机 cam_back 第 1 次拍照失败
+2026-11-22 22:29:20.005 [WARN ] [inspection_service.cpp:762] 相机 cam_back 拍照指令下发失败
+2026-11-22 22:29:20.006 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-22 22:29:20.006 [WARN ] [inspection_service.cpp:583] [检测] dryRun: 机位 back 无图像，跳过识别
+2026-11-22 22:29:20.006 [INFO ] [inspection_service.cpp:645] [仿真] 第 4 件强制判 NG（每 2 件一次）
+2026-11-22 22:29:20.006 [INFO ] [inspection_service.cpp:651] [检测] 3/5 汇总：NG 缺陷数=1 机位=2 用时=3 ms
+2026-11-22 22:29:20.006 [INFO ] [stub_inspection_record_repository.cpp:24] [STUB] 检测记录已入库 id=WP20261122222920003 qualified=0 机位=2 缺陷数=1（内存，未落盘）
+2026-11-22 22:29:20.007 [INFO ] [inspection_service.cpp:392] [流程] 判定完成 id=WP20261122222920003 → 不合格，退回
+2026-11-22 22:29:20.027 [INFO ] [flow_plant.cpp:94] [仿真] 电机 → 反转
+2026-11-22 22:29:21.649 [INFO ] [inspection_service.cpp:363] [流程] 状态 → WAIT_REMOVAL（P1=1 P2=0 沿=6）
+2026-11-22 22:29:21.650 [INFO ] [flow_plant.cpp:94] [仿真] 电机 → 停止
+2026-11-22 22:29:23.660 [INFO ] [flow_plant.cpp:198] [仿真] 工作人员拿走不合格件（累计 2）
+2026-11-22 22:29:23.704 [INFO ] [business_layer.cpp:138] [仿真] 联调结束：完成（上料 4 / 进箱 2 / 拿走 2）
+2026-11-22 22:29:23.705 [INFO ] [mqtt_service.cpp:30] [STUB] MqttService::disconnect
+2026-11-22 22:29:23.705 [INFO ] [web_server.cpp:35] [STUB] WebServer::stop
+2026-11-22 22:29:23.705 [INFO ] [presentation_layer.cpp:92] 表现层已停止
+2026-11-22 22:29:23.722 [INFO ] [flow_plant.cpp:71] [仿真] 产线停止：上料 4 / 进箱 2 / 拿走 2
+2026-11-22 22:29:23.734 [INFO ] [inspection_service.cpp:409] [流程] 自动流程线程已退出
+2026-11-22 22:29:23.735 [INFO ] [inspection_service.cpp:111] 检测流程服务已停止
+2026-11-22 22:29:23.735 [INFO ] [business_layer.cpp:92] 业务层已停止
+2026-11-22 22:29:24.005 [INFO ] [device_manager.cpp:180] DeviceManager 轮询线程已停止
+2026-11-22 22:29:24.005 [INFO ] [serial_camera_device.cpp:121] 相机已关闭：cam_back
+2026-11-22 22:29:24.005 [INFO ] [serial_camera_device.cpp:121] 相机已关闭：cam_front
+2026-11-22 22:29:24.005 [INFO ] [device_base.cpp:52] device[conveyor_main] stop
+2026-11-22 22:29:24.005 [INFO ] [device_base.cpp:52] device[light_back] stop
+2026-11-22 22:29:24.005 [INFO ] [device_base.cpp:52] device[light_front] stop
+2026-11-22 22:29:24.006 [INFO ] [device_base.cpp:52] device[light_left] stop
+2026-11-22 22:29:24.006 [INFO ] [device_base.cpp:52] device[light_right] stop
+2026-11-22 22:29:24.006 [INFO ] [device_base.cpp:52] device[plc_main] stop
+2026-11-22 22:29:24.006 [INFO ] [device_base.cpp:52] device[probe_inlet] stop
+2026-11-22 22:29:24.006 [INFO ] [device_base.cpp:52] device[probe_station] stop
+2026-11-22 22:29:24.188 [INFO ] [network_gateway_service.cpp:48] [STUB] NetworkGatewayService::stop
+2026-11-22 22:29:24.188 [INFO ] [data_layer.cpp:121] 数据层已停止
+2026-11-22 22:29:24.205 [INFO ] [guard.cpp:546] 保护机制已停止
+2026-11-23 00:00:14.051 [INFO ] [device_spec_builder.cpp:351] 设备配置解析完成 13 条: /home/ztl/program/Check/check_test/config/devices.json
+2026-11-23 00:00:14.051 [INFO ] [config_manager.cpp:53] 配置加载完成: system / devices / protocols / ai（设备 13 台）
+2026-11-23 00:00:14.051 [INFO ] [app.cpp:189] ============================================================
+2026-11-23 00:00:14.051 [INFO ] [app.cpp:190]   工件缺陷检测盒  启动
+2026-11-23 00:00:14.051 [INFO ] [app.cpp:191]   盒子编号: BOX-A-01
+2026-11-23 00:00:14.051 [INFO ] [app.cpp:192]   项目根目录: /home/ztl/program/Check/check_test
+2026-11-23 00:00:14.052 [INFO ] [app.cpp:193]   配置目录: /home/ztl/program/Check/check_test/config
+2026-11-23 00:00:14.052 [INFO ] [app.cpp:194]   日志目录: /home/ztl/program/Check/check_test/log
+2026-11-23 00:00:14.052 [INFO ] [app.cpp:195]   资源状态: 进程内存=3MB 系统内存=12% 磁盘剩余=13684MB(阈值2048MB) CPU温度=43℃
+2026-11-23 00:00:14.052 [INFO ] [app.cpp:196] ============================================================
+2026-11-23 00:00:14.052 [INFO ] [guard.cpp:531] 保护机制已启动：检查周期 5000ms，暂停标记 /home/ztl/program/Check/check_test/third_party/runtime/PAUSED
+2026-11-23 00:00:14.052 [INFO ] [device_factory.cpp:83] 设备工厂注册完成: 串口相机 / 网络相机 / PLC / 网关 / GPIO灯 / 传输带 / 探头（共 7 类）
+2026-11-23 00:00:14.052 [INFO ] [device_manager.cpp:91] DeviceManager 装载完成: 10 台（禁用 3，子设备收敛 0）
+2026-11-23 00:00:14.054 [INFO ] [data_layer.cpp:89] 图片目录就绪：相机 2 台，当前分区 20261123_00
+2026-11-23 00:00:14.054 [INFO ] [business_layer.cpp:51] 业务层就绪：大厅 / 安全 / 设备 / 指令 / AI / 检测流程
+2026-11-23 00:00:14.054 [INFO ] [presentation_layer.cpp:35] 表现层就绪：web:on(8080) mqtt:on tcp:off(9000) qt(预留)
+2026-11-23 00:00:14.054 [INFO ] [network_gateway_service.cpp:26] [STUB] NetworkGatewayService::start（主管理线程已启动）
+2026-11-23 00:00:14.054 [INFO ] [plc_device.cpp:58] PLC[plc_main] 配置：/dev/ttyS4 9600 8N1 站号=1 起始=0x0400 点数=8 超时=200 ms
+2026-11-23 00:00:14.054 [INFO ] [probe_device.cpp:76] 探头[probe_inlet] 点位=X1(bit1) 所属PLC=plc_main 消抖=40 ms 
+2026-11-23 00:00:14.054 [INFO ] [probe_device.cpp:76] 探头[probe_station] 点位=X2(bit2) 所属PLC=plc_main 消抖=40 ms 
+2026-11-23 00:00:14.054 [ERROR] [serial_camera_device.cpp:137] open(/dev/ttyACM1) 失败: No such file or directory
+2026-11-23 00:00:14.054 [ERROR] [serial_camera_device.cpp:105] 相机 cam_back 打开失败：/dev/ttyACM1（检查是否插好、是否被其它进程占用）
+2026-11-23 00:00:14.054 [ERROR] [serial_camera_device.cpp:137] open(/dev/ttyACM0) 失败: No such file or directory
+2026-11-23 00:00:14.054 [ERROR] [serial_camera_device.cpp:105] 相机 cam_front 打开失败：/dev/ttyACM0（检查是否插好、是否被其它进程占用）
+2026-11-23 00:00:14.054 [INFO ] [device_base.cpp:39] device[conveyor_main] start (type=CONVEYOR)
+2026-11-23 00:00:14.054 [INFO ] [conveyor_device.cpp:32] 传输带[conveyor_main] 就绪：送料 3000 ms / 退料 3000 ms / 停稳 500 ms（驱动实现为空）
+2026-11-23 00:00:14.054 [INFO ] [stub_device.cpp:12] [STUB] device[light_back] start type=GPIO_LIGHT
+2026-11-23 00:00:14.055 [INFO ] [stub_device.cpp:12] [STUB] device[light_front] start type=GPIO_LIGHT
+2026-11-23 00:00:14.055 [INFO ] [stub_device.cpp:12] [STUB] device[light_left] start type=GPIO_LIGHT
+2026-11-23 00:00:14.055 [INFO ] [stub_device.cpp:12] [STUB] device[light_right] start type=GPIO_LIGHT
+2026-11-23 00:00:14.055 [INFO ] [device_base.cpp:39] device[plc_main] start (type=PLC)
+2026-11-23 00:00:14.055 [INFO ] [plc_device.cpp:83] PLC[plc_main] 串口就绪：/dev/ttyS4 @ 9600
+2026-11-23 00:00:14.055 [INFO ] [device_base.cpp:39] device[probe_inlet] start (type=PROBE)
+2026-11-23 00:00:14.055 [INFO ] [device_base.cpp:39] device[probe_station] start (type=PROBE)
+2026-11-23 00:00:14.055 [INFO ] [device_manager.cpp:159] DeviceManager 轮询线程已启动
+2026-11-23 00:00:14.055 [INFO ] [data_layer.cpp:105] 数据层就绪：设备 10 台
+2026-11-23 00:00:14.055 [INFO ] [inspection_service.cpp:77] 检测流程服务已启动（单次模式：等待 cmd.inspect.start 或 --inspect）
+2026-11-23 00:00:14.056 [INFO ] [business_layer.cpp:198] 存储策略：保留 24 小时，分区=小时，清理周期=600000 ms，相机目录 2 个
+2026-11-23 00:00:14.056 [INFO ] [web_server.cpp:24] [STUB] WebServer::start port=8080
+2026-11-23 00:00:14.056 [INFO ] [mqtt_service.cpp:15] [STUB] MqttService::connect broker=127.0.0.1:1883 clientId=check-A-01
+2026-11-23 00:00:14.056 [INFO ] [presentation_layer.cpp:67] 表现层已启动
+2026-11-23 00:00:14.056 [INFO ] [selftest.cpp:186] ---- 自检开始 ----
+2026-11-23 00:00:14.056 [INFO ] [selftest.cpp:179] 自检流程状态机: 17 项断言全部通过
+2026-11-23 00:00:14.056 [INFO ] [hall_service.cpp:18] HallService 收到消息 type=cmd.device.capture source=selftest
+2026-11-23 00:00:14.056 [ERROR] [serial_camera_device.cpp:313] 相机 cam_front 未打开，无法拍照
+2026-11-23 00:00:14.056 [WARN ] [serial_camera_device.cpp:300] 相机 cam_front 第 1 次拍照失败
+2026-11-23 00:00:14.056 [WARN ] [selftest.cpp:224] 自检: 业务处理返回失败（无硬件时属预期）
+2026-11-23 00:00:14.056 [INFO ] [hall_service.cpp:18] HallService 收到消息 type=cmd.inspect.start source=selftest
+2026-11-23 00:00:14.056 [INFO ] [inspection_service.cpp:453] [检测] 1/5 送料：正转 0 ms
+2026-11-23 00:00:14.057 [INFO ] [conveyor_device.cpp:43] [STUB] 传输带[conveyor_main] 正转（送料）
+2026-11-23 00:00:14.057 [INFO ] [conveyor_device.cpp:61] [STUB] 传输带[conveyor_main] 停止
+2026-11-23 00:00:14.057 [INFO ] [inspection_service.cpp:466] [检测] 1/5 到位停稳 0 ms
+2026-11-23 00:00:14.057 [INFO ] [inspection_service.cpp:544] [检测] 开始 id=WP20261123000014000 工件=SELFTEST-001 触发=selftest 机位=2 dryRun=1
+2026-11-23 00:00:14.057 [INFO ] [inspection_service.cpp:549] [检测] 2/5 四机位轮流拍照
+2026-11-23 00:00:14.057 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(ON) 已接受（无真实驱动）
+2026-11-23 00:00:14.057 [ERROR] [serial_camera_device.cpp:313] 相机 cam_front 未打开，无法拍照
+2026-11-23 00:00:14.057 [WARN ] [serial_camera_device.cpp:300] 相机 cam_front 第 1 次拍照失败
+2026-11-23 00:00:14.057 [WARN ] [inspection_service.cpp:765] 相机 cam_front 拍照指令下发失败
+2026-11-23 00:00:14.057 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-23 00:00:14.057 [WARN ] [inspection_service.cpp:586] [检测] dryRun: 机位 front 无图像，跳过识别
+2026-11-23 00:00:14.057 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(ON) 已接受（无真实驱动）
+2026-11-23 00:00:14.057 [ERROR] [serial_camera_device.cpp:313] 相机 cam_back 未打开，无法拍照
+2026-11-23 00:00:14.057 [WARN ] [serial_camera_device.cpp:300] 相机 cam_back 第 1 次拍照失败
+2026-11-23 00:00:14.057 [WARN ] [inspection_service.cpp:765] 相机 cam_back 拍照指令下发失败
+2026-11-23 00:00:14.057 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-23 00:00:14.057 [WARN ] [inspection_service.cpp:586] [检测] dryRun: 机位 back 无图像，跳过识别
+2026-11-23 00:00:14.057 [INFO ] [inspection_service.cpp:654] [检测] 3/5 汇总：OK 缺陷数=0 机位=2 用时=0 ms
+2026-11-23 00:00:14.057 [INFO ] [stub_inspection_record_repository.cpp:24] [STUB] 检测记录已入库 id=WP20261123000014000 qualified=1 机位=2 缺陷数=0（内存，未落盘）
+2026-11-23 00:00:14.057 [INFO ] [inspection_service.cpp:481] [检测] 4/5 退料：反转 0 ms（配置 auto_return）
+2026-11-23 00:00:14.057 [INFO ] [conveyor_device.cpp:52] [STUB] 传输带[conveyor_main] 反转（退料）
+2026-11-23 00:00:14.057 [INFO ] [conveyor_device.cpp:61] [STUB] 传输带[conveyor_main] 停止
+2026-11-23 00:00:14.057 [INFO ] [inspection_service.cpp:496] [检测] 5/5 完成 id=WP20261123000014000 结论=OK
+2026-11-23 00:00:14.266 [WARN ] [plc_device.cpp:298] PLC[plc_main] 读取超时或 CRC 错（/dev/ttyS4），沿用上一次位图
+2026-11-23 00:00:14.357 [INFO ] [hall_service.cpp:18] HallService 收到消息 type=cmd.device.capture source=web
+2026-11-23 00:00:14.357 [ERROR] [serial_camera_device.cpp:313] 相机 cam_front 未打开，无法拍照
+2026-11-23 00:00:14.357 [WARN ] [serial_camera_device.cpp:300] 相机 cam_front 第 1 次拍照失败
+2026-11-23 00:00:14.357 [INFO ] [selftest.cpp:250] 自检 WebRouter: code=500 body={"ok":false,"requestId":"","type":"cmd.device.capture"}
+2026-11-23 00:00:14.357 [WARN ] [selftest.cpp:257] 自检: 设备拍照返回 code=500（无硬件环境属预期）
+2026-11-23 00:00:14.358 [INFO ] [selftest.cpp:277] ---- 自检通过 ----
+2026-11-23 00:00:14.358 [INFO ] [mqtt_service.cpp:30] [STUB] MqttService::disconnect
+2026-11-23 00:00:14.358 [INFO ] [web_server.cpp:35] [STUB] WebServer::stop
+2026-11-23 00:00:14.358 [INFO ] [presentation_layer.cpp:92] 表现层已停止
+2026-11-23 00:00:14.358 [INFO ] [inspection_service.cpp:111] 检测流程服务已停止
+2026-11-23 00:00:14.359 [INFO ] [business_layer.cpp:92] 业务层已停止
+2026-11-23 00:00:14.468 [INFO ] [device_manager.cpp:180] DeviceManager 轮询线程已停止
+2026-11-23 00:00:14.469 [INFO ] [serial_camera_device.cpp:121] 相机已关闭：cam_back
+2026-11-23 00:00:14.469 [INFO ] [serial_camera_device.cpp:121] 相机已关闭：cam_front
+2026-11-23 00:00:14.469 [INFO ] [device_base.cpp:52] device[conveyor_main] stop
+2026-11-23 00:00:14.469 [INFO ] [device_base.cpp:52] device[light_back] stop
+2026-11-23 00:00:14.470 [INFO ] [device_base.cpp:52] device[light_front] stop
+2026-11-23 00:00:14.470 [INFO ] [device_base.cpp:52] device[light_left] stop
+2026-11-23 00:00:14.470 [INFO ] [device_base.cpp:52] device[light_right] stop
+2026-11-23 00:00:14.471 [INFO ] [device_base.cpp:52] device[plc_main] stop
+2026-11-23 00:00:14.471 [INFO ] [device_base.cpp:52] device[probe_inlet] stop
+2026-11-23 00:00:14.471 [INFO ] [device_base.cpp:52] device[probe_station] stop
+2026-11-23 00:00:14.655 [INFO ] [network_gateway_service.cpp:48] [STUB] NetworkGatewayService::stop
+2026-11-23 00:00:14.656 [INFO ] [data_layer.cpp:121] 数据层已停止
+2026-11-23 00:00:14.754 [INFO ] [guard.cpp:546] 保护机制已停止
+2026-11-23 00:00:26.113 [INFO ] [device_spec_builder.cpp:351] 设备配置解析完成 13 条: /home/ztl/program/Check/check_test/config/devices.json
+2026-11-23 00:00:26.114 [INFO ] [config_manager.cpp:53] 配置加载完成: system / devices / protocols / ai（设备 13 台）
+2026-11-23 00:00:26.114 [INFO ] [app.cpp:189] ============================================================
+2026-11-23 00:00:26.115 [INFO ] [app.cpp:190]   工件缺陷检测盒  启动
+2026-11-23 00:00:26.115 [INFO ] [app.cpp:191]   盒子编号: BOX-A-01
+2026-11-23 00:00:26.115 [INFO ] [app.cpp:192]   项目根目录: /home/ztl/program/Check/check_test
+2026-11-23 00:00:26.115 [INFO ] [app.cpp:193]   配置目录: /home/ztl/program/Check/check_test/config
+2026-11-23 00:00:26.115 [INFO ] [app.cpp:194]   日志目录: /home/ztl/program/Check/check_test/log
+2026-11-23 00:00:26.115 [INFO ] [app.cpp:195]   资源状态: 进程内存=3MB 系统内存=16% 磁盘剩余=13680MB(阈值2048MB) CPU温度=46℃
+2026-11-23 00:00:26.116 [INFO ] [app.cpp:196] ============================================================
+2026-11-23 00:00:26.116 [INFO ] [guard.cpp:531] 保护机制已启动：检查周期 5000ms，暂停标记 /home/ztl/program/Check/check_test/third_party/runtime/PAUSED
+2026-11-23 00:00:26.116 [INFO ] [device_factory.cpp:83] 设备工厂注册完成: 串口相机 / 网络相机 / PLC / 网关 / GPIO灯 / 传输带 / 探头（共 7 类）
+2026-11-23 00:00:26.117 [INFO ] [device_manager.cpp:91] DeviceManager 装载完成: 10 台（禁用 3，子设备收敛 0）
+2026-11-23 00:00:26.117 [INFO ] [data_layer.cpp:89] 图片目录就绪：相机 2 台，当前分区 20261123_00
+2026-11-23 00:00:26.117 [INFO ] [inspection_service.cpp:254] 检测流程已切换为仿真信号源（探头与电机动作由外部注入）
+2026-11-23 00:00:26.117 [INFO ] [business_layer.cpp:48] [仿真] 已启用仿真产线联调模式（不驱动真实电机，不依赖 PLC）
+2026-11-23 00:00:26.117 [INFO ] [business_layer.cpp:51] 业务层就绪：大厅 / 安全 / 设备 / 指令 / AI / 检测流程
+2026-11-23 00:00:26.117 [INFO ] [presentation_layer.cpp:35] 表现层就绪：web:on(8080) mqtt:on tcp:off(9000) qt(预留)
+2026-11-23 00:00:26.117 [INFO ] [network_gateway_service.cpp:26] [STUB] NetworkGatewayService::start（主管理线程已启动）
+2026-11-23 00:00:26.117 [INFO ] [plc_device.cpp:58] PLC[plc_main] 配置：/dev/ttyS4 9600 8N1 站号=1 起始=0x0400 点数=8 超时=200 ms
+2026-11-23 00:00:26.117 [INFO ] [probe_device.cpp:76] 探头[probe_inlet] 点位=X1(bit1) 所属PLC=plc_main 消抖=40 ms 
+2026-11-23 00:00:26.117 [INFO ] [probe_device.cpp:76] 探头[probe_station] 点位=X2(bit2) 所属PLC=plc_main 消抖=40 ms 
+2026-11-23 00:00:26.118 [ERROR] [serial_camera_device.cpp:137] open(/dev/ttyACM1) 失败: No such file or directory
+2026-11-23 00:00:26.118 [ERROR] [serial_camera_device.cpp:105] 相机 cam_back 打开失败：/dev/ttyACM1（检查是否插好、是否被其它进程占用）
+2026-11-23 00:00:26.118 [ERROR] [serial_camera_device.cpp:137] open(/dev/ttyACM0) 失败: No such file or directory
+2026-11-23 00:00:26.118 [ERROR] [serial_camera_device.cpp:105] 相机 cam_front 打开失败：/dev/ttyACM0（检查是否插好、是否被其它进程占用）
+2026-11-23 00:00:26.118 [INFO ] [device_base.cpp:39] device[conveyor_main] start (type=CONVEYOR)
+2026-11-23 00:00:26.118 [INFO ] [conveyor_device.cpp:32] 传输带[conveyor_main] 就绪：送料 3000 ms / 退料 3000 ms / 停稳 500 ms（驱动实现为空）
+2026-11-23 00:00:26.118 [INFO ] [stub_device.cpp:12] [STUB] device[light_back] start type=GPIO_LIGHT
+2026-11-23 00:00:26.118 [INFO ] [stub_device.cpp:12] [STUB] device[light_front] start type=GPIO_LIGHT
+2026-11-23 00:00:26.118 [INFO ] [stub_device.cpp:12] [STUB] device[light_left] start type=GPIO_LIGHT
+2026-11-23 00:00:26.118 [INFO ] [stub_device.cpp:12] [STUB] device[light_right] start type=GPIO_LIGHT
+2026-11-23 00:00:26.118 [INFO ] [device_base.cpp:39] device[plc_main] start (type=PLC)
+2026-11-23 00:00:26.118 [INFO ] [plc_device.cpp:83] PLC[plc_main] 串口就绪：/dev/ttyS4 @ 9600
+2026-11-23 00:00:26.118 [INFO ] [device_base.cpp:39] device[probe_inlet] start (type=PROBE)
+2026-11-23 00:00:26.119 [INFO ] [device_base.cpp:39] device[probe_station] start (type=PROBE)
+2026-11-23 00:00:26.119 [INFO ] [device_manager.cpp:159] DeviceManager 轮询线程已启动
+2026-11-23 00:00:26.119 [INFO ] [data_layer.cpp:105] 数据层就绪：设备 10 台
+2026-11-23 00:00:26.119 [INFO ] [inspection_service.cpp:72] 检测流程服务已启动（自动流程：探头触发 → 送料 → 四机位拍照 → 判定 → 退料/送出）
+2026-11-23 00:00:26.121 [INFO ] [flow_plant.cpp:56] [仿真] 产线启动：目标 4 件，件距=探头间距，速度 0.55 位置/秒
+2026-11-23 00:00:26.121 [INFO ] [business_layer.cpp:198] 存储策略：保留 24 小时，分区=小时，清理周期=600000 ms，相机目录 2 个
+2026-11-23 00:00:26.122 [INFO ] [web_server.cpp:24] [STUB] WebServer::start port=8080
+2026-11-23 00:00:26.122 [INFO ] [mqtt_service.cpp:15] [STUB] MqttService::connect broker=127.0.0.1:1883 clientId=check-A-01
+2026-11-23 00:00:26.122 [INFO ] [presentation_layer.cpp:67] 表现层已启动
+2026-11-23 00:00:26.122 [INFO ] [business_layer.cpp:119] [仿真] 开始联调：目标 0 件，最多等待 90 秒
+2026-11-23 00:00:26.122 [INFO ] [business_layer.cpp:130] [仿真] 进度：上料 0 / 进箱 0 / 拿走 0 / 当前状态=IDLE
+2026-11-23 00:00:26.126 [INFO ] [inspection_service.cpp:323] [流程] 自动流程启动：入口=inject 检测位=inject 节拍=20 ms （送料上限 8000 ms / 退回上限 8000 ms / 拿走确认 800 ms）
+2026-11-23 00:00:26.130 [INFO ] [flow_plant.cpp:242] [仿真] 上料第 1 件
+2026-11-23 00:00:26.147 [INFO ] [inspection_service.cpp:365] [流程] 状态 → FEEDING（P1=1 P2=0 入口沿=1 检测位沿=0）
+2026-11-23 00:00:26.147 [INFO ] [flow_plant.cpp:98] [仿真] 电机 → 正转
+2026-11-23 00:00:26.340 [WARN ] [plc_device.cpp:298] PLC[plc_main] 读取超时或 CRC 错（/dev/ttyS4），沿用上一次位图
+2026-11-23 00:00:27.905 [INFO ] [flow_plant.cpp:242] [仿真] 上料第 2 件
+2026-11-23 00:00:27.905 [INFO ] [inspection_service.cpp:365] [流程] 状态 → INSPECTING（P1=1 P2=1 入口沿=2 检测位沿=1）
+2026-11-23 00:00:27.906 [INFO ] [flow_plant.cpp:98] [仿真] 电机 → 停止
+2026-11-23 00:00:27.906 [INFO ] [inspection_service.cpp:544] [检测] 开始 id=WP20261123000027000 工件=P20261123000027001 触发=probe 机位=2 dryRun=1
+2026-11-23 00:00:27.906 [INFO ] [inspection_service.cpp:549] [检测] 2/5 四机位轮流拍照
+2026-11-23 00:00:27.906 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(ON) 已接受（无真实驱动）
+2026-11-23 00:00:27.906 [ERROR] [serial_camera_device.cpp:313] 相机 cam_front 未打开，无法拍照
+2026-11-23 00:00:27.906 [WARN ] [serial_camera_device.cpp:300] 相机 cam_front 第 1 次拍照失败
+2026-11-23 00:00:27.906 [WARN ] [inspection_service.cpp:765] 相机 cam_front 拍照指令下发失败
+2026-11-23 00:00:27.906 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-23 00:00:27.906 [WARN ] [inspection_service.cpp:586] [检测] dryRun: 机位 front 无图像，跳过识别
+2026-11-23 00:00:27.906 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(ON) 已接受（无真实驱动）
+2026-11-23 00:00:27.906 [ERROR] [serial_camera_device.cpp:313] 相机 cam_back 未打开，无法拍照
+2026-11-23 00:00:27.906 [WARN ] [serial_camera_device.cpp:300] 相机 cam_back 第 1 次拍照失败
+2026-11-23 00:00:27.906 [WARN ] [inspection_service.cpp:765] 相机 cam_back 拍照指令下发失败
+2026-11-23 00:00:27.906 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-23 00:00:27.906 [WARN ] [inspection_service.cpp:586] [检测] dryRun: 机位 back 无图像，跳过识别
+2026-11-23 00:00:27.906 [INFO ] [inspection_service.cpp:654] [检测] 3/5 汇总：OK 缺陷数=0 机位=2 用时=0 ms
+2026-11-23 00:00:27.907 [INFO ] [stub_inspection_record_repository.cpp:24] [STUB] 检测记录已入库 id=WP20261123000027000 qualified=1 机位=2 缺陷数=0（内存，未落盘）
+2026-11-23 00:00:27.907 [INFO ] [inspection_service.cpp:395] [流程] 判定完成 id=WP20261123000027000 → 合格，送出
+2026-11-23 00:00:27.927 [INFO ] [flow_plant.cpp:98] [仿真] 电机 → 正转
+2026-11-23 00:00:28.618 [INFO ] [flow_plant.cpp:183] [仿真] 工件进箱（累计 1）
+2026-11-23 00:00:29.691 [INFO ] [flow_plant.cpp:242] [仿真] 上料第 3 件
+2026-11-23 00:00:29.709 [INFO ] [inspection_service.cpp:365] [流程] 状态 → INSPECTING（P1=1 P2=1 入口沿=3 检测位沿=2）
+2026-11-23 00:00:29.709 [INFO ] [flow_plant.cpp:98] [仿真] 电机 → 停止
+2026-11-23 00:00:29.710 [INFO ] [inspection_service.cpp:544] [检测] 开始 id=WP20261123000029001 工件=P20261123000029002 触发=probe 机位=2 dryRun=1
+2026-11-23 00:00:29.710 [INFO ] [inspection_service.cpp:549] [检测] 2/5 四机位轮流拍照
+2026-11-23 00:00:29.710 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(ON) 已接受（无真实驱动）
+2026-11-23 00:00:29.710 [ERROR] [serial_camera_device.cpp:313] 相机 cam_front 未打开，无法拍照
+2026-11-23 00:00:29.710 [WARN ] [serial_camera_device.cpp:300] 相机 cam_front 第 1 次拍照失败
+2026-11-23 00:00:29.710 [WARN ] [inspection_service.cpp:765] 相机 cam_front 拍照指令下发失败
+2026-11-23 00:00:29.710 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-23 00:00:29.710 [WARN ] [inspection_service.cpp:586] [检测] dryRun: 机位 front 无图像，跳过识别
+2026-11-23 00:00:29.710 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(ON) 已接受（无真实驱动）
+2026-11-23 00:00:29.710 [ERROR] [serial_camera_device.cpp:313] 相机 cam_back 未打开，无法拍照
+2026-11-23 00:00:29.710 [WARN ] [serial_camera_device.cpp:300] 相机 cam_back 第 1 次拍照失败
+2026-11-23 00:00:29.710 [WARN ] [inspection_service.cpp:765] 相机 cam_back 拍照指令下发失败
+2026-11-23 00:00:29.710 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-23 00:00:29.710 [WARN ] [inspection_service.cpp:586] [检测] dryRun: 机位 back 无图像，跳过识别
+2026-11-23 00:00:29.710 [INFO ] [inspection_service.cpp:648] [仿真] 第 2 件强制判 NG（每 2 件一次）
+2026-11-23 00:00:29.710 [INFO ] [inspection_service.cpp:654] [检测] 3/5 汇总：NG 缺陷数=1 机位=2 用时=1 ms
+2026-11-23 00:00:29.710 [INFO ] [stub_inspection_record_repository.cpp:24] [STUB] 检测记录已入库 id=WP20261123000029001 qualified=0 机位=2 缺陷数=1（内存，未落盘）
+2026-11-23 00:00:29.710 [INFO ] [inspection_service.cpp:395] [流程] 判定完成 id=WP20261123000029001 → 不合格，退回
+2026-11-23 00:00:29.730 [INFO ] [flow_plant.cpp:98] [仿真] 电机 → 反转
+2026-11-23 00:00:31.131 [INFO ] [business_layer.cpp:130] [仿真] 进度：上料 3 / 进箱 1 / 拿走 0 / 当前状态=RETURNING
+2026-11-23 00:00:31.148 [INFO ] [hall_service.cpp:18] HallService 收到消息 type=event.heartbeat source=timer
+2026-11-23 00:00:31.468 [INFO ] [inspection_service.cpp:365] [流程] 状态 → WAIT_REMOVAL（P1=1 P2=0 入口沿=4 检测位沿=2）
+2026-11-23 00:00:31.468 [INFO ] [flow_plant.cpp:98] [仿真] 电机 → 停止
+2026-11-23 00:00:33.474 [INFO ] [flow_plant.cpp:207] [仿真] 工作人员拿走不合格件（累计 1）
+2026-11-23 00:00:34.298 [INFO ] [inspection_service.cpp:365] [流程] 状态 → RECOVERING（P1=0 P2=0 入口沿=4 检测位沿=2）
+2026-11-23 00:00:34.298 [INFO ] [flow_plant.cpp:98] [仿真] 电机 → 正转
+2026-11-23 00:00:36.142 [INFO ] [business_layer.cpp:130] [仿真] 进度：上料 3 / 进箱 1 / 拿走 1 / 当前状态=RECOVERING
+2026-11-23 00:00:36.169 [INFO ] [hall_service.cpp:18] HallService 收到消息 type=event.heartbeat source=timer
+2026-11-23 00:00:36.677 [WARN ] [plc_device.cpp:298] PLC[plc_main] 读取超时或 CRC 错（/dev/ttyS4），沿用上一次位图
+2026-11-23 00:00:37.785 [INFO ] [flow_plant.cpp:242] [仿真] 上料第 4 件
+2026-11-23 00:00:37.804 [INFO ] [inspection_service.cpp:365] [流程] 状态 → INSPECTING（P1=1 P2=1 入口沿=6 检测位沿=3）
+2026-11-23 00:00:37.804 [INFO ] [flow_plant.cpp:98] [仿真] 电机 → 停止
+2026-11-23 00:00:37.805 [INFO ] [inspection_service.cpp:544] [检测] 开始 id=WP20261123000037002 工件=P20261123000037003 触发=probe 机位=2 dryRun=1
+2026-11-23 00:00:37.805 [INFO ] [inspection_service.cpp:549] [检测] 2/5 四机位轮流拍照
+2026-11-23 00:00:37.805 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(ON) 已接受（无真实驱动）
+2026-11-23 00:00:37.805 [ERROR] [serial_camera_device.cpp:313] 相机 cam_front 未打开，无法拍照
+2026-11-23 00:00:37.805 [WARN ] [serial_camera_device.cpp:300] 相机 cam_front 第 1 次拍照失败
+2026-11-23 00:00:37.805 [WARN ] [inspection_service.cpp:765] 相机 cam_front 拍照指令下发失败
+2026-11-23 00:00:37.805 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-23 00:00:37.805 [WARN ] [inspection_service.cpp:586] [检测] dryRun: 机位 front 无图像，跳过识别
+2026-11-23 00:00:37.805 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(ON) 已接受（无真实驱动）
+2026-11-23 00:00:37.805 [ERROR] [serial_camera_device.cpp:313] 相机 cam_back 未打开，无法拍照
+2026-11-23 00:00:37.805 [WARN ] [serial_camera_device.cpp:300] 相机 cam_back 第 1 次拍照失败
+2026-11-23 00:00:37.805 [WARN ] [inspection_service.cpp:765] 相机 cam_back 拍照指令下发失败
+2026-11-23 00:00:37.805 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-23 00:00:37.805 [WARN ] [inspection_service.cpp:586] [检测] dryRun: 机位 back 无图像，跳过识别
+2026-11-23 00:00:37.805 [INFO ] [inspection_service.cpp:654] [检测] 3/5 汇总：OK 缺陷数=0 机位=2 用时=1 ms
+2026-11-23 00:00:37.805 [INFO ] [stub_inspection_record_repository.cpp:24] [STUB] 检测记录已入库 id=WP20261123000037002 qualified=1 机位=2 缺陷数=0（内存，未落盘）
+2026-11-23 00:00:37.806 [INFO ] [inspection_service.cpp:395] [流程] 判定完成 id=WP20261123000037002 → 合格，送出
+2026-11-23 00:00:37.826 [INFO ] [flow_plant.cpp:98] [仿真] 电机 → 正转
+2026-11-23 00:00:38.502 [INFO ] [flow_plant.cpp:183] [仿真] 工件进箱（累计 2）
+2026-11-23 00:00:39.596 [INFO ] [inspection_service.cpp:365] [流程] 状态 → INSPECTING（P1=0 P2=1 入口沿=6 检测位沿=4）
+2026-11-23 00:00:39.597 [INFO ] [flow_plant.cpp:98] [仿真] 电机 → 停止
+2026-11-23 00:00:39.607 [INFO ] [inspection_service.cpp:544] [检测] 开始 id=WP20261123000039003 工件=P20261123000039004 触发=probe 机位=2 dryRun=1
+2026-11-23 00:00:39.607 [INFO ] [inspection_service.cpp:549] [检测] 2/5 四机位轮流拍照
+2026-11-23 00:00:39.607 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(ON) 已接受（无真实驱动）
+2026-11-23 00:00:39.607 [ERROR] [serial_camera_device.cpp:313] 相机 cam_front 未打开，无法拍照
+2026-11-23 00:00:39.607 [WARN ] [serial_camera_device.cpp:300] 相机 cam_front 第 1 次拍照失败
+2026-11-23 00:00:39.607 [WARN ] [inspection_service.cpp:765] 相机 cam_front 拍照指令下发失败
+2026-11-23 00:00:39.607 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-23 00:00:39.607 [WARN ] [inspection_service.cpp:586] [检测] dryRun: 机位 front 无图像，跳过识别
+2026-11-23 00:00:39.607 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(ON) 已接受（无真实驱动）
+2026-11-23 00:00:39.607 [ERROR] [serial_camera_device.cpp:313] 相机 cam_back 未打开，无法拍照
+2026-11-23 00:00:39.607 [WARN ] [serial_camera_device.cpp:300] 相机 cam_back 第 1 次拍照失败
+2026-11-23 00:00:39.607 [WARN ] [inspection_service.cpp:765] 相机 cam_back 拍照指令下发失败
+2026-11-23 00:00:39.607 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-23 00:00:39.608 [WARN ] [inspection_service.cpp:586] [检测] dryRun: 机位 back 无图像，跳过识别
+2026-11-23 00:00:39.608 [INFO ] [inspection_service.cpp:648] [仿真] 第 4 件强制判 NG（每 2 件一次）
+2026-11-23 00:00:39.608 [INFO ] [inspection_service.cpp:654] [检测] 3/5 汇总：NG 缺陷数=1 机位=2 用时=1 ms
+2026-11-23 00:00:39.608 [INFO ] [stub_inspection_record_repository.cpp:24] [STUB] 检测记录已入库 id=WP20261123000039003 qualified=0 机位=2 缺陷数=1（内存，未落盘）
+2026-11-23 00:00:39.608 [INFO ] [inspection_service.cpp:395] [流程] 判定完成 id=WP20261123000039003 → 不合格，退回
+2026-11-23 00:00:39.628 [INFO ] [flow_plant.cpp:98] [仿真] 电机 → 反转
+2026-11-23 00:00:41.152 [INFO ] [business_layer.cpp:130] [仿真] 进度：上料 4 / 进箱 2 / 拿走 1 / 当前状态=RETURNING
+2026-11-23 00:00:41.197 [INFO ] [hall_service.cpp:18] HallService 收到消息 type=event.heartbeat source=timer
+2026-11-23 00:00:41.385 [INFO ] [inspection_service.cpp:365] [流程] 状态 → WAIT_REMOVAL（P1=1 P2=0 入口沿=7 检测位沿=4）
+2026-11-23 00:00:41.385 [INFO ] [flow_plant.cpp:98] [仿真] 电机 → 停止
+2026-11-23 00:00:43.390 [INFO ] [flow_plant.cpp:207] [仿真] 工作人员拿走不合格件（累计 2）
+2026-11-23 00:00:43.457 [INFO ] [business_layer.cpp:138] [仿真] 联调结束：完成（上料 4 / 进箱 2 / 拿走 2）
+2026-11-23 00:00:43.457 [INFO ] [mqtt_service.cpp:30] [STUB] MqttService::disconnect
+2026-11-23 00:00:43.457 [INFO ] [web_server.cpp:35] [STUB] WebServer::stop
+2026-11-23 00:00:43.457 [INFO ] [presentation_layer.cpp:92] 表现层已停止
+2026-11-23 00:00:43.462 [INFO ] [flow_plant.cpp:70] [仿真] 产线停止：上料 4 / 进箱 2 / 拿走 2
+2026-11-23 00:00:43.471 [INFO ] [inspection_service.cpp:412] [流程] 自动流程线程已退出
+2026-11-23 00:00:43.472 [INFO ] [inspection_service.cpp:111] 检测流程服务已停止
+2026-11-23 00:00:43.472 [INFO ] [business_layer.cpp:92] 业务层已停止
+2026-11-23 00:00:43.491 [INFO ] [device_manager.cpp:180] DeviceManager 轮询线程已停止
+2026-11-23 00:00:43.491 [INFO ] [serial_camera_device.cpp:121] 相机已关闭：cam_back
+2026-11-23 00:00:43.491 [INFO ] [serial_camera_device.cpp:121] 相机已关闭：cam_front
+2026-11-23 00:00:43.491 [INFO ] [device_base.cpp:52] device[conveyor_main] stop
+2026-11-23 00:00:43.491 [INFO ] [device_base.cpp:52] device[light_back] stop
+2026-11-23 00:00:43.491 [INFO ] [device_base.cpp:52] device[light_front] stop
+2026-11-23 00:00:43.491 [INFO ] [device_base.cpp:52] device[light_left] stop
+2026-11-23 00:00:43.491 [INFO ] [device_base.cpp:52] device[light_right] stop
+2026-11-23 00:00:43.492 [INFO ] [device_base.cpp:52] device[plc_main] stop
+2026-11-23 00:00:43.492 [INFO ] [device_base.cpp:52] device[probe_inlet] stop
+2026-11-23 00:00:43.492 [INFO ] [device_base.cpp:52] device[probe_station] stop
+2026-11-23 00:00:43.537 [INFO ] [network_gateway_service.cpp:48] [STUB] NetworkGatewayService::stop
+2026-11-23 00:00:43.538 [INFO ] [data_layer.cpp:121] 数据层已停止
+2026-11-23 00:00:43.557 [INFO ] [guard.cpp:546] 保护机制已停止
+2026-11-24 00:36:48.611 [INFO ] [device_spec_builder.cpp:351] 设备配置解析完成 13 条: /home/ztl/program/Check/check_test/config/devices.json
+2026-11-24 00:36:48.620 [INFO ] [config_manager.cpp:53] 配置加载完成: system / devices / protocols / ai（设备 13 台）
+2026-11-24 00:36:48.621 [INFO ] [app.cpp:189] ============================================================
+2026-11-24 00:36:48.621 [INFO ] [app.cpp:190]   工件缺陷检测盒  启动
+2026-11-24 00:36:48.621 [INFO ] [app.cpp:191]   盒子编号: BOX-A-01
+2026-11-24 00:36:48.621 [INFO ] [app.cpp:192]   项目根目录: /home/ztl/program/Check/check_test
+2026-11-24 00:36:48.621 [INFO ] [app.cpp:193]   配置目录: /home/ztl/program/Check/check_test/config
+2026-11-24 00:36:48.621 [INFO ] [app.cpp:194]   日志目录: /home/ztl/program/Check/check_test/log
+2026-11-24 00:36:48.622 [INFO ] [app.cpp:195]   资源状态: 进程内存=3MB 系统内存=16% 磁盘剩余=12340MB(阈值2048MB) CPU温度=41℃
+2026-11-24 00:36:48.622 [INFO ] [app.cpp:196] ============================================================
+2026-11-24 00:36:48.623 [INFO ] [guard.cpp:531] 保护机制已启动：检查周期 5000ms，暂停标记 /home/ztl/program/Check/check_test/third_party/runtime/PAUSED
+2026-11-24 00:36:48.623 [INFO ] [device_factory.cpp:83] 设备工厂注册完成: 串口相机 / 网络相机 / PLC / 网关 / GPIO灯 / 传输带 / 探头（共 7 类）
+2026-11-24 00:36:48.623 [INFO ] [device_manager.cpp:91] DeviceManager 装载完成: 10 台（禁用 3，子设备收敛 0）
+2026-11-24 00:36:48.632 [INFO ] [data_layer.cpp:89] 图片目录就绪：相机 2 台，当前分区 20261124_00
+2026-11-24 00:36:48.633 [INFO ] [business_layer.cpp:51] 业务层就绪：大厅 / 安全 / 设备 / 指令 / AI / 检测流程
+2026-11-24 00:36:48.633 [INFO ] [presentation_layer.cpp:35] 表现层就绪：web:on(8080) mqtt:on tcp:off(9000) qt(预留)
+2026-11-24 00:36:48.633 [INFO ] [network_gateway_service.cpp:26] [STUB] NetworkGatewayService::start（主管理线程已启动）
+2026-11-24 00:36:48.633 [INFO ] [plc_device.cpp:58] PLC[plc_main] 配置：/dev/ttyS4 9600 8N1 站号=1 起始=0x0400 点数=8 超时=200 ms
+2026-11-24 00:36:48.633 [INFO ] [probe_device.cpp:76] 探头[probe_inlet] 点位=X1(bit1) 所属PLC=plc_main 消抖=40 ms 
+2026-11-24 00:36:48.633 [INFO ] [probe_device.cpp:76] 探头[probe_station] 点位=X2(bit2) 所属PLC=plc_main 消抖=40 ms 
+2026-11-24 00:36:48.633 [ERROR] [serial_camera_device.cpp:137] open(/dev/ttyACM1) 失败: No such file or directory
+2026-11-24 00:36:48.633 [ERROR] [serial_camera_device.cpp:105] 相机 cam_back 打开失败：/dev/ttyACM1（检查是否插好、是否被其它进程占用）
+2026-11-24 00:36:48.633 [ERROR] [serial_camera_device.cpp:137] open(/dev/ttyACM0) 失败: No such file or directory
+2026-11-24 00:36:48.633 [ERROR] [serial_camera_device.cpp:105] 相机 cam_front 打开失败：/dev/ttyACM0（检查是否插好、是否被其它进程占用）
+2026-11-24 00:36:48.633 [INFO ] [device_base.cpp:39] device[conveyor_main] start (type=CONVEYOR)
+2026-11-24 00:36:48.633 [INFO ] [conveyor_device.cpp:32] 传输带[conveyor_main] 就绪：送料 3000 ms / 退料 3000 ms / 停稳 500 ms（驱动实现为空）
+2026-11-24 00:36:48.633 [INFO ] [stub_device.cpp:12] [STUB] device[light_back] start type=GPIO_LIGHT
+2026-11-24 00:36:48.634 [INFO ] [stub_device.cpp:12] [STUB] device[light_front] start type=GPIO_LIGHT
+2026-11-24 00:36:48.634 [INFO ] [stub_device.cpp:12] [STUB] device[light_left] start type=GPIO_LIGHT
+2026-11-24 00:36:48.634 [INFO ] [stub_device.cpp:12] [STUB] device[light_right] start type=GPIO_LIGHT
+2026-11-24 00:36:48.634 [INFO ] [device_base.cpp:39] device[plc_main] start (type=PLC)
+2026-11-24 00:36:48.634 [INFO ] [plc_device.cpp:83] PLC[plc_main] 串口就绪：/dev/ttyS4 @ 9600
+2026-11-24 00:36:48.634 [INFO ] [device_base.cpp:39] device[probe_inlet] start (type=PROBE)
+2026-11-24 00:36:48.634 [INFO ] [device_base.cpp:39] device[probe_station] start (type=PROBE)
+2026-11-24 00:36:48.634 [INFO ] [device_manager.cpp:159] DeviceManager 轮询线程已启动
+2026-11-24 00:36:48.635 [INFO ] [data_layer.cpp:105] 数据层就绪：设备 10 台
+2026-11-24 00:36:48.636 [INFO ] [inspection_service.cpp:77] 检测流程服务已启动（单次模式：等待 cmd.inspect.start 或 --inspect）
+2026-11-24 00:36:48.636 [INFO ] [business_layer.cpp:198] 存储策略：保留 24 小时，分区=小时，清理周期=600000 ms，相机目录 2 个
+2026-11-24 00:36:48.636 [INFO ] [web_server.cpp:24] [STUB] WebServer::start port=8080
+2026-11-24 00:36:48.637 [INFO ] [mqtt_service.cpp:15] [STUB] MqttService::connect broker=127.0.0.1:1883 clientId=check-A-01
+2026-11-24 00:36:48.637 [INFO ] [presentation_layer.cpp:67] 表现层已启动
+2026-11-24 00:36:48.637 [INFO ] [business_layer.cpp:107] 现场验证：开始一次完整检测（dryRun=0）
+2026-11-24 00:36:48.637 [INFO ] [inspection_service.cpp:453] [检测] 1/5 送料：正转 3000 ms
+2026-11-24 00:36:48.637 [INFO ] [conveyor_device.cpp:43] [STUB] 传输带[conveyor_main] 正转（送料）
+2026-11-24 00:36:48.717 [INFO ] [business_layer.cpp:211] 存储清理：删除过期小时分区 16 个
+2026-11-24 00:36:48.857 [WARN ] [plc_device.cpp:298] PLC[plc_main] 读取超时或 CRC 错（/dev/ttyS4），沿用上一次位图
+2026-11-24 00:36:51.649 [INFO ] [conveyor_device.cpp:61] [STUB] 传输带[conveyor_main] 停止
+2026-11-24 00:36:51.649 [INFO ] [inspection_service.cpp:466] [检测] 1/5 到位停稳 500 ms
+2026-11-24 00:36:52.152 [INFO ] [inspection_service.cpp:544] [检测] 开始 id=WP20261124003652000 工件=- 触发=cli 机位=2 dryRun=0
+2026-11-24 00:36:52.152 [INFO ] [inspection_service.cpp:549] [检测] 2/5 四机位轮流拍照
+2026-11-24 00:36:52.152 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(ON) 已接受（无真实驱动）
+2026-11-24 00:36:52.303 [ERROR] [serial_camera_device.cpp:313] 相机 cam_front 未打开，无法拍照
+2026-11-24 00:36:52.303 [WARN ] [serial_camera_device.cpp:300] 相机 cam_front 第 1 次拍照失败
+2026-11-24 00:36:52.303 [WARN ] [inspection_service.cpp:765] 相机 cam_front 拍照指令下发失败
+2026-11-24 00:36:53.637 [INFO ] [hall_service.cpp:18] HallService 收到消息 type=event.heartbeat source=timer
+2026-11-24 00:36:55.320 [INFO ] [stub_device.cpp:30] [STUB] device[light_front] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-24 00:36:55.321 [ERROR] [inspection_service.cpp:575] [检测] 机位 front 未取到图像（检查相机是否插好/被占用）
+2026-11-24 00:36:55.321 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(ON) 已接受（无真实驱动）
+2026-11-24 00:36:55.471 [ERROR] [serial_camera_device.cpp:313] 相机 cam_back 未打开，无法拍照
+2026-11-24 00:36:55.472 [WARN ] [serial_camera_device.cpp:300] 相机 cam_back 第 1 次拍照失败
+2026-11-24 00:36:55.472 [WARN ] [inspection_service.cpp:765] 相机 cam_back 拍照指令下发失败
+2026-11-24 00:36:58.483 [INFO ] [stub_device.cpp:30] [STUB] device[light_back] writeCommand(OFF) 已接受（无真实驱动）
+2026-11-24 00:36:58.483 [ERROR] [inspection_service.cpp:575] [检测] 机位 back 未取到图像（检查相机是否插好/被占用）
+2026-11-24 00:36:58.483 [INFO ] [inspection_service.cpp:654] [检测] 3/5 汇总：NG 缺陷数=0 机位=2 用时=6331 ms
+2026-11-24 00:36:58.483 [INFO ] [stub_inspection_record_repository.cpp:24] [STUB] 检测记录已入库 id=WP20261124003652000 qualified=0 机位=2 缺陷数=0（内存，未落盘）
+2026-11-24 00:36:58.483 [INFO ] [inspection_service.cpp:481] [检测] 4/5 退料：反转 3000 ms（NG 必须退出）
+2026-11-24 00:36:58.483 [INFO ] [conveyor_device.cpp:52] [STUB] 传输带[conveyor_main] 反转（退料）
+2026-11-24 00:36:58.659 [INFO ] [hall_service.cpp:18] HallService 收到消息 type=event.heartbeat source=timer
+2026-11-24 00:36:59.197 [WARN ] [plc_device.cpp:298] PLC[plc_main] 读取超时或 CRC 错（/dev/ttyS4），沿用上一次位图
+2026-11-24 00:37:01.495 [INFO ] [conveyor_device.cpp:61] [STUB] 传输带[conveyor_main] 停止
+2026-11-24 00:37:01.496 [INFO ] [inspection_service.cpp:496] [检测] 5/5 完成 id=WP20261124003652000 结论=NG
+2026-11-24 00:37:01.496 [INFO ] [mqtt_service.cpp:30] [STUB] MqttService::disconnect
+2026-11-24 00:37:01.496 [INFO ] [web_server.cpp:35] [STUB] WebServer::stop
+2026-11-24 00:37:01.496 [INFO ] [presentation_layer.cpp:92] 表现层已停止
+2026-11-24 00:37:01.496 [INFO ] [inspection_service.cpp:111] 检测流程服务已停止
+2026-11-24 00:37:01.497 [INFO ] [business_layer.cpp:92] 业务层已停止
+2026-11-24 00:37:01.877 [INFO ] [device_manager.cpp:180] DeviceManager 轮询线程已停止
+2026-11-24 00:37:01.878 [INFO ] [serial_camera_device.cpp:121] 相机已关闭：cam_back
+2026-11-24 00:37:01.878 [INFO ] [serial_camera_device.cpp:121] 相机已关闭：cam_front
+2026-11-24 00:37:01.878 [INFO ] [device_base.cpp:52] device[conveyor_main] stop
+2026-11-24 00:37:01.878 [INFO ] [device_base.cpp:52] device[light_back] stop
+2026-11-24 00:37:01.878 [INFO ] [device_base.cpp:52] device[light_front] stop
+2026-11-24 00:37:01.878 [INFO ] [device_base.cpp:52] device[light_left] stop
+2026-11-24 00:37:01.878 [INFO ] [device_base.cpp:52] device[light_right] stop
+2026-11-24 00:37:01.878 [INFO ] [device_base.cpp:52] device[plc_main] stop
+2026-11-24 00:37:01.878 [INFO ] [device_base.cpp:52] device[probe_inlet] stop
+2026-11-24 00:37:01.878 [INFO ] [device_base.cpp:52] device[probe_station] stop
+2026-11-24 00:37:02.051 [INFO ] [network_gateway_service.cpp:48] [STUB] NetworkGatewayService::stop
+2026-11-24 00:37:02.051 [INFO ] [data_layer.cpp:121] 数据层已停止
+2026-11-24 00:37:02.058 [INFO ] [guard.cpp:546] 保护机制已停止
+2026-12-01 19:33:14.298 [INFO ] [device_spec_builder.cpp:351] 设备配置解析完成 13 条: /home/ztl/program/Check/check_test/config/devices.json
+2026-12-01 19:33:14.299 [INFO ] [config_manager.cpp:53] 配置加载完成: system / devices / protocols / ai（设备 13 台）
+2026-12-01 19:33:14.300 [INFO ] [app.cpp:189] ============================================================
+2026-12-01 19:33:14.300 [INFO ] [app.cpp:190]   工件缺陷检测盒  启动
+2026-12-01 19:33:14.300 [INFO ] [app.cpp:191]   盒子编号: BOX-A-01
+2026-12-01 19:33:14.300 [INFO ] [app.cpp:192]   项目根目录: /home/ztl/program/Check/check_test
+2026-12-01 19:33:14.300 [INFO ] [app.cpp:193]   配置目录: /home/ztl/program/Check/check_test/config
+2026-12-01 19:33:14.300 [INFO ] [app.cpp:194]   日志目录: /home/ztl/program/Check/check_test/log
+2026-12-01 19:33:14.301 [INFO ] [app.cpp:195]   资源状态: 进程内存=3MB 系统内存=12% 磁盘剩余=22495MB(阈值2048MB) CPU温度=42℃
+2026-12-01 19:33:14.301 [INFO ] [app.cpp:196] ============================================================
+2026-12-01 19:33:14.301 [INFO ] [guard.cpp:531] 保护机制已启动：检查周期 5000ms，暂停标记 /home/ztl/program/Check/check_test/third_party/runtime/PAUSED
+2026-12-01 19:33:14.301 [INFO ] [device_factory.cpp:83] 设备工厂注册完成: 串口相机 / 网络相机 / PLC / 网关 / GPIO灯 / 传输带 / 探头（共 7 类）
+2026-12-01 19:33:14.301 [INFO ] [device_manager.cpp:91] DeviceManager 装载完成: 10 台（禁用 3，子设备收敛 0）
+2026-12-01 19:33:14.303 [INFO ] [data_layer.cpp:89] 图片目录就绪：相机 2 台，当前分区 20261201_19
+2026-12-01 19:33:14.303 [INFO ] [business_layer.cpp:51] 业务层就绪：大厅 / 安全 / 设备 / 指令 / AI / 检测流程
+2026-12-01 19:33:14.303 [INFO ] [presentation_layer.cpp:35] 表现层就绪：web:on(8080) mqtt:on tcp:off(9000) qt(预留)
+2026-12-01 19:33:14.303 [INFO ] [network_gateway_service.cpp:26] [STUB] NetworkGatewayService::start（主管理线程已启动）
+2026-12-01 19:33:14.303 [INFO ] [plc_device.cpp:58] PLC[plc_main] 配置：/dev/ttyS4 9600 8N1 站号=1 起始=0x0400 点数=8 超时=200 ms
+2026-12-01 19:33:14.304 [INFO ] [probe_device.cpp:76] 探头[probe_inlet] 点位=X1(bit1) 所属PLC=plc_main 消抖=40 ms 
+2026-12-01 19:33:14.304 [INFO ] [probe_device.cpp:76] 探头[probe_station] 点位=X2(bit2) 所属PLC=plc_main 消抖=40 ms 
+2026-12-01 19:33:14.304 [ERROR] [serial_camera_device.cpp:137] open(/dev/ttyACM1) 失败: No such file or directory
+2026-12-01 19:33:14.304 [ERROR] [serial_camera_device.cpp:105] 相机 cam_back 打开失败：/dev/ttyACM1（检查是否插好、是否被其它进程占用）
+2026-12-01 19:33:14.454 [INFO ] [serial_camera_device.cpp:111] 相机就绪：cam_front → /dev/ttyACM0 @921600（等待 CAPTURE 触发拍照）
+2026-12-01 19:33:14.455 [INFO ] [device_base.cpp:39] device[conveyor_main] start (type=CONVEYOR)
+2026-12-01 19:33:14.455 [INFO ] [conveyor_device.cpp:32] 传输带[conveyor_main] 就绪：送料 3000 ms / 退料 3000 ms / 停稳 500 ms（驱动实现为空）

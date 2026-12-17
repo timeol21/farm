@@ -20,22 +20,22 @@ public:
 
 
     /*
-        ¼ÓÔØjson
-        ´´½¨ËùÓĞcamera¶ÔÏó
+        åŠ è½½json
+        åˆ›å»ºæ‰€æœ‰cameraå¯¹è±¡
     */
     bool initialize(const std::string& configPath);
 
 
 
     /*
-        ¸ù¾İid»ñÈ¡ÉãÏñÍ·
+        æ ¹æ®idè·å–æ‘„åƒå¤´
     */
     Camera* getCamera(int id);
 
 
 
     /*
-        »ñÈ¡ÉãÏñÍ·ÊıÁ¿
+        è·å–æ‘„åƒå¤´æ•°é‡
     */
     int getCameraCount() const;
 

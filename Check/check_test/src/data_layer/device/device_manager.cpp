@@ -8,6 +8,7 @@
 namespace check
 {
 
+
 DeviceManager::DeviceManager(NetworkGatewayService& gateway,
                              FrameBuffer& frameBuffer,
                              DeviceDataBuffer& dataBuffer)
@@ -25,14 +26,20 @@ DeviceManager::~DeviceManager()
 
 bool DeviceManager::load(const std::vector<DeviceSpec>& configs)
 {
+    // 注意：装载阶段持锁，但 bind() 会回调 get() 再次加锁（非递归锁会死锁），
+    // 因此这里只做"建对象入表"，绑定动作放到锁外执行。
+    std::vector<DeviceBase*> created;
+    size_t deviceCount = 0;
+    size_t skippedChild = 0;
+    size_t skippedOff   = 0;
+
+    {
     std::lock_guard<std::mutex> lock(mutex_);
     table_.clear();
+    nextPollMs_.clear();
 
     // 首次装载前注册内置工厂；重复调用幂等
     DeviceFactoryRegistry::instance().registerBuiltins();
-
-    size_t skippedChild = 0;
-    size_t skippedOff   = 0;
 
     for (size_t i = 0; i < configs.size(); ++i)
     {
@@ -68,8 +75,23 @@ bool DeviceManager::load(const std::vector<DeviceSpec>& configs)
         table_[cfg.id] = std::move(device);
     }
 
+    deviceCount = table_.size();
+    for (std::map<DeviceId, std::unique_ptr<DeviceBase> >::iterator it = table_.begin();
+         it != table_.end(); ++it)
+    {
+        created.push_back(it->second.get());
+    }
+    }   // 释放锁之后再绑定，避免 get() 重入死锁
+
+    // 设备间依赖绑定（例：探头 → PLC）。必须在全部设备入表之后做，
+    // 否则探头可能找不到比它后创建的 PLC。
+    for (size_t i = 0; i < created.size(); ++i)
+    {
+        created[i]->bind(*this);
+    }
+
     LOG_INFO("DeviceManager 装载完成: %u 台（禁用 %u，子设备收敛 %u）",
-             (unsigned)table_.size(), (unsigned)skippedOff, (unsigned)skippedChild);
+             (unsigned)deviceCount, (unsigned)skippedOff, (unsigned)skippedChild);
     return true;
 }
 
@@ -190,7 +212,8 @@ void DeviceManager::pollLoop()
 {
     while (true)
     {
-        std::vector<DeviceBase*> snapshot;
+        std::vector<DeviceBase*> due;
+        int64_t waitMs = 200;
 
         {
             std::lock_guard<std::mutex> lock(mutex_);
@@ -198,20 +221,60 @@ void DeviceManager::pollLoop()
             {
                 return;
             }
+
+            const uint64_t now = nowMs();
+            int64_t        minWait = 200;
+
             for (std::map<DeviceId, std::unique_ptr<DeviceBase> >::iterator it = table_.begin();
                  it != table_.end(); ++it)
             {
-                snapshot.push_back(it->second.get());
+                int interval = it->second->config().pollIntervalMs;
+                if (interval <= 0)
+                {
+                    interval = 200;
+                }
+
+                std::map<DeviceId, uint64_t>::iterator slot = nextPollMs_.find(it->first);
+                if (slot == nextPollMs_.end())
+                {
+                    slot = nextPollMs_.insert(
+                        std::make_pair(it->first, (uint64_t)0)).first;
+                }
+
+                int64_t remaining = 0;
+                if (now >= slot->second)
+                {
+                    slot->second = now + (uint64_t)interval;
+                    due.push_back(it->second.get());
+                    remaining = interval;       // 本轮到点，下次在 interval 之后
+                }
+                else
+                {
+                    remaining = (int64_t)(slot->second - now);
+                }
+
+                // 必须把所有设备（含本轮已处理的）都纳入，否则 sleep 会退化成固定 200 ms，
+                // 探头这类 20 ms 的设备就变成 200 ms 采样，短脉冲会漏。
+                if (remaining < minWait)
+                {
+                    minWait = remaining;
+                }
             }
+
+            waitMs = minWait;
         }
 
         // 锁外轮询，避免设备操作阻塞设备表
-        for (size_t i = 0; i < snapshot.size(); ++i)
+        for (size_t i = 0; i < due.size(); ++i)
         {
-            snapshot[i]->poll();
+            due[i]->poll();
         }
 
-        std::this_thread::sleep_for(std::chrono::milliseconds(200));
+        if (waitMs < 5)
+        {
+            waitMs = 5;
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(waitMs));
     }
 }
 

@@ -1,0 +1,32 @@
+# ============================================================
+# workpiece-inspection.service —— 纯 framebuffer(无桌面环境)开机自启
+# 桌面环境请改用 WorkpieceInspection.desktop(/etc/xdg/autostart/)
+#
+# 安装(板上, 假定已 sudo make install 到 /opt/WorkpieceInspection):
+#   sudo cp workpiece-inspection.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now workpiece-inspection
+# 查看日志:
+#   journalctl -u workpiece-inspection -f
+#
+# 按显示后端调整 Environment 一行:
+#   linuxfb(默认, 通用):  QT_QPA_PLATFORM=linuxfb:fb=/dev/fb0
+#   eglfs(GPU 加速):      QT_QPA_PLATFORM=eglfs
+#   板上有桌面环境时:     删除本文件, 改用 .desktop 方案
+# ============================================================
+[Unit]
+Description=Workpiece Inspection HMI (RK3568)
+After=multi-user.target
+
+[Service]
+Type=simple
+# 运行用户按现场账户修改(需有 /dev/fb0 与输入设备权限)
+User=ztl
+Environment=QT_QPA_PLATFORM=linuxfb:fb=/dev/fb0
+ExecStart=/opt/WorkpieceInspection/WorkpieceInspection -fullscreen
+# 崩溃自动拉起(轻量看门狗); 主动退出(exit 0)不重启
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

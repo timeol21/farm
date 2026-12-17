@@ -127,7 +127,7 @@ bool CameraManager::initialize(
 
 
         /*
-            创建Camera对象
+            鍒涘缓Camera瀵硅薄
         */
 
         cameras_.push_back(

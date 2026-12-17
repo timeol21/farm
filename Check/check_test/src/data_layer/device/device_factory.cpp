@@ -75,10 +75,12 @@ void DeviceFactoryRegistry::registerBuiltins()
         std::unique_ptr<DeviceFactory>(new GpioLightFactory());
     factories_[DeviceType::CONVEYOR] =
         std::unique_ptr<DeviceFactory>(new ConveyorFactory());
+    factories_[DeviceType::PROBE] =
+        std::unique_ptr<DeviceFactory>(new ProbeFactory());
 
     builtinsRegistered_ = true;
 
-    LOG_INFO("设备工厂注册完成: 串口相机 / 网络相机 / PLC / 网关 / GPIO灯 / 传输带（共 %u 类）",
+    LOG_INFO("设备工厂注册完成: 串口相机 / 网络相机 / PLC / 网关 / GPIO灯 / 传输带 / 探头（共 %u 类）",
              (unsigned)factories_.size());
 }
 

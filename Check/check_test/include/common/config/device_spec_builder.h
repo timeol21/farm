@@ -39,6 +39,8 @@ private:
     static void applyImage(const nlohmann::json& item, DeviceSpec& out);
     static void applyGpio(const nlohmann::json& item, DeviceSpec& out);
     static void applyConveyor(const nlohmann::json& item, DeviceSpec& out);
+    static void applyPlc(const nlohmann::json& item, DeviceSpec& out);
+    static void applyProbe(const nlohmann::json& item, DeviceSpec& out);
 
     // 跨字段校验：分辨率只认已实现的两个值
     static void normalize(DeviceSpec& out);

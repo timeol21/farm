@@ -1,0 +1,217 @@
+{
+    "_comment": "标签与模型策略（2026-12-16 起适配 15 类模型与 8 个固定机位）。顶层是全局默认，positions.<机位> 可覆盖 defect_labels/ok_labels/model/labels。",
+    "_comment_positions": "8 个机位 = photo/raw 下的一级目录名：top_rear(顶部后) top_front(顶部前) top(顶部) back(后) left(正左) right(正右) right_rear(右后) left_front(左前)。",
+    "_comment_lists": "defect_labels = 识别到就算有缺陷，客户图画红框+「有缺陷」；ok_labels = 识别到算正常，客户图完全不画；两个名单都没匹配到 = unknown 处理。",
+    "_comment_model": "model = 默认 rknn 模型（相对项目根）。当前默认 fp：models/yolov8_check_fp_1216.rknn；int8 备选：models/yolov8_check_i8_1216.rknn。labels = 对应类别名文件（每行一个类名，顺序与模型输出一致）。",
+    "_comment_conf": "min_confidence_defect/min_confidence_result：0 = 不过滤。unknown：skip=不画并告警（默认）/ defect=按缺陷画。",
+    "model": "models/yolov8_check_fp_1216.rknn",
+    "labels": "models/check_labels_list.txt",
+    "defect_labels": [
+        "noluowen",
+        "noluomao",
+        "nojiaohuance",
+        "nojiaozuoshang",
+        "nojiaozuoxia"
+    ],
+    "ok_labels": [
+        "luowen",
+        "jiaoquan",
+        "jiaohuan",
+        "luomao",
+        "jiaohuance",
+        "jiaohuanhou",
+        "jiaozuoshang",
+        "jiaozuoxia",
+        "jiaoyoushang",
+        "jiaoyouxia"
+    ],
+    "unknown": "skip",
+    "min_confidence_defect": 0.0,
+    "min_confidence_result": 0.0,
+    "positions": {
+        "top_rear": {
+            "model": "models/yolov8_check_fp_1216.rknn",
+            "labels": "models/check_labels_list.txt",
+            "defect_labels": [
+                "noluowen",
+                "noluomao",
+                "nojiaohuance",
+                "nojiaozuoshang",
+                "nojiaozuoxia"
+            ],
+            "ok_labels": [
+                "luowen",
+                "jiaoquan",
+                "jiaohuan",
+                "luomao",
+                "jiaohuance",
+                "jiaohuanhou",
+                "jiaozuoshang",
+                "jiaozuoxia",
+                "jiaoyoushang",
+                "jiaoyouxia"
+            ]
+        },
+        "top_front": {
+            "model": "models/yolov8_check_fp_1216.rknn",
+            "labels": "models/check_labels_list.txt",
+            "defect_labels": [
+                "noluowen",
+                "noluomao",
+                "nojiaohuance",
+                "nojiaozuoshang",
+                "nojiaozuoxia"
+            ],
+            "ok_labels": [
+                "luowen",
+                "jiaoquan",
+                "jiaohuan",
+                "luomao",
+                "jiaohuance",
+                "jiaohuanhou",
+                "jiaozuoshang",
+                "jiaozuoxia",
+                "jiaoyoushang",
+                "jiaoyouxia"
+            ]
+        },
+        "top": {
+            "model": "models/yolov8_check_fp_1216.rknn",
+            "labels": "models/check_labels_list.txt",
+            "defect_labels": [
+                "noluowen",
+                "noluomao",
+                "nojiaohuance",
+                "nojiaozuoshang",
+                "nojiaozuoxia"
+            ],
+            "ok_labels": [
+                "luowen",
+                "jiaoquan",
+                "jiaohuan",
+                "luomao",
+                "jiaohuance",
+                "jiaohuanhou",
+                "jiaozuoshang",
+                "jiaozuoxia",
+                "jiaoyoushang",
+                "jiaoyouxia"
+            ]
+        },
+        "back": {
+            "model": "models/yolov8_check_fp_1216.rknn",
+            "labels": "models/check_labels_list.txt",
+            "defect_labels": [
+                "noluowen",
+                "noluomao",
+                "nojiaohuance",
+                "nojiaozuoshang",
+                "nojiaozuoxia"
+            ],
+            "ok_labels": [
+                "luowen",
+                "jiaoquan",
+                "jiaohuan",
+                "luomao",
+                "jiaohuance",
+                "jiaohuanhou",
+                "jiaozuoshang",
+                "jiaozuoxia",
+                "jiaoyoushang",
+                "jiaoyouxia"
+            ]
+        },
+        "left": {
+            "model": "models/yolov8_check_fp_1216.rknn",
+            "labels": "models/check_labels_list.txt",
+            "defect_labels": [
+                "noluowen",
+                "noluomao",
+                "nojiaohuance",
+                "nojiaozuoshang",
+                "nojiaozuoxia"
+            ],
+            "ok_labels": [
+                "luowen",
+                "jiaoquan",
+                "jiaohuan",
+                "luomao",
+                "jiaohuance",
+                "jiaohuanhou",
+                "jiaozuoshang",
+                "jiaozuoxia",
+                "jiaoyoushang",
+                "jiaoyouxia"
+            ]
+        },
+        "right": {
+            "model": "models/yolov8_check_fp_1216.rknn",
+            "labels": "models/check_labels_list.txt",
+            "defect_labels": [
+                "noluowen",
+                "noluomao",
+                "nojiaohuance",
+                "nojiaozuoshang",
+                "nojiaozuoxia"
+            ],
+            "ok_labels": [
+                "luowen",
+                "jiaoquan",
+                "jiaohuan",
+                "luomao",
+                "jiaohuance",
+                "jiaohuanhou",
+                "jiaozuoshang",
+                "jiaozuoxia",
+                "jiaoyoushang",
+                "jiaoyouxia"
+            ]
+        },
+        "right_rear": {
+            "model": "models/yolov8_check_fp_1216.rknn",
+            "labels": "models/check_labels_list.txt",
+            "defect_labels": [
+                "noluowen",
+                "noluomao",
+                "nojiaohuance",
+                "nojiaozuoshang",
+                "nojiaozuoxia"
+            ],
+            "ok_labels": [
+                "luowen",
+                "jiaoquan",
+                "jiaohuan",
+                "luomao",
+                "jiaohuance",
+                "jiaohuanhou",
+                "jiaozuoshang",
+                "jiaozuoxia",
+                "jiaoyoushang",
+                "jiaoyouxia"
+            ]
+        },
+        "left_front": {
+            "model": "models/yolov8_check_fp_1216.rknn",
+            "labels": "models/check_labels_list.txt",
+            "defect_labels": [
+                "noluowen",
+                "noluomao",
+                "nojiaohuance",
+                "nojiaozuoshang",
+                "nojiaozuoxia"
+            ],
+            "ok_labels": [
+                "luowen",
+                "jiaoquan",
+                "jiaohuan",
+                "luomao",
+                "jiaohuance",
+                "jiaohuanhou",
+                "jiaozuoshang",
+                "jiaozuoxia",
+                "jiaoyoushang",
+                "jiaoyouxia"
+            ]
+        }
+    }
+}

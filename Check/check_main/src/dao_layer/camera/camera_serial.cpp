@@ -82,7 +82,7 @@ int CameraSerial::recv_compare(uint8_t * pSrc,uint8_t *pDst)
     len = PortRecv(pDst);
     if(len > 0) 
     {
-        ret = memcmp(pDst,pSrc,3); /*Ö»±È½ÏÇ°3¸ö×Ö½Ú*/
+        ret = memcmp(pDst,pSrc,3); /*åªæ¯”è¾ƒå‰3ä¸ªå­—èŠ‚*/
     }
     else {
         printf("Recv timeout!\n");
@@ -113,7 +113,7 @@ int CameraSerial::PortSend(uint8_t *data, int datalen)
     printf("PortSend fd=%d len=%d\n", cdcFd, datalen);
     
     // lseek(fdcom,0,SEEK_SET);
-    len = write(fdcom, data, datalen);  //Êµ¼ÊĞ´ÈëµÄ³¤¶È  
+    len = write(fdcom, data, datalen);  //å®é™…å†™å…¥çš„é•¿åº¦  
     
     if(len < 0)
     {
@@ -122,7 +122,7 @@ int CameraSerial::PortSend(uint8_t *data, int datalen)
     }
      
     //printf("len:%d,0x%x\n",len,len);
-    #if 1 /*´òÓ¡²âÊÔ*/
+    #if 1 /*æ‰“å°æµ‹è¯•*/
     printf("Tx:%d\n",len);
     for(j = 0; j < len; j++) {
         printf("%02x ",data[j]);
@@ -140,23 +140,23 @@ int CameraSerial::PortSend(uint8_t *data, int datalen)
 
 int CameraSerial::PortOpen(pportinfo_t pportinfo)  
 {  
-    int fdcom;  //´®¿ÚÎÄ¼şÃèÊö·û   
+    int fdcom;  //ä¸²å£æ–‡ä»¶æè¿°ç¬¦   
     const char *ptty;
     int BaudBak = 0;
     
-    //HalUartx_Init(UART2_REG_BASE,pportinfo->baudrate); /*l-Ó²¼ş³õÊ¼»¯*/ 
+    //HalUartx_Init(UART2_REG_BASE,pportinfo->baudrate); /*l-ç¡¬ä»¶åˆå§‹åŒ–*/ 
     ptty = get_ptty(pportinfo);  
 
     // fdcom = open(ptty, O_RDWR | O_NOCTTY | O_NONBLOCK);
     fdcom = open(ptty, O_RDWR | O_NOCTTY | O_NONBLOCK); 
     if(fdcom >= 0){
-        BaudBak = pportinfo->baudrate; //±¸·İ´æ´¢µÄ²¨ÌØÂÊ
-        // pportinfo->baudrate = 115200; //ÉèÖÃÄ¬ÈÏ²¨ÌØÂÊ
+        BaudBak = pportinfo->baudrate; //å¤‡ä»½å­˜å‚¨çš„æ³¢ç‰¹ç‡
+        // pportinfo->baudrate = 115200; //è®¾ç½®é»˜è®¤æ³¢ç‰¹ç‡
         PortSet(fdcom,pportinfo);
-        pportinfo->baudrate = BaudBak; //»¹Ô­Ô­Ê¼²¨ÌØÂÊ
-        // ioctl(fdcom, 0x101, pportinfo->baudrate); //ÅäÖÃ²¨ÌØÂÊ£¬ÆäËûÄ¬ÈÏ
+        pportinfo->baudrate = BaudBak; //è¿˜åŸåŸå§‹æ³¢ç‰¹ç‡
+        // ioctl(fdcom, 0x101, pportinfo->baudrate); //é…ç½®æ³¢ç‰¹ç‡ï¼Œå…¶ä»–é»˜è®¤
         // ioctl(fdcom, 0x101, 115200);
-        // ioctl(fdcom, 0x102, 1); //rx dma  /*Ê¹ÓÃÖĞ¶Ï·½Ê½ÔÚÊı¾İ½ÓÊÕÊı¾İÁ¿´óÊ±£¬ÄÚºË»áÖ±½Ó±ÀÀ££¬¸ÄÓÃDMA·½Ê½*/
+        // ioctl(fdcom, 0x102, 1); //rx dma  /*ä½¿ç”¨ä¸­æ–­æ–¹å¼åœ¨æ•°æ®æ¥æ”¶æ•°æ®é‡å¤§æ—¶ï¼Œå†…æ ¸ä¼šç›´æ¥å´©æºƒï¼Œæ”¹ç”¨DMAæ–¹å¼*/
         // ioctl(fdcom, 0x104, 0); //no block
         //ioctl(fdcom, 0x103,1);  // tx dma
         
@@ -178,7 +178,7 @@ int CameraSerial::PortRecv(uint8_t *outdata)
     int fd_com = cdcFd;
 
     
-    /*×¢Òâ³¬Ê±Ê±¼ä£¬ÉèÖÃÌ«³¤ÏàÓ¦»á±äÂı£¬²¨ÌØÂÊÔ½¸ß£¬³¬Ê±Òª¶Ìµã*/
+    /*æ³¨æ„è¶…æ—¶æ—¶é—´ï¼Œè®¾ç½®å¤ªé•¿ç›¸åº”ä¼šå˜æ…¢ï¼Œæ³¢ç‰¹ç‡è¶Šé«˜ï¼Œè¶…æ—¶è¦çŸ­ç‚¹*/
 
     tv_timeout.tv_sec = 1;
     tv_timeout.tv_usec = 0; //1ms
@@ -191,14 +191,14 @@ int CameraSerial::PortRecv(uint8_t *outdata)
         fs_sel = select(fd_com+1, &fs_read, NULL, NULL, &tv_timeout);
         if(fs_sel && FD_ISSET(fd_com, &fs_read)){ 
             
-            ReadCnt = read(fd_com, outdata + readlen, sizeof(buffer));  //Ò»´Î¶Á32×Ö½Ú 
+            ReadCnt = read(fd_com, outdata + readlen, sizeof(buffer));  //ä¸€æ¬¡è¯»32å­—èŠ‚ 
             tv_timeout.tv_sec = 0;
             tv_timeout.tv_usec = 0;
             
             // memcpy(outdata + readlen,buffer,ReadCnt);
             readlen += ReadCnt;
             
-            #if 0 /*´òÓ¡²âÊÔ*/
+            #if 0 /*æ‰“å°æµ‹è¯•*/
             printf("Rx:%d\n",ReadCnt);
             for(j = 0; j < ReadCnt; j++) {
                 printf("%02x ",buffer[j]);
@@ -209,16 +209,16 @@ int CameraSerial::PortRecv(uint8_t *outdata)
         else{  
             // printf("sel:%d\n",fs_sel);
             // break;
-            if(readlen != readlenbak) { /*³¤¶ÈÓĞ±ä»¯£¬Êı¾İ»¹Ã»½ÓÊÕÍê£¬³¬Ê±ÖØĞÂ¿ªÊ¼*/
+            if(readlen != readlenbak) { /*é•¿åº¦æœ‰å˜åŒ–ï¼Œæ•°æ®è¿˜æ²¡æ¥æ”¶å®Œï¼Œè¶…æ—¶é‡æ–°å¼€å§‹*/
                 readlenbak = readlen;
                 TimesCnt = 0;
                 tv_timeout.tv_sec = 0;
                 tv_timeout.tv_usec = 0;
             }
-            else { /*³¤¶ÈÃ»ÔÚ±ä»¯ÉèÖÃ100ms³¬Ê±ÍË³ö*/
+            else { /*é•¿åº¦æ²¡åœ¨å˜åŒ–è®¾ç½®100msè¶…æ—¶é€€å‡º*/
                 tv_timeout.tv_sec = 0;
                 tv_timeout.tv_usec = 1000;
-                if(++TimesCnt >= 10) { /*10msÒç³ö*/
+                if(++TimesCnt >= 10) { /*10msæº¢å‡º*/
                     printf("readlen:%d\n",readlen);
                     break;
                 }
@@ -241,15 +241,15 @@ int CameraSerial::PortSet(int fdcom, const pportinfo_t pportinfo)
     bzero(&termios_new, sizeof(termios_new));  
     cfmakeraw(&termios_new);  
     tcgetattr(fdcom, &termios_old);         //get the serial port attributions   
-    /*------------ÉèÖÃ¶Ë¿ÚÊôĞÔ----------------*/  
+    /*------------è®¾ç½®ç«¯å£å±æ€§----------------*/  
     //baudrates   
     baudrate = convbaud(pportinfo -> baudrate);  
-    cfsetispeed(&termios_new, baudrate);        //ÌîÈë´®¿ÚÊäÈë¶ËµÄ²¨ÌØÂÊ   
-    cfsetospeed(&termios_new, baudrate);        //ÌîÈë´®¿ÚÊä³ö¶ËµÄ²¨ÌØÂÊ   
-    termios_new.c_cflag |= CLOCAL;          //¿ØÖÆÄ£Ê½£¬±£Ö¤³ÌĞò²»»á³ÉÎª¶Ë¿ÚµÄÕ¼ÓĞÕß   
-    termios_new.c_cflag |= CREAD;           //¿ØÖÆÄ£Ê½£¬Ê¹ÄÜ¶Ë¿Ú¶ÁÈ¡ÊäÈëµÄÊı¾İ   
+    cfsetispeed(&termios_new, baudrate);        //å¡«å…¥ä¸²å£è¾“å…¥ç«¯çš„æ³¢ç‰¹ç‡   
+    cfsetospeed(&termios_new, baudrate);        //å¡«å…¥ä¸²å£è¾“å‡ºç«¯çš„æ³¢ç‰¹ç‡   
+    termios_new.c_cflag |= CLOCAL;          //æ§åˆ¶æ¨¡å¼ï¼Œä¿è¯ç¨‹åºä¸ä¼šæˆä¸ºç«¯å£çš„å æœ‰è€…   
+    termios_new.c_cflag |= CREAD;           //æ§åˆ¶æ¨¡å¼ï¼Œä½¿èƒ½ç«¯å£è¯»å–è¾“å…¥çš„æ•°æ®   
     
-    // ¿ØÖÆÄ£Ê½£¬flow control   
+    // æ§åˆ¶æ¨¡å¼ï¼Œflow control   
     fctl = pportinfo-> fctl;  
     switch(fctl){  
         case '0':{  
@@ -263,8 +263,8 @@ int CameraSerial::PortSet(int fdcom, const pportinfo_t pportinfo)
         }break;  
     }  
     
-    //¿ØÖÆÄ£Ê½£¬data bits   
-    termios_new.c_cflag &= ~CSIZE;      //¿ØÖÆÄ£Ê½£¬ÆÁ±Î×Ö·û´óĞ¡Î»   
+    //æ§åˆ¶æ¨¡å¼ï¼Œdata bits   
+    termios_new.c_cflag &= ~CSIZE;      //æ§åˆ¶æ¨¡å¼ï¼Œå±è”½å­—ç¬¦å¤§å°ä½   
     databit = pportinfo -> databit;  
     switch(databit){  
         case '5':  
@@ -281,7 +281,7 @@ int CameraSerial::PortSet(int fdcom, const pportinfo_t pportinfo)
             break;  
     }  
     
-    //¿ØÖÆÄ£Ê½ parity check   
+    //æ§åˆ¶æ¨¡å¼ parity check   
     parity = pportinfo -> parity;  
     switch(parity){  
         case '0':{  
@@ -297,7 +297,7 @@ int CameraSerial::PortSet(int fdcom, const pportinfo_t pportinfo)
         }break;  
     }  
     
-    //¿ØÖÆÄ£Ê½£¬stop bits   
+    //æ§åˆ¶æ¨¡å¼ï¼Œstop bits   
     stopbit = pportinfo -> stopbit;  
     if(stopbit == '2'){  
         termios_new.c_cflag |= CSTOPB;  //2 stop bits   
@@ -307,16 +307,16 @@ int CameraSerial::PortSet(int fdcom, const pportinfo_t pportinfo)
     }  
     
     //other attributions default   
-    termios_new.c_oflag &= ~OPOST;          //Êä³öÄ£Ê½£¬Ô­Ê¼Êı¾İÊä³ö   
-    termios_new.c_lflag &= ~ICANON;         //Á¢¼´Êä³ö
+    termios_new.c_oflag &= ~OPOST;          //è¾“å‡ºæ¨¡å¼ï¼ŒåŸå§‹æ•°æ®è¾“å‡º   
+    termios_new.c_lflag &= ~ICANON;         //ç«‹å³è¾“å‡º
     /*
-    c_cc[VMIN] = 0 Ê±£¬µ÷ÓÃread ²Å²»»á×èÈû
+    c_cc[VMIN] = 0 æ—¶ï¼Œè°ƒç”¨read æ‰ä¸ä¼šé˜»å¡
     */
-    termios_new.c_cc[VMIN]  = 0;//1;            //¿ØÖÆ×Ö·û, ËùÒª¶ÁÈ¡×Ö·ûµÄ×îĞ¡ÊıÁ¿   
-    termios_new.c_cc[VTIME] = 0;//1;            //¿ØÖÆ×Ö·û, ¶ÁÈ¡µÚÒ»¸ö×Ö·ûµÄµÈ´ıÊ±¼ä    unit: (1/10)second   
+    termios_new.c_cc[VMIN]  = 0;//1;            //æ§åˆ¶å­—ç¬¦, æ‰€è¦è¯»å–å­—ç¬¦çš„æœ€å°æ•°é‡   
+    termios_new.c_cc[VTIME] = 0;//1;            //æ§åˆ¶å­—ç¬¦, è¯»å–ç¬¬ä¸€ä¸ªå­—ç¬¦çš„ç­‰å¾…æ—¶é—´    unit: (1/10)second   
     
-    tcflush(fdcom, TCIFLUSH);               //Òç³öµÄÊı¾İ¿ÉÒÔ½ÓÊÕ£¬µ«²»¶Á   
-    tmp = tcsetattr(fdcom, TCSANOW, &termios_new);  //ÉèÖÃĞÂÊôĞÔ£¬TCSANOW£ºËùÓĞ¸Ä±äÁ¢¼´ÉúĞ§    tcgetattr(fdcom, &termios_old);   
+    tcflush(fdcom, TCIFLUSH);               //æº¢å‡ºçš„æ•°æ®å¯ä»¥æ¥æ”¶ï¼Œä½†ä¸è¯»   
+    tmp = tcsetattr(fdcom, TCSANOW, &termios_new);  //è®¾ç½®æ–°å±æ€§ï¼ŒTCSANOWï¼šæ‰€æœ‰æ”¹å˜ç«‹å³ç”Ÿæ•ˆ    tcgetattr(fdcom, &termios_old);   
     return(tmp);
     #endif
     return 0;  

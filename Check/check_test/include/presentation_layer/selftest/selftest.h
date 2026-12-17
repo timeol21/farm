@@ -21,6 +21,12 @@ class SelfTest
 public:
     // 返回 0 表示链路贯通；非 0 为失败码
     static int run(HallService& hall, WebRouter& router);
+
+    // 自动流程状态机的离线断言（纯逻辑，不依赖任何硬件）；返回失败项数
+    static int checkFlowMachine();
+
+    // 虚拟产线几何的离线断言（--stub 用，纯逻辑）；返回失败项数
+    static int checkLineSim();
 };
 
 } // namespace check

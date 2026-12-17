@@ -72,7 +72,7 @@ uint8_t Camera::GetVersionFun(void)
     else
     {
         printf("recv_compare success, len=%d\n", ret);
-        printf("CAMVER:%s\n",&recv_buf[5]);  //µÚ5×Ö½Ú¿ªÊ¼ÊÇ°æ±¾Ãû³Æ
+        printf("CAMVER:%s\n",&recv_buf[5]);  //ç¬¬5å­—èŠ‚å¼€å§‹æ˜¯ç‰ˆæœ¬åç§°
     }
 
     return (ret > 0) ? 1 : 0;
@@ -94,14 +94,14 @@ int Camera::SetOSDText(OsdConf_t * pOsd)
     uint8_t _CmdLen = 0;
     uint8_t recv_buf[50] = "";
   
-    /*16Î»Ğè½»»»Ò»ÏÂ×Ö½ÚĞò*/
-	  pOsd->u16Color = SWAP16(pOsd->u16Color);      /*×ÖÌåÑÕÉ«*/
-	  pOsd->u16BkColor = SWAP16(pOsd->u16BkColor);  /*±³¾°ÑÕÉ«*/
+    /*16ä½éœ€äº¤æ¢ä¸€ä¸‹å­—èŠ‚åº*/
+	  pOsd->u16Color = SWAP16(pOsd->u16Color);      /*å­—ä½“é¢œè‰²*/
+	  pOsd->u16BkColor = SWAP16(pOsd->u16BkColor);  /*èƒŒæ™¯é¢œè‰²*/
 	  pOsd->u16x = SWAP16(pOsd->u16x);
 	  pOsd->u16y = SWAP16(pOsd->u16y);
 	
 	  _CmdLen = pOsd->u8Length + 12;
-	  cByteOSDCtrl[3] = (uint8_t)((_CmdLen > 255) ? 255 : _CmdLen);//ÕûÌõÃüÁî³¤¶È
+	  cByteOSDCtrl[3] = (uint8_t)((_CmdLen > 255) ? 255 : _CmdLen);//æ•´æ¡å‘½ä»¤é•¿åº¦
 	  memcpy((uint8_t *)&cByteOSDCtrl[4],(uint8_t *)pOsd,sizeof(OsdConf_t));
     
     serial.PortSend(cByteOSDCtrl, pOsd->u8Length + 16);
@@ -180,10 +180,10 @@ void Camera::CameraDemoApp(void)
     char pFilepath[256];
 
 
-    //=====Éú³ÉÊ±¼ä´ÁÎÄ¼şÃû=====
+    //=====ç”Ÿæˆæ—¶é—´æˆ³æ–‡ä»¶å=====
     image.getPhotoFileName(filename,sizeof(filename));
 
-    //È¥µôÇ°ÃæµÄ "./"
+    //å»æ‰å‰é¢çš„ "./"
     //snprintf(pFilepath,sizeof(pFilepath),"/home/ztl/program/Check/Check_demo/rknn_zoo_base/install/rk356x_linux_aarch64/rknn_yolov5_demo/model/%s",filename + 2);
     
     snprintf(
@@ -197,17 +197,17 @@ void Camera::CameraDemoApp(void)
     printf_time();
     printf("save image to file: %s\n", pFilepath);
 
-    if(!GetVersionFun()) /*·¢Ò»ÌõÃüÁîÈ·ÈÏÍ¨Ñ¶Õı³£*/
+    if(!GetVersionFun()) /*å‘ä¸€æ¡å‘½ä»¤ç¡®è®¤é€šè®¯æ­£å¸¸*/
     {
         return ;
     }
-    //SetResolutionFun(cByteImageSize2560x1440); // ÉèÖÃÅÄÉã»­ÖÊ
+    //SetResolutionFun(cByteImageSize2560x1440); // è®¾ç½®æ‹æ‘„ç”»è´¨
     
     SetResolutionFun(
         getResolutionCommand(config_.image.resolution)
     );
     
-    if(bUseOsd) /*Ê¹ÓÃOSDµş¼Ó×Ö·ûÊ±£¬ĞèÔÚÅÄÕÕÇ°ÉèÖÃÎÄ±¾*/
+    if(bUseOsd) /*ä½¿ç”¨OSDå åŠ å­—ç¬¦æ—¶ï¼Œéœ€åœ¨æ‹ç…§å‰è®¾ç½®æ–‡æœ¬*/
     {
         uint8_t idx = 0;
         strftime(time_buf, sizeof(time_buf), "%Y%m%d %H%M%S", GetRtc_tm());
@@ -223,24 +223,24 @@ void Camera::CameraDemoApp(void)
         return ;
     }
 
-    //====¹Ø¼üÑÓÊ±£¡ÅÄÕÕºóµÈ´ıÏà»ú±àÂëJPG£¨ĞÂÔö£©====
-    usleep(600000);   //600ms£¬²»¹»¾Í¼Óµ½ 800000
+    //====å…³é”®å»¶æ—¶ï¼æ‹ç…§åç­‰å¾…ç›¸æœºç¼–ç JPGï¼ˆæ–°å¢ï¼‰====
+    usleep(600000);   //600msï¼Œä¸å¤Ÿå°±åŠ åˆ° 800000
     
-    //usleep(3000000); //3Ãë£¬485 ¸ø1080P×ã¹»±àÂëÊ±¼ä
+    //usleep(3000000); //3ç§’ï¼Œ485 ç»™1080Pè¶³å¤Ÿç¼–ç æ—¶é—´
 
     length = image.GetPhotoLengthFun();
     if(!length)
     {
         return ;   
     }
-    if(bCompleteRead) /*Ò»´ÎĞÔ¶ÁÈ¡*/
+    if(bCompleteRead) /*ä¸€æ¬¡æ€§è¯»å–*/
     {
         NByte    = length;
         LastByte = length;
         AddrOff  = 0;
         NTimes   = 1;
     }
-    else /*·Ö´Î¶ÁÈ¡*/
+    else /*åˆ†æ¬¡è¯»å–*/
     {
         NTimes = length / NByte;
         LastByte = length % NByte;
@@ -258,14 +258,14 @@ void Camera::CameraDemoApp(void)
             printf("rxcount:%d\n",rxcount);
       			if(!rxcount)
       			{
-                      //½ÓÊÕÊ§°Ü£¬ÊÍ·Å×ÊÔ´£¬Ö±½Óreturn£¡£¡²»ÔÙÖ´ĞĞºóÃæ´úÂë
+                      //æ¥æ”¶å¤±è´¥ï¼Œé‡Šæ”¾èµ„æºï¼Œç›´æ¥returnï¼ï¼ä¸å†æ‰§è¡Œåé¢ä»£ç 
                       close(fd);
                       free(pMemJPG);
                       pMemJPG = NULL;
                       close(fd);
-                      remove(pFilepath); //É¾³ı²ĞÈ±ÎÄ¼ş
+                      remove(pFilepath); //åˆ é™¤æ®‹ç¼ºæ–‡ä»¶
                       printf("picture rx outtime !\n");
-                      return;    //<<<<ÖØµã£¡Ìø³öÕû¸öº¯Êı£¬¶ø²»ÊÇbreak
+                      return;    //<<<<é‡ç‚¹ï¼è·³å‡ºæ•´ä¸ªå‡½æ•°ï¼Œè€Œä¸æ˜¯break
       			}
             else if(rxcount > 0 && rxcount < NByte)
             {

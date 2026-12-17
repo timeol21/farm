@@ -87,11 +87,68 @@ struct GpioSpec
 */
 struct ConveyorSpec
 {
-    int  forwardMs   = 3000;    // 正转送料时长
-    int  reverseMs   = 3000;    // 反转退料时长
+    int  forwardMs   = 3000;    // 正转送料时长（连续转动的兜底时长）
+    int  reverseMs   = 3000;    // 反转退料时长（连续反转的兜底时长）
     int  settleMs    = 500;     // 到位后停稳等待，避开机械抖动
     int  repeatGapMs = 2000;    // 两次检测之间的最小间隔
-    bool autoReturn  = true;    // 检测完成后是否自动反转退出（NG 必退）
+    bool autoReturn  = true;    // 单次检测模式（--inspect）下是否自动反转退出
+
+    /*
+        以下四项是"自动流程"（探头触发式）的等待上限，与上面的工艺时长不是一回事：
+          forwardTimeoutMs  正转把工件送到检测位的最长等待，超时说明卡料/探头坏
+          reverseTimeoutMs  反转把工件退回入口的最长等待
+          ejectTimeoutMs    合格件离开检测位（P2 释放）的最长等待
+          removalConfirmMs  入口探头无件持续多久才认定"工作人员已拿走"
+        超时统一进 Fault，停电机并告警，超时后自动复位回 Idle。
+    */
+    int  forwardTimeoutMs = 8000;
+    int  reverseTimeoutMs = 8000;
+    int  ejectTimeoutMs   = 8000;
+    int  removalConfirmMs = 800;
+    int  reverseMinMs     = 300;    // 反转最短持续时间（P1 已占用时的判定下限）
+    int  faultRecoverMs   = 5000;   // Fault 自复位等待
+};
+
+/*
+    PLC（Modbus RTU over RS485）
+
+    报文格式取自现场验证过的 read_water_level.cpp：
+        读 X 区：  01 01 04 00 00 01 FC FA   →  站号1 / 功能码0x01 / 起始0x0400 / 数量1
+        应答：     [站号][功能码][字节数][数据...][CRC低][CRC高]
+    X0 是数据字节的 bit0，X1 是 bit1，依此类推。
+    读 8 个点得到 1 个字节，正好覆盖 X0~X7，一次报文取全部入口信号。
+
+    注意：本类只描述"怎么读"，读到的点位由 ProbeDevice 解释成"有件/无件"。
+*/
+struct PlcSpec
+{
+    std::string port       = "/dev/ttyS4";  // RS485 转接的串口
+    int         baudrate   = 9600;
+    int         databits   = 8;
+    std::string parity     = "none";
+    int         stopbits   = 1;
+    int         slaveId    = 1;             // 站号
+    int         function   = 1;             // 1 = 读线圈（X 区按线圈读）
+    int         coilBase   = 1024;          // 起始地址 0x0400
+    int         coilCount  = 8;             // 读取点数（X0~X7）
+    int         timeoutMs  = 200;           // 单次应答超时
+    bool        debug      = false;         // 打印收发原始报文（十六进制）
+};
+
+/*
+    探头 / 光电开关
+    信号来源是 PLC 的输入点（X 区），所以探头本身不占串口，
+    只声明"挂在哪个 PLC 的哪个点上"，由 ProbeDevice 周期读取。
+
+    debounceMs：连续稳定这么久才承认状态变化，防止机械抖动造成多次触发。
+    activeHigh：现场若接常闭/低有效，置 false 即可，不用改代码。
+*/
+struct ProbeSpec
+{
+    std::string plcId     = "plc_main";
+    std::string point     = "X1";           // X0 / X1 / X2 ...
+    int         debounceMs = 40;
+    bool        activeHigh = true;
 };
 
 struct DeviceSpec
@@ -116,6 +173,8 @@ struct DeviceSpec
     ImageSpec    image;
     GpioSpec     gpio;
     ConveyorSpec conveyor;
+    PlcSpec      plc;
+    ProbeSpec    probe;
 };
 
 } // namespace check

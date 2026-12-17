@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Version=1.4
+Name=工件视觉检测系统
+Name[en]=Workpiece Inspection
+Comment=工件视觉检测 HMI (RK3568 / Qt 5.12)
+Comment[en]=Workpiece visual inspection HMI (RK3568 / Qt 5.12)
+Exec=/opt/WorkpieceInspection/WorkpieceInspection -fullscreen
+Icon=applications-graphics
+Terminal=false
+Categories=Utility;
+# 用法一(桌面环境开机自启):
+#   sudo make install 后, 复制本文件:
+#   sudo cp WorkpieceInspection.desktop /etc/xdg/autostart/
+# 用法二(纯 framebuffer, 无桌面): 不用本文件, 在 rc.local 或 systemd 服务中执行:
+#   QT_QPA_PLATFORM=linuxfb:fb=/dev/fb0 /opt/WorkpieceInspection/WorkpieceInspection -fullscreen

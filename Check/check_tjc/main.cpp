@@ -1,4 +1,4 @@
-// ±àÒë£ºg++ -std=c++11 tjc_serial.cpp -o tjc_serial
+// ç¼–è¯‘ï¼šg++ -std=c++11 tjc_serial.cpp -o tjc_serial
 #include <fcntl.h>
 #include <termios.h>
 #include <unistd.h>
@@ -12,35 +12,35 @@ public:
     int openPort(const char* dev, speed_t baud = B9600) {
         fd_ = ::open(dev, O_RDWR | O_NOCTTY | O_NDELAY);
         if (fd_ < 0) { perror("open"); return -1; }
-        fcntl(fd_, F_SETFL, 0);            // ¸ÄÎªÓÉ VTIME ¿ØÖÆ³¬Ê±
+        fcntl(fd_, F_SETFL, 0);            // æ”¹ä¸ºç”± VTIME æ§åˆ¶è¶…æ—¶
 
         struct termios tio;
         if (tcgetattr(fd_, &tio) != 0) { perror("tcgetattr"); return -1; }
 
-        cfmakeraw(&tio);                   // raw Ä£Ê½£¬¹Ø±Õ»ØÏÔ/ĞĞ»º³å
-        tio.c_cflag |= (CLOCAL | CREAD);   // ºöÂÔµ÷ÖÆ½âµ÷Æ÷Ïß£¬ÔÊĞí½ÓÊÕ
+        cfmakeraw(&tio);                   // raw æ¨¡å¼ï¼Œå…³é—­å›æ˜¾/è¡Œç¼“å†²
+        tio.c_cflag |= (CLOCAL | CREAD);   // å¿½ç•¥è°ƒåˆ¶è§£è°ƒå™¨çº¿ï¼Œå…è®¸æ¥æ”¶
         tio.c_cflag &= ~
 
 CSIZE;
-        tio.c_cflag |= CS8;                // 8 Î»Êı¾İÎ»
-        tio.c_cflag &= ~PARENB;            // ÎŞĞ£Ñé
-        tio.c_cflag &= ~CSTOPB;            // 1 Î»Í£Ö¹Î»
-        tio.c_cflag &= ~CRTSCTS;           // ¹ØÓ²¼şÁ÷¿Ø
-        tio.c_cflag &= ~HUPCL;             // ¹Ø±ÕÊ±²»¶¯ DTR
-        tio.c_iflag &= ~(IXON | IXOFF | IXANY); // ¹ØÈí¼şÁ÷¿Ø
+        tio.c_cflag |= CS8;                // 8 ä½æ•°æ®ä½
+        tio.c_cflag &= ~PARENB;            // æ— æ ¡éªŒ
+        tio.c_cflag &= ~CSTOPB;            // 1 ä½åœæ­¢ä½
+        tio.c_cflag &= ~CRTSCTS;           // å…³ç¡¬ä»¶æµæ§
+        tio.c_cflag &= ~HUPCL;             // å…³é—­æ—¶ä¸åŠ¨ DTR
+        tio.c_iflag &= ~(IXON | IXOFF | IXANY); // å…³è½¯ä»¶æµæ§
 
         cfsetispeed(&tio, baud);
         cfsetospeed(&tio, baud);
 
-        tio.c_cc[VMIN]  = 0;               // ¶Á³¬Ê±Ä£Ê½
-        tio.c_cc[VTIME] = 10;              // 1 Ãë
+        tio.c_cc[VMIN]  = 0;               // è¯»è¶…æ—¶æ¨¡å¼
+        tio.c_cc[VTIME] = 10;              // 1 ç§’
 
         tcflush(fd_, TCIOFLUSH);
         if (tcsetattr(fd_, TCSANOW, &tio) != 0) { perror("tcsetattr"); return -1; }
         return 0;
     }
 
-    // ·¢ËÍÖ¸Áî£¬×Ô¶¯²¹ FF FF FF£¬Ä¬ÈÏ¼ä¸ô 100ms
+    // å‘é€æŒ‡ä»¤ï¼Œè‡ªåŠ¨è¡¥ FF FF FFï¼Œé»˜è®¤é—´éš” 100ms
     int writeCmd(const std::string& cmd, int gap_ms = 100) {
         if (fd_ < 0) return -1;
         std::vector<unsigned char> buf(cmd.begin(), cmd.end());
@@ -51,7 +51,7 @@ CSIZE;
         return (n == (ssize_t)buf.size()) ? 0 : -1;
     }
 
-    // ¼òµ¥¶ÁÈ¡Ò»´Î·µ»Ø£¨Éú²ú»·¾³Çë×ö°´Ö¡Æ´½Ó£©
+    // ç®€å•è¯»å–ä¸€æ¬¡è¿”å›ï¼ˆç”Ÿäº§ç¯å¢ƒè¯·åšæŒ‰å¸§æ‹¼æ¥ï¼‰
     std::string readBack() {
         if (fd_ < 0) return std::string();
         char tmp[256];

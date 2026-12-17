@@ -10,14 +10,14 @@
 #include <QSqlError>
 #include <QString>
 
-//Í¼Æ¬¸¨ÖúÀàÉùÃ÷
+//å›¾ç‰‡è¾…åŠ©ç±»å£°æ˜
 class ImageDisplayHelper
 {
 public:
     static QPixmap loadAndScaleImage(const QString& filePath, int targetW, int targetH);
 };
 
-//Êı¾İ¿â¹¤¾ßÀàÉùÃ÷
+//æ•°æ®åº“å·¥å…·ç±»å£°æ˜
 class SqliteDbHelper
 {
 public:
@@ -29,7 +29,7 @@ private:
     QSqlDatabase db;
 };
 
-//Ö÷´°¿ÚÀàÉùÃ÷
+//ä¸»çª—å£ç±»å£°æ˜
 class DefectMainWindow : public QWidget
 {
     Q_OBJECT

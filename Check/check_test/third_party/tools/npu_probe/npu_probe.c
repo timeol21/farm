@@ -13,8 +13,11 @@
 
     编译（在板端）：
       gcc -O2 -o npu_probe npu_probe.c \
-          -I third_party/rknn_zoo_base/3rdparty/rknpu2/include \
+          -I third_party/rknn_model_zoo/3rdparty/rknpu2/include \
           -L <demo>/lib -lrknnrt -Wl,-rpath,<demo>/lib
+
+      其中 <demo> = third_party/rknn_model_zoo/install/rk356x_linux_aarch64/rknn_yolov5_demo
+      注意该目录下必须同时存在 librknnrt.so 与 librga.so，缺后者会在图像链路崩内核。
 
     风险控制：
       - 每一步都打印并 flush，崩溃前能看到走到哪一步

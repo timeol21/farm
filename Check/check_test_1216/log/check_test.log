@@ -1,0 +1,1114 @@
+2026-12-16 17:56:44.952 [INFO ] [device_spec_builder.cpp:228] 设备配置解析完成 7 条: /home/ztl/program/Check/check_test_1216/config/devices.json
+2026-12-16 17:56:44.952 [INFO ] [config_manager.cpp:53] 配置加载完成: system / devices / protocols / ai（设备 7 台）
+2026-12-16 17:56:44.953 [INFO ] [app.cpp:225] ============================================================
+2026-12-16 17:56:44.953 [INFO ] [app.cpp:226]   工件缺陷检测盒  启动
+2026-12-16 17:56:44.953 [INFO ] [app.cpp:227]   盒子编号: BOX-A-01
+2026-12-16 17:56:44.953 [INFO ] [app.cpp:228]   项目根目录: /home/ztl/program/Check/check_test_1216
+2026-12-16 17:56:44.953 [INFO ] [app.cpp:229]   配置目录: /home/ztl/program/Check/check_test_1216/config
+2026-12-16 17:56:44.953 [INFO ] [app.cpp:230]   日志目录: /home/ztl/program/Check/check_test_1216/log
+2026-12-16 17:56:44.953 [INFO ] [app.cpp:231]   资源状态: 进程内存=1MB 系统内存=12% 磁盘剩余=12183MB(阈值2048MB) CPU温度=38℃
+2026-12-16 17:56:44.953 [INFO ] [app.cpp:232] ============================================================
+2026-12-16 17:56:44.953 [INFO ] [guard.cpp:531] 保护机制已启动：检查周期 5000ms，暂停标记 /home/ztl/program/Check/check_test_1216/third_party/runtime/PAUSED
+2026-12-16 17:56:44.953 [INFO ] [business_layer.cpp:175] 业务层就绪：大厅 / 安全 / 设备 / 指令 / AI / 单次拍照识别
+2026-12-16 17:56:44.955 [INFO ] [ai_service.cpp:597] [AI] 默认模型来自策略文件：/home/ztl/program/Check/check_test_1216/models/yolov8_check_fp_1216.rknn
+2026-12-16 17:56:44.955 [INFO ] [ai_service.cpp:646] [AI] 推理通道就绪：/home/ztl/program/Check/check_test_1216/third_party/rknn_model_zoo_v8/install/rk356x_linux_aarch64/rknn_yolov8_demo/rknn_yolov8_demo（模型 /home/ztl/program/Check/check_test_1216/models/yolov8_check_fp_1216.rknn）
+2026-12-16 17:56:44.956 [INFO ] [business_layer.cpp:357] [批量] photo/raw 下共 90 张图片，3 个 worker 并行识别（推理核 CPU 1,2,3，主线程留 CPU0）
+2026-12-16 17:56:44.958 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=back 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w1.json
+2026-12-16 17:56:44.958 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=back 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w2.json
+2026-12-16 17:56:44.958 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=back 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w0.json
+2026-12-16 17:56:56.430 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/back/IMG_20261215_111756.txt
+2026-12-16 17:56:56.430 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：2 个目标 最高=jiaohuanhou(0.99) 用时=11339ms
+2026-12-16 17:56:56.431 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/back/IMG_20261215_111756.png
+2026-12-16 17:56:56.431 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/back/IMG_20261215_111756.png
+2026-12-16 17:56:56.431 [INFO ] [business_layer.cpp:403] [批量][w1] 2/90 IMG_20261215_111756.jpg → 成功 2 个目标 最高=jiaohuanhou(0.99) 用时=11474ms
+2026-12-16 17:56:56.441 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=back 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w1.json
+2026-12-16 17:56:56.926 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/back/IMG_20261215_111755.txt
+2026-12-16 17:56:56.926 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：2 个目标 最高=jiaohuanhou(0.99) 用时=11804ms
+2026-12-16 17:56:56.926 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/back/IMG_20261215_111755.png
+2026-12-16 17:56:56.926 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/back/IMG_20261215_111755.png
+2026-12-16 17:56:56.926 [INFO ] [business_layer.cpp:403] [批量][w2] 1/90 IMG_20261215_111755.jpg → 成功 2 个目标 最高=jiaohuanhou(0.99) 用时=11969ms
+2026-12-16 17:56:56.935 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=back 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w2.json
+2026-12-16 17:56:58.176 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/back/IMG_20261215_111758.txt
+2026-12-16 17:56:58.176 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：2 个目标 最高=jiaohuanhou(0.99) 用时=13063ms
+2026-12-16 17:56:58.176 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/back/IMG_20261215_111758.png
+2026-12-16 17:56:58.176 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/back/IMG_20261215_111758.png
+2026-12-16 17:56:58.176 [INFO ] [business_layer.cpp:403] [批量][w0] 3/90 IMG_20261215_111758.jpg → 成功 2 个目标 最高=jiaohuanhou(0.99) 用时=13219ms
+2026-12-16 17:56:58.186 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=back 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w0.json
+2026-12-16 17:57:08.256 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/back/IMG_20261215_111800.txt
+2026-12-16 17:57:08.256 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：2 个目标 最高=jiaohuanhou(0.98) 用时=11638ms
+2026-12-16 17:57:08.256 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/back/IMG_20261215_111800.png
+2026-12-16 17:57:08.256 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/back/IMG_20261215_111800.png
+2026-12-16 17:57:08.257 [INFO ] [business_layer.cpp:403] [批量][w1] 4/90 IMG_20261215_111800.jpg → 成功 2 个目标 最高=jiaohuanhou(0.98) 用时=11825ms
+2026-12-16 17:57:08.267 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=back 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w1.json
+2026-12-16 17:57:09.947 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/back/IMG_20261215_220209.txt
+2026-12-16 17:57:09.947 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：2 个目标 最高=jiaohuanhou(0.99) 用时=12856ms
+2026-12-16 17:57:09.947 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/back/IMG_20261215_220209.png
+2026-12-16 17:57:09.947 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/back/IMG_20261215_220209.png
+2026-12-16 17:57:09.947 [INFO ] [business_layer.cpp:403] [批量][w2] 5/90 IMG_20261215_220209.jpg → 成功 2 个目标 最高=jiaohuanhou(0.99) 用时=13021ms
+2026-12-16 17:57:09.959 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=back 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w2.json
+2026-12-16 17:57:12.045 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/back/IMG_20261215_220210.txt
+2026-12-16 17:57:12.050 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：2 个目标 最高=jiaohuanhou(0.99) 用时=13551ms
+2026-12-16 17:57:12.051 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/back/IMG_20261215_220210.png
+2026-12-16 17:57:12.051 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/back/IMG_20261215_220210.png
+2026-12-16 17:57:12.051 [INFO ] [business_layer.cpp:403] [批量][w0] 6/90 IMG_20261215_220210.jpg → 成功 2 个目标 最高=jiaohuanhou(0.99) 用时=13874ms
+2026-12-16 17:57:12.074 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=back 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w0.json
+2026-12-16 17:57:22.415 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/back/IMG_20261215_220212.txt
+2026-12-16 17:57:22.415 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：2 个目标 最高=jiaohuanhou(0.98) 用时=13947ms
+2026-12-16 17:57:22.415 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/back/IMG_20261215_220212.png
+2026-12-16 17:57:22.415 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/back/IMG_20261215_220212.png
+2026-12-16 17:57:22.415 [INFO ] [business_layer.cpp:403] [批量][w1] 7/90 IMG_20261215_220212.jpg → 成功 2 个目标 最高=jiaohuanhou(0.98) 用时=14158ms
+2026-12-16 17:57:22.436 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=back 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w1.json
+2026-12-16 17:57:23.472 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/back/IMG_20261215_220216.txt
+2026-12-16 17:57:23.472 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：2 个目标 最高=jiaohuanhou(0.99) 用时=13282ms
+2026-12-16 17:57:23.472 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/back/IMG_20261215_220216.png
+2026-12-16 17:57:23.472 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/back/IMG_20261215_220216.png
+2026-12-16 17:57:23.472 [INFO ] [business_layer.cpp:403] [批量][w2] 8/90 IMG_20261215_220216.jpg → 成功 2 个目标 最高=jiaohuanhou(0.99) 用时=13524ms
+2026-12-16 17:57:23.482 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=back 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w2.json
+2026-12-16 17:57:26.393 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/back/IMG_20261215_220217.txt
+2026-12-16 17:57:26.393 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：2 个目标 最高=jiaohuanhou(0.99) 用时=13955ms
+2026-12-16 17:57:26.393 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/back/IMG_20261215_220217.png
+2026-12-16 17:57:26.393 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/back/IMG_20261215_220217.png
+2026-12-16 17:57:26.393 [INFO ] [business_layer.cpp:403] [批量][w0] 9/90 IMG_20261215_220217.jpg → 成功 2 个目标 最高=jiaohuanhou(0.99) 用时=14342ms
+2026-12-16 17:57:26.421 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=left 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w0.json
+2026-12-16 17:57:34.816 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/back/IMG_20261215_220219.txt
+2026-12-16 17:57:34.816 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：2 个目标 最高=jiaohuanhou(0.98) 用时=12236ms
+2026-12-16 17:57:34.816 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/back/IMG_20261215_220219.png
+2026-12-16 17:57:34.816 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/back/IMG_20261215_220219.png
+2026-12-16 17:57:34.816 [INFO ] [business_layer.cpp:403] [批量][w1] 10/90 IMG_20261215_220219.jpg → 成功 2 个目标 最高=jiaohuanhou(0.98) 用时=12401ms
+2026-12-16 17:57:34.828 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=left 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w1.json
+2026-12-16 17:57:37.830 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/back/IMG_20261215_220220.txt
+2026-12-16 17:57:37.831 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：2 个目标 最高=jiaohuanhou(0.99) 用时=14198ms
+2026-12-16 17:57:37.831 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/back/IMG_20261215_220220.png
+2026-12-16 17:57:37.831 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/back/IMG_20261215_220220.png
+2026-12-16 17:57:37.831 [INFO ] [business_layer.cpp:403] [批量][w2] 11/90 IMG_20261215_220220.jpg → 成功 2 个目标 最高=jiaohuanhou(0.99) 用时=14358ms
+2026-12-16 17:57:37.842 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=left 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w2.json
+2026-12-16 17:57:39.739 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/left/IMG_20261215_222754.txt
+2026-12-16 17:57:39.739 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：6 个目标 最高=luomao(0.99) 用时=13178ms
+2026-12-16 17:57:39.739 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/left/IMG_20261215_222754.png
+2026-12-16 17:57:39.739 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/left/IMG_20261215_222754.png
+2026-12-16 17:57:39.739 [INFO ] [business_layer.cpp:403] [批量][w0] 12/90 IMG_20261215_222754.jpg → 成功 6 个目标 最高=luomao(0.99) 用时=13346ms
+2026-12-16 17:57:39.750 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=left 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w0.json
+2026-12-16 17:57:48.281 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/left/IMG_20261215_222756.txt
+2026-12-16 17:57:48.281 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：6 个目标 最高=nojiaohuance(0.98) 用时=13288ms
+2026-12-16 17:57:48.281 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/left/IMG_20261215_222756.png
+2026-12-16 17:57:48.281 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/left/IMG_20261215_222756.png
+2026-12-16 17:57:48.282 [INFO ] [business_layer.cpp:403] [批量][w1] 13/90 IMG_20261215_222756.jpg → 成功 6 个目标 最高=nojiaohuance(0.98) 用时=13465ms
+2026-12-16 17:57:48.293 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=left 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w1.json
+2026-12-16 17:57:52.205 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/left/IMG_20261215_222800.txt
+2026-12-16 17:57:52.205 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：6 个目标 最高=nojiaozuoshang(0.98) 用时=14206ms
+2026-12-16 17:57:52.205 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/left/IMG_20261215_222800.png
+2026-12-16 17:57:52.205 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/left/IMG_20261215_222800.png
+2026-12-16 17:57:52.205 [INFO ] [business_layer.cpp:403] [批量][w2] 14/90 IMG_20261215_222800.jpg → 成功 6 个目标 最高=nojiaozuoshang(0.98) 用时=14374ms
+2026-12-16 17:57:52.217 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=left 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w2.json
+2026-12-16 17:57:54.593 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/left/IMG_20261215_222801.txt
+2026-12-16 17:57:54.594 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：6 个目标 最高=nojiaohuance(0.99) 用时=14687ms
+2026-12-16 17:57:54.594 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/left/IMG_20261215_222801.png
+2026-12-16 17:57:54.594 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/left/IMG_20261215_222801.png
+2026-12-16 17:57:54.594 [INFO ] [business_layer.cpp:403] [批量][w0] 15/90 IMG_20261215_222801.jpg → 成功 6 个目标 最高=nojiaohuance(0.99) 用时=14854ms
+2026-12-16 17:57:54.607 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=left 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w0.json
+2026-12-16 17:58:02.442 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/left/IMG_20261215_222802.txt
+2026-12-16 17:58:02.442 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：6 个目标 最高=luomao(0.98) 用时=13965ms
+2026-12-16 17:58:02.442 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/left/IMG_20261215_222802.png
+2026-12-16 17:58:02.442 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/left/IMG_20261215_222802.png
+2026-12-16 17:58:02.443 [INFO ] [business_layer.cpp:403] [批量][w1] 16/90 IMG_20261215_222802.jpg → 成功 6 个目标 最高=luomao(0.98) 用时=14160ms
+2026-12-16 17:58:02.456 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=left_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w1.json
+2026-12-16 17:58:06.028 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/left/IMG_20261215_222803.txt
+2026-12-16 17:58:06.028 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：6 个目标 最高=nojiaohuance(0.99) 用时=13666ms
+2026-12-16 17:58:06.028 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/left/IMG_20261215_222803.png
+2026-12-16 17:58:06.029 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/left/IMG_20261215_222803.png
+2026-12-16 17:58:06.029 [INFO ] [business_layer.cpp:403] [批量][w2] 17/90 IMG_20261215_222803.jpg → 成功 6 个目标 最高=nojiaohuance(0.99) 用时=13823ms
+2026-12-16 17:58:06.040 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=left_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w2.json
+2026-12-16 17:58:08.918 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/left/IMG_20261215_222804.txt
+2026-12-16 17:58:08.918 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：6 个目标 最高=luomao(0.99) 用时=14152ms
+2026-12-16 17:58:08.918 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/left/IMG_20261215_222804.png
+2026-12-16 17:58:08.918 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/left/IMG_20261215_222804.png
+2026-12-16 17:58:08.918 [INFO ] [business_layer.cpp:403] [批量][w0] 18/90 IMG_20261215_222804.jpg → 成功 6 个目标 最高=luomao(0.99) 用时=14323ms
+2026-12-16 17:58:08.930 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=left_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w0.json
+2026-12-16 17:58:16.306 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/left_front/IMG_20261215_111055.txt
+2026-12-16 17:58:16.307 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：2 个目标 最高=luowen(0.97) 用时=13697ms
+2026-12-16 17:58:16.307 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/left_front/IMG_20261215_111055.png
+2026-12-16 17:58:16.307 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/left_front/IMG_20261215_111055.png
+2026-12-16 17:58:16.307 [INFO ] [business_layer.cpp:403] [批量][w1] 19/90 IMG_20261215_111055.jpg → 成功 2 个目标 最高=luowen(0.97) 用时=13864ms
+2026-12-16 17:58:16.319 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=left_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w1.json
+2026-12-16 17:58:20.215 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/left_front/IMG_20261215_111102.txt
+2026-12-16 17:58:20.215 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：2 个目标 最高=luowen(0.95) 用时=14020ms
+2026-12-16 17:58:20.215 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/left_front/IMG_20261215_111102.png
+2026-12-16 17:58:20.215 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/left_front/IMG_20261215_111102.png
+2026-12-16 17:58:20.215 [INFO ] [business_layer.cpp:403] [批量][w2] 20/90 IMG_20261215_111102.jpg → 成功 2 个目标 最高=luowen(0.95) 用时=14186ms
+2026-12-16 17:58:20.226 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=left_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w2.json
+2026-12-16 17:58:23.274 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/left_front/IMG_20261215_111104.txt
+2026-12-16 17:58:23.274 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：2 个目标 最高=luowen(0.96) 用时=14139ms
+2026-12-16 17:58:23.274 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/left_front/IMG_20261215_111104.png
+2026-12-16 17:58:23.274 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/left_front/IMG_20261215_111104.png
+2026-12-16 17:58:23.274 [INFO ] [business_layer.cpp:403] [批量][w0] 21/90 IMG_20261215_111104.jpg → 成功 2 个目标 最高=luowen(0.96) 用时=14355ms
+2026-12-16 17:58:23.284 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=left_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w0.json
+2026-12-16 17:58:30.311 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/left_front/IMG_20261215_111105.txt
+2026-12-16 17:58:30.311 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：2 个目标 最高=luowen(0.97) 用时=13808ms
+2026-12-16 17:58:30.311 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/left_front/IMG_20261215_111105.png
+2026-12-16 17:58:30.312 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/left_front/IMG_20261215_111105.png
+2026-12-16 17:58:30.312 [INFO ] [business_layer.cpp:403] [批量][w1] 22/90 IMG_20261215_111105.jpg → 成功 2 个目标 最高=luowen(0.97) 用时=14004ms
+2026-12-16 17:58:30.322 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=left_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w1.json
+2026-12-16 17:58:34.490 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/left_front/IMG_20261215_111107.txt
+2026-12-16 17:58:34.490 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：2 个目标 最高=luowen(0.96) 用时=14102ms
+2026-12-16 17:58:34.490 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/left_front/IMG_20261215_111107.png
+2026-12-16 17:58:34.490 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/left_front/IMG_20261215_111107.png
+2026-12-16 17:58:34.490 [INFO ] [business_layer.cpp:403] [批量][w2] 23/90 IMG_20261215_111107.jpg → 成功 2 个目标 最高=luowen(0.96) 用时=14275ms
+2026-12-16 17:58:34.501 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=left_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w2.json
+2026-12-16 17:58:37.392 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/left_front/IMG_20261215_111108.txt
+2026-12-16 17:58:37.393 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：2 个目标 最高=luowen(0.96) 用时=13941ms
+2026-12-16 17:58:37.393 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/left_front/IMG_20261215_111108.png
+2026-12-16 17:58:37.393 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/left_front/IMG_20261215_111108.png
+2026-12-16 17:58:37.393 [INFO ] [business_layer.cpp:403] [批量][w0] 24/90 IMG_20261215_111108.jpg → 成功 2 个目标 最高=luowen(0.96) 用时=14118ms
+2026-12-16 17:58:37.406 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=left_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w0.json
+2026-12-16 17:58:44.326 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/left_front/IMG_20261215_111110.txt
+2026-12-16 17:58:44.326 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：2 个目标 最高=luowen(0.98) 用时=13818ms
+2026-12-16 17:58:44.326 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/left_front/IMG_20261215_111110.png
+2026-12-16 17:58:44.326 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/left_front/IMG_20261215_111110.png
+2026-12-16 17:58:44.326 [INFO ] [business_layer.cpp:403] [批量][w1] 25/90 IMG_20261215_111110.jpg → 成功 2 个目标 最高=luowen(0.98) 用时=14014ms
+2026-12-16 17:58:44.338 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=right 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w1.json
+2026-12-16 17:58:48.749 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/left_front/IMG_20261215_111111.txt
+2026-12-16 17:58:48.750 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：2 个目标 最高=luowen(0.97) 用时=14095ms
+2026-12-16 17:58:48.750 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/left_front/IMG_20261215_111111.png
+2026-12-16 17:58:48.750 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/left_front/IMG_20261215_111111.png
+2026-12-16 17:58:48.750 [INFO ] [business_layer.cpp:403] [批量][w2] 26/90 IMG_20261215_111111.jpg → 成功 2 个目标 最高=luowen(0.97) 用时=14259ms
+2026-12-16 17:58:48.761 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=right 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w2.json
+2026-12-16 17:58:51.920 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/left_front/IMG_20261215_111113.txt
+2026-12-16 17:58:51.920 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：2 个目标 最高=luowen(0.97) 用时=14347ms
+2026-12-16 17:58:51.920 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/left_front/IMG_20261215_111113.png
+2026-12-16 17:58:51.920 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/left_front/IMG_20261215_111113.png
+2026-12-16 17:58:51.920 [INFO ] [business_layer.cpp:403] [批量][w0] 27/90 IMG_20261215_111113.jpg → 成功 2 个目标 最高=luowen(0.97) 用时=14527ms
+2026-12-16 17:58:51.933 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=right 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w0.json
+2026-12-16 17:59:00.325 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right/IMG_20261215_220553.txt
+2026-12-16 17:59:00.326 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：7 个目标 最高=jiaohuance(0.99) 用时=15824ms
+2026-12-16 17:59:00.326 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right/IMG_20261215_220553.png
+2026-12-16 17:59:00.326 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right/IMG_20261215_220553.png
+2026-12-16 17:59:00.326 [INFO ] [business_layer.cpp:403] [批量][w1] 28/90 IMG_20261215_220553.jpg → 成功 7 个目标 最高=jiaohuance(0.99) 用时=15999ms
+2026-12-16 17:59:00.338 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w1.json
+2026-12-16 17:59:01.013 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right/IMG_20261215_220555.txt
+2026-12-16 17:59:01.013 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：7 个目标 最高=jiaohuance(0.99) 用时=12125ms
+2026-12-16 17:59:01.013 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right/IMG_20261215_220555.png
+2026-12-16 17:59:01.013 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right/IMG_20261215_220555.png
+2026-12-16 17:59:01.014 [INFO ] [business_layer.cpp:403] [批量][w2] 29/90 IMG_20261215_220555.jpg → 成功 7 个目标 最高=jiaohuance(0.99) 用时=12263ms
+2026-12-16 17:59:01.023 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w2.json
+2026-12-16 17:59:07.631 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right/IMG_20261215_220556.txt
+2026-12-16 17:59:07.631 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：7 个目标 最高=jiaohuance(0.99) 用时=15532ms
+2026-12-16 17:59:07.631 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right/IMG_20261215_220556.png
+2026-12-16 17:59:07.631 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right/IMG_20261215_220556.png
+2026-12-16 17:59:07.632 [INFO ] [business_layer.cpp:403] [批量][w0] 30/90 IMG_20261215_220556.jpg → 成功 7 个目标 最高=jiaohuance(0.99) 用时=15711ms
+2026-12-16 17:59:07.644 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w0.json
+2026-12-16 17:59:12.698 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_105813.txt
+2026-12-16 17:59:12.699 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：3 个目标 最高=luowen(0.95) 用时=12227ms
+2026-12-16 17:59:12.699 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_105813.png
+2026-12-16 17:59:12.699 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_105813.png
+2026-12-16 17:59:12.699 [INFO ] [business_layer.cpp:403] [批量][w1] 31/90 IMG_20261215_105813.jpg → 成功 3 个目标 最高=luowen(0.95) 用时=12372ms
+2026-12-16 17:59:12.709 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w1.json
+2026-12-16 17:59:13.631 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_105821.txt
+2026-12-16 17:59:13.631 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：3 个目标 最高=luowen(0.96) 用时=12463ms
+2026-12-16 17:59:13.631 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_105821.png
+2026-12-16 17:59:13.631 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_105821.png
+2026-12-16 17:59:13.631 [INFO ] [business_layer.cpp:403] [批量][w2] 32/90 IMG_20261215_105821.jpg → 成功 3 个目标 最高=luowen(0.96) 用时=12617ms
+2026-12-16 17:59:13.641 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w2.json
+2026-12-16 17:59:20.766 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_105828.txt
+2026-12-16 17:59:20.766 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：3 个目标 最高=luowen(0.96) 用时=12976ms
+2026-12-16 17:59:20.766 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_105828.png
+2026-12-16 17:59:20.766 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_105828.png
+2026-12-16 17:59:20.766 [INFO ] [business_layer.cpp:403] [批量][w0] 33/90 IMG_20261215_105828.jpg → 成功 3 个目标 最高=luowen(0.96) 用时=13134ms
+2026-12-16 17:59:20.776 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w0.json
+2026-12-16 17:59:25.473 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_105840.txt
+2026-12-16 17:59:25.473 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：3 个目标 最高=luowen(0.97) 用时=11699ms
+2026-12-16 17:59:25.473 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_105840.png
+2026-12-16 17:59:25.473 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_105840.png
+2026-12-16 17:59:25.473 [INFO ] [business_layer.cpp:403] [批量][w2] 35/90 IMG_20261215_105840.jpg → 成功 3 个目标 最高=luowen(0.97) 用时=11841ms
+2026-12-16 17:59:25.484 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w2.json
+2026-12-16 17:59:25.537 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_105836.txt
+2026-12-16 17:59:25.537 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：3 个目标 最高=luowen(0.98) 用时=12687ms
+2026-12-16 17:59:25.537 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_105836.png
+2026-12-16 17:59:25.537 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_105836.png
+2026-12-16 17:59:25.537 [INFO ] [business_layer.cpp:403] [批量][w1] 34/90 IMG_20261215_105836.jpg → 成功 3 个目标 最高=luowen(0.98) 用时=12838ms
+2026-12-16 17:59:25.544 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w1.json
+2026-12-16 17:59:33.174 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_105842.txt
+2026-12-16 17:59:33.174 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：3 个目标 最高=luowen(0.97) 用时=12263ms
+2026-12-16 17:59:33.174 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_105842.png
+2026-12-16 17:59:33.174 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_105842.png
+2026-12-16 17:59:33.175 [INFO ] [business_layer.cpp:403] [批量][w0] 36/90 IMG_20261215_105842.jpg → 成功 3 个目标 最高=luowen(0.97) 用时=12408ms
+2026-12-16 17:59:33.184 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w0.json
+2026-12-16 17:59:39.323 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_110319.txt
+2026-12-16 17:59:39.323 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：3 个目标 最高=luowen(0.94) 用时=13624ms
+2026-12-16 17:59:39.324 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_110319.png
+2026-12-16 17:59:39.324 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_110319.png
+2026-12-16 17:59:39.324 [INFO ] [business_layer.cpp:403] [批量][w1] 38/90 IMG_20261215_110319.jpg → 成功 3 个目标 最高=luowen(0.94) 用时=13786ms
+2026-12-16 17:59:39.334 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w1.json
+2026-12-16 17:59:39.471 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_110316.txt
+2026-12-16 17:59:39.471 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：3 个目标 最高=luowen(0.95) 用时=13756ms
+2026-12-16 17:59:39.471 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_110316.png
+2026-12-16 17:59:39.471 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_110316.png
+2026-12-16 17:59:39.471 [INFO ] [business_layer.cpp:403] [批量][w2] 37/90 IMG_20261215_110316.jpg → 成功 3 个目标 最高=luowen(0.95) 用时=13998ms
+2026-12-16 17:59:39.482 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w2.json
+2026-12-16 17:59:47.098 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_110325.txt
+2026-12-16 17:59:47.099 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：3 个目标 最高=luowen(0.96) 用时=13770ms
+2026-12-16 17:59:47.099 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_110325.png
+2026-12-16 17:59:47.099 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_110325.png
+2026-12-16 17:59:47.099 [INFO ] [business_layer.cpp:403] [批量][w0] 39/90 IMG_20261215_110325.jpg → 成功 3 个目标 最高=luowen(0.96) 用时=13924ms
+2026-12-16 17:59:47.111 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w0.json
+2026-12-16 17:59:52.629 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_110327.txt
+2026-12-16 17:59:52.629 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：3 个目标 最高=luowen(0.94) 用时=13149ms
+2026-12-16 17:59:52.629 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_110327.png
+2026-12-16 17:59:52.629 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_110327.png
+2026-12-16 17:59:52.629 [INFO ] [business_layer.cpp:403] [批量][w1] 40/90 IMG_20261215_110327.jpg → 成功 3 个目标 最高=luowen(0.94) 用时=13305ms
+2026-12-16 17:59:52.640 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w1.json
+2026-12-16 17:59:53.293 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_110329.txt
+2026-12-16 17:59:53.293 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：3 个目标 最高=luowen(0.95) 用时=13657ms
+2026-12-16 17:59:53.293 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_110329.png
+2026-12-16 17:59:53.293 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_110329.png
+2026-12-16 17:59:53.293 [INFO ] [business_layer.cpp:403] [批量][w2] 41/90 IMG_20261215_110329.jpg → 成功 3 个目标 最高=luowen(0.95) 用时=13821ms
+2026-12-16 17:59:53.303 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w2.json
+2026-12-16 18:00:00.411 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_110331.txt
+2026-12-16 18:00:00.412 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：3 个目标 最高=luowen(0.96) 用时=13157ms
+2026-12-16 18:00:00.412 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_110331.png
+2026-12-16 18:00:00.412 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_110331.png
+2026-12-16 18:00:00.412 [INFO ] [business_layer.cpp:403] [批量][w0] 42/90 IMG_20261215_110331.jpg → 成功 3 个目标 最高=luowen(0.96) 用时=13312ms
+2026-12-16 18:00:00.423 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w0.json
+2026-12-16 18:00:05.954 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_110333.txt
+2026-12-16 18:00:05.954 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：3 个目标 最高=luowen(0.95) 用时=13162ms
+2026-12-16 18:00:05.954 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_110333.png
+2026-12-16 18:00:05.954 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_110333.png
+2026-12-16 18:00:05.954 [INFO ] [business_layer.cpp:403] [批量][w1] 43/90 IMG_20261215_110333.jpg → 成功 3 个目标 最高=luowen(0.95) 用时=13325ms
+2026-12-16 18:00:05.965 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w1.json
+2026-12-16 18:00:06.818 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_110337.txt
+2026-12-16 18:00:06.818 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：3 个目标 最高=luowen(0.94) 用时=13365ms
+2026-12-16 18:00:06.818 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_110337.png
+2026-12-16 18:00:06.818 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_110337.png
+2026-12-16 18:00:06.818 [INFO ] [business_layer.cpp:403] [批量][w2] 44/90 IMG_20261215_110337.jpg → 成功 3 个目标 最高=luowen(0.94) 用时=13524ms
+2026-12-16 18:00:06.828 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w2.json
+2026-12-16 18:00:13.985 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_110341.txt
+2026-12-16 18:00:13.985 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：3 个目标 最高=luowen(0.95) 用时=13421ms
+2026-12-16 18:00:13.985 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_110341.png
+2026-12-16 18:00:13.985 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_110341.png
+2026-12-16 18:00:13.985 [INFO ] [business_layer.cpp:403] [批量][w0] 45/90 IMG_20261215_110341.jpg → 成功 3 个目标 最高=luowen(0.95) 用时=13573ms
+2026-12-16 18:00:13.996 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w0.json
+2026-12-16 18:00:19.273 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_110344.txt
+2026-12-16 18:00:19.273 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：3 个目标 最高=luowen(0.96) 用时=13157ms
+2026-12-16 18:00:19.273 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_110344.png
+2026-12-16 18:00:19.273 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_110344.png
+2026-12-16 18:00:19.273 [INFO ] [business_layer.cpp:403] [批量][w1] 46/90 IMG_20261215_110344.jpg → 成功 3 个目标 最高=luowen(0.96) 用时=13318ms
+2026-12-16 18:00:19.283 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w1.json
+2026-12-16 18:00:19.878 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_110347.txt
+2026-12-16 18:00:19.879 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：3 个目标 最高=luowen(0.97) 用时=12904ms
+2026-12-16 18:00:19.879 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_110347.png
+2026-12-16 18:00:19.879 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_110347.png
+2026-12-16 18:00:19.879 [INFO ] [business_layer.cpp:403] [批量][w2] 47/90 IMG_20261215_110347.jpg → 成功 3 个目标 最高=luowen(0.97) 用时=13061ms
+2026-12-16 18:00:19.890 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w2.json
+2026-12-16 18:00:27.658 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_110349.txt
+2026-12-16 18:00:27.658 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：3 个目标 最高=luowen(0.97) 用时=13514ms
+2026-12-16 18:00:27.658 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_110349.png
+2026-12-16 18:00:27.658 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_110349.png
+2026-12-16 18:00:27.658 [INFO ] [business_layer.cpp:403] [批量][w0] 48/90 IMG_20261215_110349.jpg → 成功 3 个目标 最高=luowen(0.97) 用时=13672ms
+2026-12-16 18:00:27.669 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w0.json
+2026-12-16 18:00:32.342 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_110352.txt
+2026-12-16 18:00:32.342 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：3 个目标 最高=luowen(0.95) 用时=12888ms
+2026-12-16 18:00:32.342 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_110352.png
+2026-12-16 18:00:32.343 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_110352.png
+2026-12-16 18:00:32.343 [INFO ] [business_layer.cpp:403] [批量][w1] 49/90 IMG_20261215_110352.jpg → 成功 3 个目标 最高=luowen(0.95) 用时=13069ms
+2026-12-16 18:00:32.353 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w1.json
+2026-12-16 18:00:33.745 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_110356.txt
+2026-12-16 18:00:33.745 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：3 个目标 最高=luowen(0.96) 用时=13708ms
+2026-12-16 18:00:33.745 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_110356.png
+2026-12-16 18:00:33.745 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_110356.png
+2026-12-16 18:00:33.745 [INFO ] [business_layer.cpp:403] [批量][w2] 50/90 IMG_20261215_110356.jpg → 成功 3 个目标 最高=luowen(0.96) 用时=13865ms
+2026-12-16 18:00:33.757 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w2.json
+2026-12-16 18:00:40.229 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top/IMG_20261215_111654.txt
+2026-12-16 18:00:40.230 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=jiaohuan(0.99) 用时=12422ms
+2026-12-16 18:00:40.230 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top/IMG_20261215_111654.png
+2026-12-16 18:00:40.230 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top/IMG_20261215_111654.png
+2026-12-16 18:00:40.230 [INFO ] [business_layer.cpp:403] [批量][w0] 51/90 IMG_20261215_111654.jpg → 成功 4 个目标 最高=jiaohuan(0.99) 用时=12571ms
+2026-12-16 18:00:40.241 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w0.json
+2026-12-16 18:00:45.432 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top/IMG_20261215_111700.txt
+2026-12-16 18:00:45.432 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=jiaohuan(0.99) 用时=12941ms
+2026-12-16 18:00:45.432 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top/IMG_20261215_111700.png
+2026-12-16 18:00:45.432 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top/IMG_20261215_111700.png
+2026-12-16 18:00:45.433 [INFO ] [business_layer.cpp:403] [批量][w1] 52/90 IMG_20261215_111700.jpg → 成功 4 个目标 最高=jiaohuan(0.99) 用时=13089ms
+2026-12-16 18:00:45.443 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w1.json
+2026-12-16 18:00:46.971 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top/IMG_20261215_111722.txt
+2026-12-16 18:00:46.971 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=jiaohuan(0.98) 用时=13058ms
+2026-12-16 18:00:46.971 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top/IMG_20261215_111722.png
+2026-12-16 18:00:46.971 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top/IMG_20261215_111722.png
+2026-12-16 18:00:46.971 [INFO ] [business_layer.cpp:403] [批量][w2] 53/90 IMG_20261215_111722.jpg → 成功 4 个目标 最高=jiaohuan(0.98) 用时=13226ms
+2026-12-16 18:00:46.981 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w2.json
+2026-12-16 18:00:53.276 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top/IMG_20261215_111725.txt
+2026-12-16 18:00:53.277 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=jiaohuan(1.00) 用时=12880ms
+2026-12-16 18:00:53.278 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top/IMG_20261215_111725.png
+2026-12-16 18:00:53.278 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top/IMG_20261215_111725.png
+2026-12-16 18:00:53.278 [INFO ] [business_layer.cpp:403] [批量][w0] 54/90 IMG_20261215_111725.jpg → 成功 4 个目标 最高=jiaohuan(1.00) 用时=13048ms
+2026-12-16 18:00:53.291 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w0.json
+2026-12-16 18:00:58.817 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top/IMG_20261215_111727.txt
+2026-12-16 18:00:58.817 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=jiaohuan(1.00) 用时=13194ms
+2026-12-16 18:00:58.817 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top/IMG_20261215_111727.png
+2026-12-16 18:00:58.817 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top/IMG_20261215_111727.png
+2026-12-16 18:00:58.817 [INFO ] [business_layer.cpp:403] [批量][w1] 55/90 IMG_20261215_111727.jpg → 成功 4 个目标 最高=jiaohuan(1.00) 用时=13384ms
+2026-12-16 18:00:58.827 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w1.json
+2026-12-16 18:00:59.397 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top/IMG_20261215_111729.txt
+2026-12-16 18:00:59.397 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=jiaohuan(0.99) 用时=12261ms
+2026-12-16 18:00:59.397 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top/IMG_20261215_111729.png
+2026-12-16 18:00:59.397 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top/IMG_20261215_111729.png
+2026-12-16 18:00:59.397 [INFO ] [business_layer.cpp:403] [批量][w2] 56/90 IMG_20261215_111729.jpg → 成功 4 个目标 最高=jiaohuan(0.99) 用时=12425ms
+2026-12-16 18:00:59.405 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w2.json
+2026-12-16 18:01:05.161 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top/IMG_20261215_111735.txt
+2026-12-16 18:01:05.161 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=jiaohuan(0.98) 用时=11724ms
+2026-12-16 18:01:05.161 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top/IMG_20261215_111735.png
+2026-12-16 18:01:05.161 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top/IMG_20261215_111735.png
+2026-12-16 18:01:05.161 [INFO ] [business_layer.cpp:403] [批量][w0] 57/90 IMG_20261215_111735.jpg → 成功 4 个目标 最高=jiaohuan(0.98) 用时=11883ms
+2026-12-16 18:01:05.173 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w0.json
+2026-12-16 18:01:11.794 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_front/IMG_20261215_105022.txt
+2026-12-16 18:01:11.794 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=luowen(0.98) 用时=12803ms
+2026-12-16 18:01:11.794 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_front/IMG_20261215_105022.png
+2026-12-16 18:01:11.794 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_front/IMG_20261215_105022.png
+2026-12-16 18:01:11.794 [INFO ] [business_layer.cpp:403] [批量][w1] 58/90 IMG_20261215_105022.jpg → 成功 4 个目标 最高=luowen(0.98) 用时=12977ms
+2026-12-16 18:01:11.807 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w1.json
+2026-12-16 18:01:13.294 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_front/IMG_20261215_105040.txt
+2026-12-16 18:01:13.294 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=luowen(0.97) 用时=13738ms
+2026-12-16 18:01:13.294 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_front/IMG_20261215_105040.png
+2026-12-16 18:01:13.294 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_front/IMG_20261215_105040.png
+2026-12-16 18:01:13.294 [INFO ] [business_layer.cpp:403] [批量][w2] 59/90 IMG_20261215_105040.jpg → 成功 4 个目标 最高=luowen(0.97) 用时=13897ms
+2026-12-16 18:01:13.305 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w2.json
+2026-12-16 18:01:19.077 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_front/IMG_20261215_105058.txt
+2026-12-16 18:01:19.077 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=luowen(0.96) 用时=13712ms
+2026-12-16 18:01:19.077 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_front/IMG_20261215_105058.png
+2026-12-16 18:01:19.077 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_front/IMG_20261215_105058.png
+2026-12-16 18:01:19.077 [INFO ] [business_layer.cpp:403] [批量][w0] 60/90 IMG_20261215_105058.jpg → 成功 4 个目标 最高=luowen(0.96) 用时=13915ms
+2026-12-16 18:01:19.089 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w0.json
+2026-12-16 18:01:25.315 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_front/IMG_20261215_105101.txt
+2026-12-16 18:01:25.315 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=luowen(0.95) 用时=13341ms
+2026-12-16 18:01:25.315 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_front/IMG_20261215_105101.png
+2026-12-16 18:01:25.315 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_front/IMG_20261215_105101.png
+2026-12-16 18:01:25.315 [INFO ] [business_layer.cpp:403] [批量][w1] 61/90 IMG_20261215_105101.jpg → 成功 4 个目标 最高=luowen(0.95) 用时=13520ms
+2026-12-16 18:01:25.329 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w1.json
+2026-12-16 18:01:27.977 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_front/IMG_20261215_105104.txt
+2026-12-16 18:01:27.977 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=luowen(0.97) 用时=14512ms
+2026-12-16 18:01:27.977 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_front/IMG_20261215_105104.png
+2026-12-16 18:01:27.977 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_front/IMG_20261215_105104.png
+2026-12-16 18:01:27.978 [INFO ] [business_layer.cpp:403] [批量][w2] 62/90 IMG_20261215_105104.jpg → 成功 4 个目标 最高=luowen(0.97) 用时=14683ms
+2026-12-16 18:01:27.989 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w2.json
+2026-12-16 18:01:34.088 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_front/IMG_20261215_105107.txt
+2026-12-16 18:01:34.088 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=luowen(0.96) 用时=14822ms
+2026-12-16 18:01:34.088 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_front/IMG_20261215_105107.png
+2026-12-16 18:01:34.088 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_front/IMG_20261215_105107.png
+2026-12-16 18:01:34.088 [INFO ] [business_layer.cpp:403] [批量][w0] 63/90 IMG_20261215_105107.jpg → 成功 4 个目标 最高=luowen(0.96) 用时=15011ms
+2026-12-16 18:01:34.099 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w0.json
+2026-12-16 18:01:39.967 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_front/IMG_20261215_105116.txt
+2026-12-16 18:01:39.968 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=luowen(0.97) 用时=14457ms
+2026-12-16 18:01:39.968 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_front/IMG_20261215_105116.png
+2026-12-16 18:01:39.968 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_front/IMG_20261215_105116.png
+2026-12-16 18:01:39.968 [INFO ] [business_layer.cpp:403] [批量][w1] 64/90 IMG_20261215_105116.jpg → 成功 4 个目标 最高=luowen(0.97) 用时=14652ms
+2026-12-16 18:01:39.980 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w1.json
+2026-12-16 18:01:41.462 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_front/IMG_20261215_105441.txt
+2026-12-16 18:01:41.462 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=luowen(0.96) 用时=13323ms
+2026-12-16 18:01:41.462 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_front/IMG_20261215_105441.png
+2026-12-16 18:01:41.462 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_front/IMG_20261215_105441.png
+2026-12-16 18:01:41.463 [INFO ] [business_layer.cpp:403] [批量][w2] 65/90 IMG_20261215_105441.jpg → 成功 4 个目标 最高=luowen(0.96) 用时=13484ms
+2026-12-16 18:01:41.473 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w2.json
+2026-12-16 18:01:46.882 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_front/IMG_20261215_112811.txt
+2026-12-16 18:01:46.883 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=noluowen(0.97) 用时=12643ms
+2026-12-16 18:01:46.883 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_front/IMG_20261215_112811.png
+2026-12-16 18:01:46.883 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_front/IMG_20261215_112811.png
+2026-12-16 18:01:46.883 [INFO ] [business_layer.cpp:403] [批量][w0] 66/90 IMG_20261215_112811.jpg → 成功 4 个目标 最高=noluowen(0.97) 用时=12794ms
+2026-12-16 18:01:46.894 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w0.json
+2026-12-16 18:01:52.732 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_front/IMG_20261215_112830.txt
+2026-12-16 18:01:52.733 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=noluowen(0.97) 用时=12600ms
+2026-12-16 18:01:52.733 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_front/IMG_20261215_112830.png
+2026-12-16 18:01:52.733 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_front/IMG_20261215_112830.png
+2026-12-16 18:01:52.733 [INFO ] [business_layer.cpp:403] [批量][w1] 67/90 IMG_20261215_112830.jpg → 成功 4 个目标 最高=noluowen(0.97) 用时=12764ms
+2026-12-16 18:01:52.744 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w1.json
+2026-12-16 18:01:55.081 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_front/IMG_20261215_112907.txt
+2026-12-16 18:01:55.082 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=noluowen(0.98) 用时=13469ms
+2026-12-16 18:01:55.082 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_front/IMG_20261215_112907.png
+2026-12-16 18:01:55.082 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_front/IMG_20261215_112907.png
+2026-12-16 18:01:55.082 [INFO ] [business_layer.cpp:403] [批量][w2] 68/90 IMG_20261215_112907.jpg → 成功 4 个目标 最高=noluowen(0.98) 用时=13619ms
+2026-12-16 18:01:55.092 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w2.json
+2026-12-16 18:02:00.502 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_front/IMG_20261215_112911.txt
+2026-12-16 18:02:00.502 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=noluowen(0.97) 用时=13460ms
+2026-12-16 18:02:00.502 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_front/IMG_20261215_112911.png
+2026-12-16 18:02:00.502 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_front/IMG_20261215_112911.png
+2026-12-16 18:02:00.502 [INFO ] [business_layer.cpp:403] [批量][w0] 69/90 IMG_20261215_112911.jpg → 成功 4 个目标 最高=noluowen(0.97) 用时=13618ms
+2026-12-16 18:02:00.512 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w0.json
+2026-12-16 18:02:05.928 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_front/IMG_20261215_112914.txt
+2026-12-16 18:02:05.928 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=luowen(0.98) 用时=13042ms
+2026-12-16 18:02:05.928 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_front/IMG_20261215_112914.png
+2026-12-16 18:02:05.928 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_front/IMG_20261215_112914.png
+2026-12-16 18:02:05.928 [INFO ] [business_layer.cpp:403] [批量][w1] 70/90 IMG_20261215_112914.jpg → 成功 4 个目标 最高=luowen(0.98) 用时=13195ms
+2026-12-16 18:02:05.939 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w1.json
+2026-12-16 18:02:08.358 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_front/IMG_20261215_112917.txt
+2026-12-16 18:02:08.358 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=luowen(0.97) 用时=13119ms
+2026-12-16 18:02:08.358 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_front/IMG_20261215_112917.png
+2026-12-16 18:02:08.358 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_front/IMG_20261215_112917.png
+2026-12-16 18:02:08.359 [INFO ] [business_layer.cpp:403] [批量][w2] 71/90 IMG_20261215_112917.jpg → 成功 4 个目标 最高=luowen(0.97) 用时=13276ms
+2026-12-16 18:02:08.369 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w2.json
+2026-12-16 18:02:13.833 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_front/IMG_20261215_112919.txt
+2026-12-16 18:02:13.833 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=luowen(0.96) 用时=13183ms
+2026-12-16 18:02:13.833 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_front/IMG_20261215_112919.png
+2026-12-16 18:02:13.833 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_front/IMG_20261215_112919.png
+2026-12-16 18:02:13.833 [INFO ] [business_layer.cpp:403] [批量][w0] 72/90 IMG_20261215_112919.jpg → 成功 4 个目标 最高=luowen(0.96) 用时=13331ms
+2026-12-16 18:02:13.843 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w0.json
+2026-12-16 18:02:19.531 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_104108.txt
+2026-12-16 18:02:19.531 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=luowen(0.96) 用时=13448ms
+2026-12-16 18:02:19.531 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_104108.png
+2026-12-16 18:02:19.531 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_104108.png
+2026-12-16 18:02:19.531 [INFO ] [business_layer.cpp:403] [批量][w1] 73/90 IMG_20261215_104108.jpg → 成功 4 个目标 最高=luowen(0.96) 用时=13603ms
+2026-12-16 18:02:19.542 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w1.json
+2026-12-16 18:02:22.542 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_104113.txt
+2026-12-16 18:02:22.543 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=luowen(0.96) 用时=14026ms
+2026-12-16 18:02:22.543 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_104113.png
+2026-12-16 18:02:22.543 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_104113.png
+2026-12-16 18:02:22.543 [INFO ] [business_layer.cpp:403] [批量][w2] 74/90 IMG_20261215_104113.jpg → 成功 4 个目标 最高=luowen(0.96) 用时=14184ms
+2026-12-16 18:02:22.553 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w2.json
+2026-12-16 18:02:28.119 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_104534.txt
+2026-12-16 18:02:28.119 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=luowen(0.98) 用时=14127ms
+2026-12-16 18:02:28.119 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_104534.png
+2026-12-16 18:02:28.119 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_104534.png
+2026-12-16 18:02:28.119 [INFO ] [business_layer.cpp:403] [批量][w0] 75/90 IMG_20261215_104534.jpg → 成功 4 个目标 最高=luowen(0.98) 用时=14285ms
+2026-12-16 18:02:28.130 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w0.json
+2026-12-16 18:02:32.972 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_104543.txt
+2026-12-16 18:02:32.973 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=luowen(0.98) 用时=13275ms
+2026-12-16 18:02:32.973 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_104543.png
+2026-12-16 18:02:32.973 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_104543.png
+2026-12-16 18:02:32.973 [INFO ] [business_layer.cpp:403] [批量][w1] 76/90 IMG_20261215_104543.jpg → 成功 4 个目标 最高=luowen(0.98) 用时=13441ms
+2026-12-16 18:02:32.984 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w1.json
+2026-12-16 18:02:36.736 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_104609.txt
+2026-12-16 18:02:36.736 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=luowen(0.98) 用时=14028ms
+2026-12-16 18:02:36.736 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_104609.png
+2026-12-16 18:02:36.736 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_104609.png
+2026-12-16 18:02:36.736 [INFO ] [business_layer.cpp:403] [批量][w2] 77/90 IMG_20261215_104609.jpg → 成功 4 个目标 最高=luowen(0.98) 用时=14193ms
+2026-12-16 18:02:36.747 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w2.json
+2026-12-16 18:02:42.318 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_104612.txt
+2026-12-16 18:02:42.318 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=luowen(0.96) 用时=14044ms
+2026-12-16 18:02:42.318 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_104612.png
+2026-12-16 18:02:42.318 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_104612.png
+2026-12-16 18:02:42.318 [INFO ] [business_layer.cpp:403] [批量][w0] 78/90 IMG_20261215_104612.jpg → 成功 4 个目标 最高=luowen(0.96) 用时=14199ms
+2026-12-16 18:02:42.329 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w0.json
+2026-12-16 18:02:46.741 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_104815.txt
+2026-12-16 18:02:46.741 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=luowen(0.98) 用时=13605ms
+2026-12-16 18:02:46.741 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_104815.png
+2026-12-16 18:02:46.741 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_104815.png
+2026-12-16 18:02:46.742 [INFO ] [business_layer.cpp:403] [批量][w1] 79/90 IMG_20261215_104815.jpg → 成功 4 个目标 最高=luowen(0.98) 用时=13768ms
+2026-12-16 18:02:46.753 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w1.json
+2026-12-16 18:02:51.321 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_104832.txt
+2026-12-16 18:02:51.321 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=luowen(0.97) 用时=14410ms
+2026-12-16 18:02:51.321 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_104832.png
+2026-12-16 18:02:51.321 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_104832.png
+2026-12-16 18:02:51.322 [INFO ] [business_layer.cpp:403] [批量][w2] 80/90 IMG_20261215_104832.jpg → 成功 4 个目标 最高=luowen(0.97) 用时=14585ms
+2026-12-16 18:02:51.333 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w2.json
+2026-12-16 18:02:56.565 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_112759.txt
+2026-12-16 18:02:56.565 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=noluowen(0.97) 用时=14010ms
+2026-12-16 18:02:56.565 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_112759.png
+2026-12-16 18:02:56.565 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_112759.png
+2026-12-16 18:02:56.565 [INFO ] [business_layer.cpp:403] [批量][w0] 81/90 IMG_20261215_112759.jpg → 成功 4 个目标 最高=noluowen(0.97) 用时=14246ms
+2026-12-16 18:02:56.576 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w0.json
+2026-12-16 18:03:00.820 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_120859.txt
+2026-12-16 18:03:00.821 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=noluowen(0.99) 用时=13913ms
+2026-12-16 18:03:00.821 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_120859.png
+2026-12-16 18:03:00.821 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_120859.png
+2026-12-16 18:03:00.821 [INFO ] [business_layer.cpp:403] [批量][w1] 82/90 IMG_20261215_120859.jpg → 成功 4 个目标 最高=noluowen(0.99) 用时=14079ms
+2026-12-16 18:03:00.831 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w1.json
+2026-12-16 18:03:05.285 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_120906.txt
+2026-12-16 18:03:05.285 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=luowen(0.96) 用时=13809ms
+2026-12-16 18:03:05.285 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_120906.png
+2026-12-16 18:03:05.285 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_120906.png
+2026-12-16 18:03:05.285 [INFO ] [business_layer.cpp:403] [批量][w2] 83/90 IMG_20261215_120906.jpg → 成功 4 个目标 最高=luowen(0.96) 用时=13963ms
+2026-12-16 18:03:05.295 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w2.json
+2026-12-16 18:03:10.002 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_121214.txt
+2026-12-16 18:03:10.003 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=luowen(0.97) 用时=13263ms
+2026-12-16 18:03:10.003 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_121214.png
+2026-12-16 18:03:10.003 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_121214.png
+2026-12-16 18:03:10.003 [INFO ] [business_layer.cpp:403] [批量][w0] 84/90 IMG_20261215_121214.jpg → 成功 4 个目标 最高=luowen(0.97) 用时=13437ms
+2026-12-16 18:03:10.013 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w0.json
+2026-12-16 18:03:14.343 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_121356.txt
+2026-12-16 18:03:14.343 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=luowen(0.97) 用时=13341ms
+2026-12-16 18:03:14.343 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_121356.png
+2026-12-16 18:03:14.343 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_121356.png
+2026-12-16 18:03:14.344 [INFO ] [business_layer.cpp:403] [批量][w1] 85/90 IMG_20261215_121356.jpg → 成功 4 个目标 最高=luowen(0.97) 用时=13522ms
+2026-12-16 18:03:14.355 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w1.json
+2026-12-16 18:03:18.775 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_122534.txt
+2026-12-16 18:03:18.775 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=luowen(0.97) 用时=13335ms
+2026-12-16 18:03:18.775 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_122534.png
+2026-12-16 18:03:18.775 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_122534.png
+2026-12-16 18:03:18.775 [INFO ] [business_layer.cpp:403] [批量][w2] 86/90 IMG_20261215_122534.jpg → 成功 4 个目标 最高=luowen(0.97) 用时=13489ms
+2026-12-16 18:03:18.786 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w2.json
+2026-12-16 18:03:23.603 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_122536.txt
+2026-12-16 18:03:23.603 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=luowen(0.97) 用时=13441ms
+2026-12-16 18:03:23.603 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_122536.png
+2026-12-16 18:03:23.603 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_122536.png
+2026-12-16 18:03:23.603 [INFO ] [business_layer.cpp:403] [批量][w0] 87/90 IMG_20261215_122536.jpg → 成功 4 个目标 最高=luowen(0.97) 用时=13600ms
+2026-12-16 18:03:23.614 [INFO ] [ai_service.cpp:939] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 策略=/tmp/check_policy_2055926_w0.json
+2026-12-16 18:03:27.810 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_122538.txt
+2026-12-16 18:03:27.810 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=luowen(0.96) 用时=13297ms
+2026-12-16 18:03:27.810 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_122538.png
+2026-12-16 18:03:27.810 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_122538.png
+2026-12-16 18:03:27.810 [INFO ] [business_layer.cpp:403] [批量][w1] 88/90 IMG_20261215_122538.jpg → 成功 4 个目标 最高=luowen(0.96) 用时=13466ms
+2026-12-16 18:03:32.200 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_122543.txt
+2026-12-16 18:03:32.201 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=luowen(0.95) 用时=13272ms
+2026-12-16 18:03:32.201 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_122543.png
+2026-12-16 18:03:32.201 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_122543.png
+2026-12-16 18:03:32.201 [INFO ] [business_layer.cpp:403] [批量][w2] 89/90 IMG_20261215_122543.jpg → 成功 4 个目标 最高=luowen(0.95) 用时=13425ms
+2026-12-16 18:03:37.135 [INFO ] [ai_service.cpp:1122] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_122548.txt
+2026-12-16 18:03:37.135 [INFO ] [ai_service.cpp:1037] [AI] 识别完成：4 个目标 最高=luowen(0.96) 用时=13294ms
+2026-12-16 18:03:37.135 [INFO ] [ai_service.cpp:1039] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_122548.png
+2026-12-16 18:03:37.135 [INFO ] [ai_service.cpp:1041] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_122548.png
+2026-12-16 18:03:37.135 [INFO ] [business_layer.cpp:403] [批量][w0] 90/90 IMG_20261215_122548.jpg → 成功 4 个目标 最高=luowen(0.96) 用时=13532ms
+2026-12-16 18:03:37.162 [INFO ] [business_layer.cpp:438] [批量] 完成：成功 90 张，失败 0 张，检出目标合计 323，总耗时 412206ms（3 workers，CPU 1,2,3）
+2026-12-16 18:03:37.260 [INFO ] [guard.cpp:546] 保护机制已停止
+2026-12-17 19:02:26.663 [INFO ] [device_spec_builder.cpp:228] 设备配置解析完成 7 条: /home/ztl/program/Check/check_test_1216/config/devices.json
+2026-12-17 19:02:26.671 [INFO ] [config_manager.cpp:53] 配置加载完成: system / devices / protocols / ai（设备 7 台）
+2026-12-17 19:02:26.671 [INFO ] [app.cpp:225] ============================================================
+2026-12-17 19:02:26.672 [INFO ] [app.cpp:226]   工件缺陷检测盒  启动
+2026-12-17 19:02:26.672 [INFO ] [app.cpp:227]   盒子编号: BOX-A-01
+2026-12-17 19:02:26.672 [INFO ] [app.cpp:228]   项目根目录: /home/ztl/program/Check/check_test_1216
+2026-12-17 19:02:26.672 [INFO ] [app.cpp:229]   配置目录: /home/ztl/program/Check/check_test_1216/config
+2026-12-17 19:02:26.672 [INFO ] [app.cpp:230]   日志目录: /home/ztl/program/Check/check_test_1216/log
+2026-12-17 19:02:26.672 [INFO ] [app.cpp:231]   资源状态: 进程内存=1MB 系统内存=13% 磁盘剩余=10518MB(阈值2048MB) CPU温度=33℃
+2026-12-17 19:02:26.672 [INFO ] [app.cpp:232] ============================================================
+2026-12-17 19:02:26.672 [INFO ] [guard.cpp:531] 保护机制已启动：检查周期 5000ms，暂停标记 /home/ztl/program/Check/check_test_1216/third_party/runtime/PAUSED
+2026-12-17 19:02:26.673 [INFO ] [business_layer.cpp:175] 业务层就绪：大厅 / 安全 / 设备 / 指令 / AI / 单次拍照识别
+2026-12-17 19:02:26.674 [INFO ] [ai_service.cpp:598] [AI] 默认模型来自策略文件：/home/ztl/program/Check/check_test_1216/models/yolov8_check_fp_1216.rknn
+2026-12-17 19:02:26.674 [INFO ] [ai_service.cpp:647] [AI] 推理通道就绪：/home/ztl/program/Check/check_test_1216/third_party/rknn_model_zoo_v8/install/rk356x_linux_aarch64/rknn_yolov8_demo/rknn_yolov8_demo（模型 /home/ztl/program/Check/check_test_1216/models/yolov8_check_fp_1216.rknn）
+2026-12-17 19:02:26.675 [INFO ] [business_layer.cpp:357] [批量] photo/raw 下共 90 张图片，3 个 worker 并行识别（推理核 CPU 1,2,3，主线程留 CPU0）
+2026-12-17 19:02:26.677 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=back 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w2.json
+2026-12-17 19:02:26.677 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=back 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w1.json
+2026-12-17 19:02:26.677 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=back 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w0.json
+2026-12-17 19:02:38.149 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/back/IMG_20261215_111756.txt
+2026-12-17 19:02:38.149 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：2 个目标 缺陷框=1 最高=jiaohuanhou(0.99) 用时=11351ms
+2026-12-17 19:02:38.149 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/back/IMG_20261215_111756.png
+2026-12-17 19:02:38.149 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/back/IMG_20261215_111756.png
+2026-12-17 19:02:38.149 [INFO ] [business_layer.cpp:403] [批量][w0] 2/90 IMG_20261215_111756.jpg → 成功 2 个目标 最高=jiaohuanhou(0.99) 用时=11473ms
+2026-12-17 19:02:38.158 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/back/IMG_20261215_111755.txt
+2026-12-17 19:02:38.158 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：2 个目标 缺陷框=1 最高=jiaohuanhou(0.99) 用时=11355ms
+2026-12-17 19:02:38.158 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/back/IMG_20261215_111755.png
+2026-12-17 19:02:38.158 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/back/IMG_20261215_111755.png
+2026-12-17 19:02:38.158 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=back 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w0.json
+2026-12-17 19:02:38.159 [INFO ] [business_layer.cpp:403] [批量][w2] 1/90 IMG_20261215_111755.jpg → 成功 2 个目标 最高=jiaohuanhou(0.99) 用时=11482ms
+2026-12-17 19:02:38.168 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=back 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w2.json
+2026-12-17 19:02:40.165 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/back/IMG_20261215_111758.txt
+2026-12-17 19:02:40.165 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：2 个目标 缺陷框=1 最高=jiaohuanhou(0.99) 用时=13350ms
+2026-12-17 19:02:40.165 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/back/IMG_20261215_111758.png
+2026-12-17 19:02:40.165 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/back/IMG_20261215_111758.png
+2026-12-17 19:02:40.166 [INFO ] [business_layer.cpp:403] [批量][w1] 3/90 IMG_20261215_111758.jpg → 成功 2 个目标 最高=jiaohuanhou(0.99) 用时=13490ms
+2026-12-17 19:02:40.175 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=back 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w1.json
+2026-12-17 19:02:50.290 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/back/IMG_20261215_111800.txt
+2026-12-17 19:02:50.290 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：2 个目标 缺陷框=1 最高=jiaohuanhou(0.98) 用时=12009ms
+2026-12-17 19:02:50.290 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/back/IMG_20261215_111800.png
+2026-12-17 19:02:50.290 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/back/IMG_20261215_111800.png
+2026-12-17 19:02:50.290 [INFO ] [business_layer.cpp:403] [批量][w0] 4/90 IMG_20261215_111800.jpg → 成功 2 个目标 最高=jiaohuanhou(0.98) 用时=12140ms
+2026-12-17 19:02:50.299 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=back 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w0.json
+2026-12-17 19:02:51.493 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/back/IMG_20261215_220209.txt
+2026-12-17 19:02:51.494 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：2 个目标 缺陷框=1 最高=jiaohuanhou(0.99) 用时=13178ms
+2026-12-17 19:02:51.494 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/back/IMG_20261215_220209.png
+2026-12-17 19:02:51.494 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/back/IMG_20261215_220209.png
+2026-12-17 19:02:51.494 [INFO ] [business_layer.cpp:403] [批量][w2] 5/90 IMG_20261215_220209.jpg → 成功 2 个目标 最高=jiaohuanhou(0.99) 用时=13335ms
+2026-12-17 19:02:51.506 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=back 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w2.json
+2026-12-17 19:02:54.065 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/back/IMG_20261215_220210.txt
+2026-12-17 19:02:54.065 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：2 个目标 缺陷框=1 最高=jiaohuanhou(0.99) 用时=13740ms
+2026-12-17 19:02:54.066 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/back/IMG_20261215_220210.png
+2026-12-17 19:02:54.066 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/back/IMG_20261215_220210.png
+2026-12-17 19:02:54.066 [INFO ] [business_layer.cpp:403] [批量][w1] 6/90 IMG_20261215_220210.jpg → 成功 2 个目标 最高=jiaohuanhou(0.99) 用时=13900ms
+2026-12-17 19:02:54.076 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=back 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w1.json
+2026-12-17 19:03:03.805 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/back/IMG_20261215_220212.txt
+2026-12-17 19:03:03.805 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：2 个目标 缺陷框=1 最高=jiaohuanhou(0.98) 用时=13362ms
+2026-12-17 19:03:03.805 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/back/IMG_20261215_220212.png
+2026-12-17 19:03:03.805 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/back/IMG_20261215_220212.png
+2026-12-17 19:03:03.805 [INFO ] [business_layer.cpp:403] [批量][w0] 7/90 IMG_20261215_220212.jpg → 成功 2 个目标 最高=jiaohuanhou(0.98) 用时=13514ms
+2026-12-17 19:03:03.815 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=back 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w0.json
+2026-12-17 19:03:05.029 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/back/IMG_20261215_220216.txt
+2026-12-17 19:03:05.029 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：2 个目标 缺陷框=1 最高=jiaohuanhou(0.99) 用时=13401ms
+2026-12-17 19:03:05.029 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/back/IMG_20261215_220216.png
+2026-12-17 19:03:05.029 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/back/IMG_20261215_220216.png
+2026-12-17 19:03:05.029 [INFO ] [business_layer.cpp:403] [批量][w2] 8/90 IMG_20261215_220216.jpg → 成功 2 个目标 最高=jiaohuanhou(0.99) 用时=13535ms
+2026-12-17 19:03:05.039 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=back 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w2.json
+2026-12-17 19:03:07.223 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/back/IMG_20261215_220217.txt
+2026-12-17 19:03:07.223 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：2 个目标 缺陷框=1 最高=jiaohuanhou(0.99) 用时=13015ms
+2026-12-17 19:03:07.223 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/back/IMG_20261215_220217.png
+2026-12-17 19:03:07.224 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/back/IMG_20261215_220217.png
+2026-12-17 19:03:07.224 [INFO ] [business_layer.cpp:403] [批量][w1] 9/90 IMG_20261215_220217.jpg → 成功 2 个目标 最高=jiaohuanhou(0.99) 用时=13157ms
+2026-12-17 19:03:07.233 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=left 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w1.json
+2026-12-17 19:03:16.107 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/back/IMG_20261215_220219.txt
+2026-12-17 19:03:16.108 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：2 个目标 缺陷框=1 最高=jiaohuanhou(0.98) 用时=12165ms
+2026-12-17 19:03:16.108 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/back/IMG_20261215_220219.png
+2026-12-17 19:03:16.108 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/back/IMG_20261215_220219.png
+2026-12-17 19:03:16.108 [INFO ] [business_layer.cpp:403] [批量][w0] 10/90 IMG_20261215_220219.jpg → 成功 2 个目标 最高=jiaohuanhou(0.98) 用时=12302ms
+2026-12-17 19:03:16.118 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=left 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w0.json
+2026-12-17 19:03:19.500 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/back/IMG_20261215_220220.txt
+2026-12-17 19:03:19.500 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：2 个目标 缺陷框=1 最高=jiaohuanhou(0.99) 用时=14302ms
+2026-12-17 19:03:19.500 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/back/IMG_20261215_220220.png
+2026-12-17 19:03:19.500 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/back/IMG_20261215_220220.png
+2026-12-17 19:03:19.500 [INFO ] [business_layer.cpp:403] [批量][w2] 11/90 IMG_20261215_220220.jpg → 成功 2 个目标 最高=jiaohuanhou(0.99) 用时=14470ms
+2026-12-17 19:03:19.510 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=left 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w2.json
+2026-12-17 19:03:20.286 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/left/IMG_20261215_222754.txt
+2026-12-17 19:03:20.288 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：6 个目标 缺陷框=3 最高=luomao(0.99) 用时=12886ms
+2026-12-17 19:03:20.288 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/left/IMG_20261215_222754.png
+2026-12-17 19:03:20.288 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/left/IMG_20261215_222754.png
+2026-12-17 19:03:20.288 [INFO ] [business_layer.cpp:403] [批量][w1] 12/90 IMG_20261215_222754.jpg → 成功 6 个目标 最高=luomao(0.99) 用时=13064ms
+2026-12-17 19:03:20.297 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=left 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w1.json
+2026-12-17 19:03:30.298 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/left/IMG_20261215_222756.txt
+2026-12-17 19:03:30.298 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：6 个目标 缺陷框=3 最高=nojiaohuance(0.98) 用时=13982ms
+2026-12-17 19:03:30.299 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/left/IMG_20261215_222756.png
+2026-12-17 19:03:30.299 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/left/IMG_20261215_222756.png
+2026-12-17 19:03:30.299 [INFO ] [business_layer.cpp:403] [批量][w0] 13/90 IMG_20261215_222756.jpg → 成功 6 个目标 最高=nojiaohuance(0.98) 用时=14190ms
+2026-12-17 19:03:30.309 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=left 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w0.json
+2026-12-17 19:03:33.496 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/left/IMG_20261215_222800.txt
+2026-12-17 19:03:33.496 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：6 个目标 缺陷框=3 最高=nojiaozuoshang(0.98) 用时=13850ms
+2026-12-17 19:03:33.496 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/left/IMG_20261215_222800.png
+2026-12-17 19:03:33.496 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/left/IMG_20261215_222800.png
+2026-12-17 19:03:33.496 [INFO ] [business_layer.cpp:403] [批量][w2] 14/90 IMG_20261215_222800.jpg → 成功 6 个目标 最高=nojiaozuoshang(0.98) 用时=13995ms
+2026-12-17 19:03:33.506 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=left 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w2.json
+2026-12-17 19:03:35.303 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/left/IMG_20261215_222801.txt
+2026-12-17 19:03:35.303 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：6 个目标 缺陷框=3 最高=nojiaohuance(0.99) 用时=14786ms
+2026-12-17 19:03:35.303 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/left/IMG_20261215_222801.png
+2026-12-17 19:03:35.303 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/left/IMG_20261215_222801.png
+2026-12-17 19:03:35.303 [INFO ] [business_layer.cpp:403] [批量][w1] 15/90 IMG_20261215_222801.jpg → 成功 6 个目标 最高=nojiaohuance(0.99) 用时=15015ms
+2026-12-17 19:03:35.313 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=left 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w1.json
+2026-12-17 19:03:44.446 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/left/IMG_20261215_222802.txt
+2026-12-17 19:03:44.446 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：6 个目标 缺陷框=3 最高=luomao(0.98) 用时=13986ms
+2026-12-17 19:03:44.446 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/left/IMG_20261215_222802.png
+2026-12-17 19:03:44.446 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/left/IMG_20261215_222802.png
+2026-12-17 19:03:44.447 [INFO ] [business_layer.cpp:403] [批量][w0] 16/90 IMG_20261215_222802.jpg → 成功 6 个目标 最高=luomao(0.98) 用时=14147ms
+2026-12-17 19:03:44.456 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=left_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w0.json
+2026-12-17 19:03:47.833 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/left/IMG_20261215_222803.txt
+2026-12-17 19:03:47.833 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：6 个目标 缺陷框=3 最高=nojiaohuance(0.99) 用时=14174ms
+2026-12-17 19:03:47.833 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/left/IMG_20261215_222803.png
+2026-12-17 19:03:47.833 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/left/IMG_20261215_222803.png
+2026-12-17 19:03:47.833 [INFO ] [business_layer.cpp:403] [批量][w2] 17/90 IMG_20261215_222803.jpg → 成功 6 个目标 最高=nojiaohuance(0.99) 用时=14337ms
+2026-12-17 19:03:47.843 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=left_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w2.json
+2026-12-17 19:03:48.941 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/left/IMG_20261215_222804.txt
+2026-12-17 19:03:48.941 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：6 个目标 缺陷框=3 最高=luomao(0.99) 用时=13492ms
+2026-12-17 19:03:48.941 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/left/IMG_20261215_222804.png
+2026-12-17 19:03:48.941 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/left/IMG_20261215_222804.png
+2026-12-17 19:03:48.941 [INFO ] [business_layer.cpp:403] [批量][w1] 18/90 IMG_20261215_222804.jpg → 成功 6 个目标 最高=luomao(0.99) 用时=13637ms
+2026-12-17 19:03:48.951 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=left_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w1.json
+2026-12-17 19:03:58.369 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/left_front/IMG_20261215_111055.txt
+2026-12-17 19:03:58.369 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：2 个目标 缺陷框=0 最高=luowen(0.97) 用时=13719ms
+2026-12-17 19:03:58.369 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/left_front/IMG_20261215_111055.png
+2026-12-17 19:03:58.369 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/left_front/IMG_20261215_111055.png
+2026-12-17 19:03:58.369 [INFO ] [business_layer.cpp:403] [批量][w0] 19/90 IMG_20261215_111055.jpg → 成功 2 个目标 最高=luowen(0.97) 用时=13922ms
+2026-12-17 19:03:58.379 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=left_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w0.json
+2026-12-17 19:04:01.937 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/left_front/IMG_20261215_111102.txt
+2026-12-17 19:04:01.938 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：2 个目标 缺陷框=0 最高=luowen(0.95) 用时=13907ms
+2026-12-17 19:04:01.938 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/left_front/IMG_20261215_111102.png
+2026-12-17 19:04:01.938 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/left_front/IMG_20261215_111102.png
+2026-12-17 19:04:01.938 [INFO ] [business_layer.cpp:403] [批量][w2] 20/90 IMG_20261215_111102.jpg → 成功 2 个目标 最高=luowen(0.95) 用时=14104ms
+2026-12-17 19:04:01.949 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=left_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w2.json
+2026-12-17 19:04:03.173 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/left_front/IMG_20261215_111104.txt
+2026-12-17 19:04:03.173 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：2 个目标 缺陷框=0 最高=luowen(0.96) 用时=14074ms
+2026-12-17 19:04:03.173 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/left_front/IMG_20261215_111104.png
+2026-12-17 19:04:03.173 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/left_front/IMG_20261215_111104.png
+2026-12-17 19:04:03.173 [INFO ] [business_layer.cpp:403] [批量][w1] 21/90 IMG_20261215_111104.jpg → 成功 2 个目标 最高=luowen(0.96) 用时=14231ms
+2026-12-17 19:04:03.183 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=left_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w1.json
+2026-12-17 19:04:12.637 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/left_front/IMG_20261215_111105.txt
+2026-12-17 19:04:12.637 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：2 个目标 缺陷框=0 最高=luowen(0.97) 用时=14108ms
+2026-12-17 19:04:12.637 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/left_front/IMG_20261215_111105.png
+2026-12-17 19:04:12.637 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/left_front/IMG_20261215_111105.png
+2026-12-17 19:04:12.637 [INFO ] [business_layer.cpp:403] [批量][w0] 22/90 IMG_20261215_111105.jpg → 成功 2 个目标 最高=luowen(0.97) 用时=14268ms
+2026-12-17 19:04:12.647 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=left_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w0.json
+2026-12-17 19:04:16.156 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/left_front/IMG_20261215_111107.txt
+2026-12-17 19:04:16.156 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：2 个目标 缺陷框=0 最高=luowen(0.96) 用时=14006ms
+2026-12-17 19:04:16.157 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/left_front/IMG_20261215_111107.png
+2026-12-17 19:04:16.157 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/left_front/IMG_20261215_111107.png
+2026-12-17 19:04:16.157 [INFO ] [business_layer.cpp:403] [批量][w2] 23/90 IMG_20261215_111107.jpg → 成功 2 个目标 最高=luowen(0.96) 用时=14218ms
+2026-12-17 19:04:16.167 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=left_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w2.json
+2026-12-17 19:04:17.118 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/left_front/IMG_20261215_111108.txt
+2026-12-17 19:04:17.118 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：2 个目标 缺陷框=0 最高=luowen(0.96) 用时=13783ms
+2026-12-17 19:04:17.118 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/left_front/IMG_20261215_111108.png
+2026-12-17 19:04:17.118 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/left_front/IMG_20261215_111108.png
+2026-12-17 19:04:17.118 [INFO ] [business_layer.cpp:403] [批量][w1] 24/90 IMG_20261215_111108.jpg → 成功 2 个目标 最高=luowen(0.96) 用时=13945ms
+2026-12-17 19:04:17.128 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=left_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w1.json
+2026-12-17 19:04:26.615 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/left_front/IMG_20261215_111110.txt
+2026-12-17 19:04:26.615 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：2 个目标 缺陷框=0 最高=luowen(0.98) 用时=13833ms
+2026-12-17 19:04:26.615 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/left_front/IMG_20261215_111110.png
+2026-12-17 19:04:26.615 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/left_front/IMG_20261215_111110.png
+2026-12-17 19:04:26.616 [INFO ] [business_layer.cpp:403] [批量][w0] 25/90 IMG_20261215_111110.jpg → 成功 2 个目标 最高=luowen(0.98) 用时=13978ms
+2026-12-17 19:04:26.625 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=right 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w0.json
+2026-12-17 19:04:30.063 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/left_front/IMG_20261215_111111.txt
+2026-12-17 19:04:30.063 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：2 个目标 缺陷框=0 最高=luowen(0.97) 用时=13742ms
+2026-12-17 19:04:30.063 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/left_front/IMG_20261215_111111.png
+2026-12-17 19:04:30.063 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/left_front/IMG_20261215_111111.png
+2026-12-17 19:04:30.064 [INFO ] [business_layer.cpp:403] [批量][w2] 26/90 IMG_20261215_111111.jpg → 成功 2 个目标 最高=luowen(0.97) 用时=13906ms
+2026-12-17 19:04:30.074 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=right 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w2.json
+2026-12-17 19:04:31.072 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/left_front/IMG_20261215_111113.txt
+2026-12-17 19:04:31.072 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：2 个目标 缺陷框=0 最高=luowen(0.97) 用时=13796ms
+2026-12-17 19:04:31.072 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/left_front/IMG_20261215_111113.png
+2026-12-17 19:04:31.072 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/left_front/IMG_20261215_111113.png
+2026-12-17 19:04:31.073 [INFO ] [business_layer.cpp:403] [批量][w1] 27/90 IMG_20261215_111113.jpg → 成功 2 个目标 最高=luowen(0.97) 用时=13954ms
+2026-12-17 19:04:31.083 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=right 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w1.json
+2026-12-17 19:04:41.998 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right/IMG_20261215_220555.txt
+2026-12-17 19:04:41.998 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：7 个目标 缺陷框=0 最高=jiaohuance(0.99) 用时=11736ms
+2026-12-17 19:04:41.998 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right/IMG_20261215_220555.png
+2026-12-17 19:04:41.998 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right/IMG_20261215_220555.png
+2026-12-17 19:04:41.999 [INFO ] [business_layer.cpp:403] [批量][w2] 29/90 IMG_20261215_220555.jpg → 成功 7 个目标 最高=jiaohuance(0.99) 用时=11934ms
+2026-12-17 19:04:42.009 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w2.json
+2026-12-17 19:04:42.744 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right/IMG_20261215_220553.txt
+2026-12-17 19:04:42.744 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：7 个目标 缺陷框=0 最高=jiaohuance(0.99) 用时=15969ms
+2026-12-17 19:04:42.744 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right/IMG_20261215_220553.png
+2026-12-17 19:04:42.744 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right/IMG_20261215_220553.png
+2026-12-17 19:04:42.744 [INFO ] [business_layer.cpp:403] [批量][w0] 28/90 IMG_20261215_220553.jpg → 成功 7 个目标 最高=jiaohuance(0.99) 用时=16128ms
+2026-12-17 19:04:42.754 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w0.json
+2026-12-17 19:04:46.706 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right/IMG_20261215_220556.txt
+2026-12-17 19:04:46.706 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：7 个目标 缺陷框=0 最高=jiaohuance(0.99) 用时=15363ms
+2026-12-17 19:04:46.706 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right/IMG_20261215_220556.png
+2026-12-17 19:04:46.706 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right/IMG_20261215_220556.png
+2026-12-17 19:04:46.707 [INFO ] [business_layer.cpp:403] [批量][w1] 30/90 IMG_20261215_220556.jpg → 成功 7 个目标 最高=jiaohuance(0.99) 用时=15634ms
+2026-12-17 19:04:46.719 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w1.json
+2026-12-17 19:04:55.205 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_105813.txt
+2026-12-17 19:04:55.206 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：3 个目标 缺陷框=0 最高=luowen(0.95) 用时=13066ms
+2026-12-17 19:04:55.206 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_105813.png
+2026-12-17 19:04:55.206 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_105813.png
+2026-12-17 19:04:55.206 [INFO ] [business_layer.cpp:403] [批量][w2] 31/90 IMG_20261215_105813.jpg → 成功 3 个目标 最高=luowen(0.95) 用时=13207ms
+2026-12-17 19:04:55.216 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w2.json
+2026-12-17 19:04:55.956 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_105821.txt
+2026-12-17 19:04:55.957 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：3 个目标 缺陷框=0 最高=luowen(0.96) 用时=13084ms
+2026-12-17 19:04:55.957 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_105821.png
+2026-12-17 19:04:55.957 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_105821.png
+2026-12-17 19:04:55.957 [INFO ] [business_layer.cpp:403] [批量][w0] 32/90 IMG_20261215_105821.jpg → 成功 3 个目标 最高=luowen(0.96) 用时=13212ms
+2026-12-17 19:04:55.965 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w0.json
+2026-12-17 19:04:59.888 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_105828.txt
+2026-12-17 19:04:59.889 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：3 个目标 缺陷框=0 最高=luowen(0.96) 用时=13026ms
+2026-12-17 19:04:59.889 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_105828.png
+2026-12-17 19:04:59.889 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_105828.png
+2026-12-17 19:04:59.889 [INFO ] [business_layer.cpp:403] [批量][w1] 33/90 IMG_20261215_105828.jpg → 成功 3 个目标 最高=luowen(0.96) 用时=13182ms
+2026-12-17 19:04:59.897 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w1.json
+2026-12-17 19:05:07.594 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_105836.txt
+2026-12-17 19:05:07.594 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：3 个目标 缺陷框=0 最高=luowen(0.98) 用时=12248ms
+2026-12-17 19:05:07.594 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_105836.png
+2026-12-17 19:05:07.594 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_105836.png
+2026-12-17 19:05:07.594 [INFO ] [business_layer.cpp:403] [批量][w2] 34/90 IMG_20261215_105836.jpg → 成功 3 个目标 最高=luowen(0.98) 用时=12388ms
+2026-12-17 19:05:07.603 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w2.json
+2026-12-17 19:05:08.218 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_105840.txt
+2026-12-17 19:05:08.218 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：3 个目标 缺陷框=0 最高=luowen(0.97) 用时=12111ms
+2026-12-17 19:05:08.218 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_105840.png
+2026-12-17 19:05:08.218 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_105840.png
+2026-12-17 19:05:08.218 [INFO ] [business_layer.cpp:403] [批量][w0] 35/90 IMG_20261215_105840.jpg → 成功 3 个目标 最高=luowen(0.97) 用时=12261ms
+2026-12-17 19:05:08.226 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w0.json
+2026-12-17 19:05:12.497 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_105842.txt
+2026-12-17 19:05:12.497 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：3 个目标 缺陷框=0 最高=luowen(0.97) 用时=12477ms
+2026-12-17 19:05:12.497 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_105842.png
+2026-12-17 19:05:12.497 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_105842.png
+2026-12-17 19:05:12.497 [INFO ] [business_layer.cpp:403] [批量][w1] 36/90 IMG_20261215_105842.jpg → 成功 3 个目标 最高=luowen(0.97) 用时=12608ms
+2026-12-17 19:05:12.507 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w1.json
+2026-12-17 19:05:21.860 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_110316.txt
+2026-12-17 19:05:21.860 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：3 个目标 缺陷框=0 最高=luowen(0.95) 用时=14083ms
+2026-12-17 19:05:21.860 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_110316.png
+2026-12-17 19:05:21.860 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_110316.png
+2026-12-17 19:05:21.860 [INFO ] [business_layer.cpp:403] [批量][w2] 37/90 IMG_20261215_110316.jpg → 成功 3 个目标 最高=luowen(0.95) 用时=14266ms
+2026-12-17 19:05:21.874 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w2.json
+2026-12-17 19:05:22.183 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_110319.txt
+2026-12-17 19:05:22.183 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：3 个目标 缺陷框=0 最高=luowen(0.94) 用时=13802ms
+2026-12-17 19:05:22.183 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_110319.png
+2026-12-17 19:05:22.183 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_110319.png
+2026-12-17 19:05:22.183 [INFO ] [business_layer.cpp:403] [批量][w0] 38/90 IMG_20261215_110319.jpg → 成功 3 个目标 最高=luowen(0.94) 用时=13964ms
+2026-12-17 19:05:22.194 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w0.json
+2026-12-17 19:05:26.805 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_110325.txt
+2026-12-17 19:05:26.805 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：3 个目标 缺陷框=0 最高=luowen(0.96) 用时=14071ms
+2026-12-17 19:05:26.805 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_110325.png
+2026-12-17 19:05:26.805 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_110325.png
+2026-12-17 19:05:26.805 [INFO ] [business_layer.cpp:403] [批量][w1] 39/90 IMG_20261215_110325.jpg → 成功 3 个目标 最高=luowen(0.96) 用时=14307ms
+2026-12-17 19:05:26.816 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w1.json
+2026-12-17 19:05:35.455 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_110327.txt
+2026-12-17 19:05:35.455 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：3 个目标 缺陷框=0 最高=luowen(0.94) 用时=13363ms
+2026-12-17 19:05:35.455 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_110327.png
+2026-12-17 19:05:35.455 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_110327.png
+2026-12-17 19:05:35.455 [INFO ] [business_layer.cpp:403] [批量][w2] 40/90 IMG_20261215_110327.jpg → 成功 3 个目标 最高=luowen(0.94) 用时=13594ms
+2026-12-17 19:05:35.464 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w2.json
+2026-12-17 19:05:35.870 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_110329.txt
+2026-12-17 19:05:35.870 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：3 个目标 缺陷框=0 最高=luowen(0.95) 用时=13451ms
+2026-12-17 19:05:35.870 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_110329.png
+2026-12-17 19:05:35.870 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_110329.png
+2026-12-17 19:05:35.870 [INFO ] [business_layer.cpp:403] [批量][w0] 41/90 IMG_20261215_110329.jpg → 成功 3 个目标 最高=luowen(0.95) 用时=13686ms
+2026-12-17 19:05:35.883 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w0.json
+2026-12-17 19:05:40.812 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_110331.txt
+2026-12-17 19:05:40.812 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：3 个目标 缺陷框=0 最高=luowen(0.96) 用时=13848ms
+2026-12-17 19:05:40.812 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_110331.png
+2026-12-17 19:05:40.812 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_110331.png
+2026-12-17 19:05:40.813 [INFO ] [business_layer.cpp:403] [批量][w1] 42/90 IMG_20261215_110331.jpg → 成功 3 个目标 最高=luowen(0.96) 用时=14007ms
+2026-12-17 19:05:40.822 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w1.json
+2026-12-17 19:05:48.631 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_110333.txt
+2026-12-17 19:05:48.631 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：3 个目标 缺陷框=0 最高=luowen(0.95) 用时=13011ms
+2026-12-17 19:05:48.631 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_110333.png
+2026-12-17 19:05:48.631 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_110333.png
+2026-12-17 19:05:48.631 [INFO ] [business_layer.cpp:403] [批量][w2] 43/90 IMG_20261215_110333.jpg → 成功 3 个目标 最高=luowen(0.95) 用时=13176ms
+2026-12-17 19:05:48.641 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w2.json
+2026-12-17 19:05:49.272 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_110337.txt
+2026-12-17 19:05:49.273 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：3 个目标 缺陷框=0 最高=luowen(0.94) 用时=13267ms
+2026-12-17 19:05:49.273 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_110337.png
+2026-12-17 19:05:49.273 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_110337.png
+2026-12-17 19:05:49.273 [INFO ] [business_layer.cpp:403] [批量][w0] 44/90 IMG_20261215_110337.jpg → 成功 3 个目标 最高=luowen(0.94) 用时=13402ms
+2026-12-17 19:05:49.282 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w0.json
+2026-12-17 19:05:54.447 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_110341.txt
+2026-12-17 19:05:54.448 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：3 个目标 缺陷框=0 最高=luowen(0.95) 用时=13474ms
+2026-12-17 19:05:54.448 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_110341.png
+2026-12-17 19:05:54.448 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_110341.png
+2026-12-17 19:05:54.448 [INFO ] [business_layer.cpp:403] [批量][w1] 45/90 IMG_20261215_110341.jpg → 成功 3 个目标 最高=luowen(0.95) 用时=13635ms
+2026-12-17 19:05:54.459 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w1.json
+2026-12-17 19:06:01.769 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_110344.txt
+2026-12-17 19:06:01.769 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：3 个目标 缺陷框=0 最高=luowen(0.96) 用时=12974ms
+2026-12-17 19:06:01.769 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_110344.png
+2026-12-17 19:06:01.769 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_110344.png
+2026-12-17 19:06:01.770 [INFO ] [business_layer.cpp:403] [批量][w2] 46/90 IMG_20261215_110344.jpg → 成功 3 个目标 最高=luowen(0.96) 用时=13138ms
+2026-12-17 19:06:01.779 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w2.json
+2026-12-17 19:06:02.103 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_110347.txt
+2026-12-17 19:06:02.104 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：3 个目标 缺陷框=0 最高=luowen(0.97) 用时=12671ms
+2026-12-17 19:06:02.104 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_110347.png
+2026-12-17 19:06:02.104 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_110347.png
+2026-12-17 19:06:02.104 [INFO ] [business_layer.cpp:403] [批量][w0] 47/90 IMG_20261215_110347.jpg → 成功 3 个目标 最高=luowen(0.97) 用时=12831ms
+2026-12-17 19:06:02.116 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=right_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w0.json
+2026-12-17 19:06:07.903 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_110349.txt
+2026-12-17 19:06:07.903 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：3 个目标 缺陷框=0 最高=luowen(0.97) 用时=13268ms
+2026-12-17 19:06:07.903 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_110349.png
+2026-12-17 19:06:07.903 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_110349.png
+2026-12-17 19:06:07.903 [INFO ] [business_layer.cpp:403] [批量][w1] 48/90 IMG_20261215_110349.jpg → 成功 3 个目标 最高=luowen(0.97) 用时=13455ms
+2026-12-17 19:06:07.914 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=1 策略=/tmp/check_policy_646895_w1.json
+2026-12-17 19:06:15.056 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_110352.txt
+2026-12-17 19:06:15.056 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：3 个目标 缺陷框=0 最高=luowen(0.95) 用时=13131ms
+2026-12-17 19:06:15.056 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_110352.png
+2026-12-17 19:06:15.056 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_110352.png
+2026-12-17 19:06:15.057 [INFO ] [business_layer.cpp:403] [批量][w2] 49/90 IMG_20261215_110352.jpg → 成功 3 个目标 最高=luowen(0.95) 用时=13286ms
+2026-12-17 19:06:15.066 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=1 策略=/tmp/check_policy_646895_w2.json
+2026-12-17 19:06:15.839 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/right_rear/IMG_20261215_110356.txt
+2026-12-17 19:06:15.839 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：3 个目标 缺陷框=0 最高=luowen(0.96) 用时=13589ms
+2026-12-17 19:06:15.839 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/right_rear/IMG_20261215_110356.png
+2026-12-17 19:06:15.839 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/right_rear/IMG_20261215_110356.png
+2026-12-17 19:06:15.839 [INFO ] [business_layer.cpp:403] [批量][w0] 50/90 IMG_20261215_110356.jpg → 成功 3 个目标 最高=luowen(0.96) 用时=13735ms
+2026-12-17 19:06:15.849 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=1 策略=/tmp/check_policy_646895_w0.json
+2026-12-17 19:06:20.382 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top/IMG_20261215_111654.txt
+2026-12-17 19:06:20.382 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=1 最高=jiaohuan(0.99) 用时=12306ms
+2026-12-17 19:06:20.382 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top/IMG_20261215_111654.png
+2026-12-17 19:06:20.382 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top/IMG_20261215_111654.png
+2026-12-17 19:06:20.382 [INFO ] [business_layer.cpp:403] [批量][w1] 51/90 IMG_20261215_111654.jpg → 成功 4 个目标 最高=jiaohuan(0.99) 用时=12478ms
+2026-12-17 19:06:20.391 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=1 策略=/tmp/check_policy_646895_w1.json
+2026-12-17 19:06:28.132 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top/IMG_20261215_111700.txt
+2026-12-17 19:06:28.133 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=1 最高=jiaohuan(0.99) 用时=12926ms
+2026-12-17 19:06:28.133 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top/IMG_20261215_111700.png
+2026-12-17 19:06:28.133 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top/IMG_20261215_111700.png
+2026-12-17 19:06:28.133 [INFO ] [business_layer.cpp:403] [批量][w2] 52/90 IMG_20261215_111700.jpg → 成功 4 个目标 最高=jiaohuan(0.99) 用时=13076ms
+2026-12-17 19:06:28.143 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=1 策略=/tmp/check_policy_646895_w2.json
+2026-12-17 19:06:28.821 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top/IMG_20261215_111722.txt
+2026-12-17 19:06:28.821 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=1 最高=jiaohuan(0.98) 用时=12840ms
+2026-12-17 19:06:28.821 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top/IMG_20261215_111722.png
+2026-12-17 19:06:28.821 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top/IMG_20261215_111722.png
+2026-12-17 19:06:28.821 [INFO ] [business_layer.cpp:403] [批量][w0] 53/90 IMG_20261215_111722.jpg → 成功 4 个目标 最高=jiaohuan(0.98) 用时=12982ms
+2026-12-17 19:06:28.830 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=1 策略=/tmp/check_policy_646895_w0.json
+2026-12-17 19:06:33.550 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top/IMG_20261215_111725.txt
+2026-12-17 19:06:33.551 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=1 最高=jiaohuan(1.00) 用时=12982ms
+2026-12-17 19:06:33.551 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top/IMG_20261215_111725.png
+2026-12-17 19:06:33.551 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top/IMG_20261215_111725.png
+2026-12-17 19:06:33.551 [INFO ] [business_layer.cpp:403] [批量][w1] 54/90 IMG_20261215_111725.jpg → 成功 4 个目标 最高=jiaohuan(1.00) 用时=13168ms
+2026-12-17 19:06:33.560 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=1 策略=/tmp/check_policy_646895_w1.json
+2026-12-17 19:06:40.930 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top/IMG_20261215_111729.txt
+2026-12-17 19:06:40.930 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=1 最高=jiaohuan(0.99) 用时=11967ms
+2026-12-17 19:06:40.930 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top/IMG_20261215_111729.png
+2026-12-17 19:06:40.930 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top/IMG_20261215_111729.png
+2026-12-17 19:06:40.930 [INFO ] [business_layer.cpp:403] [批量][w0] 56/90 IMG_20261215_111729.jpg → 成功 4 个目标 最高=jiaohuan(0.99) 用时=12108ms
+2026-12-17 19:06:40.941 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w0.json
+2026-12-17 19:06:41.044 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top/IMG_20261215_111727.txt
+2026-12-17 19:06:41.044 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=1 最高=jiaohuan(1.00) 用时=12747ms
+2026-12-17 19:06:41.044 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top/IMG_20261215_111727.png
+2026-12-17 19:06:41.044 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top/IMG_20261215_111727.png
+2026-12-17 19:06:41.044 [INFO ] [business_layer.cpp:403] [批量][w2] 55/90 IMG_20261215_111727.jpg → 成功 4 个目标 最高=jiaohuan(1.00) 用时=12911ms
+2026-12-17 19:06:41.049 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w2.json
+2026-12-17 19:06:45.690 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top/IMG_20261215_111735.txt
+2026-12-17 19:06:45.690 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=1 最高=jiaohuan(0.98) 用时=11993ms
+2026-12-17 19:06:45.690 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top/IMG_20261215_111735.png
+2026-12-17 19:06:45.690 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top/IMG_20261215_111735.png
+2026-12-17 19:06:45.690 [INFO ] [business_layer.cpp:403] [批量][w1] 57/90 IMG_20261215_111735.jpg → 成功 4 个目标 最高=jiaohuan(0.98) 用时=12139ms
+2026-12-17 19:06:45.701 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w1.json
+2026-12-17 19:06:54.379 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_front/IMG_20261215_105022.txt
+2026-12-17 19:06:54.379 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=0 最高=luowen(0.98) 用时=13295ms
+2026-12-17 19:06:54.379 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_front/IMG_20261215_105022.png
+2026-12-17 19:06:54.380 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_front/IMG_20261215_105022.png
+2026-12-17 19:06:54.380 [INFO ] [business_layer.cpp:403] [批量][w0] 58/90 IMG_20261215_105022.jpg → 成功 4 个目标 最高=luowen(0.98) 用时=13449ms
+2026-12-17 19:06:54.390 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w0.json
+2026-12-17 19:06:55.310 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_front/IMG_20261215_105040.txt
+2026-12-17 19:06:55.310 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=0 最高=luowen(0.97) 用时=14121ms
+2026-12-17 19:06:55.310 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_front/IMG_20261215_105040.png
+2026-12-17 19:06:55.311 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_front/IMG_20261215_105040.png
+2026-12-17 19:06:55.311 [INFO ] [business_layer.cpp:403] [批量][w2] 59/90 IMG_20261215_105040.jpg → 成功 4 个目标 最高=luowen(0.97) 用时=14266ms
+2026-12-17 19:06:55.321 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w2.json
+2026-12-17 19:06:59.997 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_front/IMG_20261215_105058.txt
+2026-12-17 19:06:59.997 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=0 最高=luowen(0.96) 用时=14142ms
+2026-12-17 19:06:59.997 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_front/IMG_20261215_105058.png
+2026-12-17 19:06:59.997 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_front/IMG_20261215_105058.png
+2026-12-17 19:06:59.997 [INFO ] [business_layer.cpp:403] [批量][w1] 60/90 IMG_20261215_105058.jpg → 成功 4 个目标 最高=luowen(0.96) 用时=14306ms
+2026-12-17 19:07:00.007 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w1.json
+2026-12-17 19:07:07.905 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_front/IMG_20261215_105101.txt
+2026-12-17 19:07:07.905 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=0 最高=luowen(0.95) 用时=13360ms
+2026-12-17 19:07:07.906 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_front/IMG_20261215_105101.png
+2026-12-17 19:07:07.906 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_front/IMG_20261215_105101.png
+2026-12-17 19:07:07.906 [INFO ] [business_layer.cpp:403] [批量][w0] 61/90 IMG_20261215_105101.jpg → 成功 4 个目标 最高=luowen(0.95) 用时=13525ms
+2026-12-17 19:07:07.917 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w0.json
+2026-12-17 19:07:09.600 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_front/IMG_20261215_105104.txt
+2026-12-17 19:07:09.600 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=0 最高=luowen(0.97) 用时=14133ms
+2026-12-17 19:07:09.600 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_front/IMG_20261215_105104.png
+2026-12-17 19:07:09.600 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_front/IMG_20261215_105104.png
+2026-12-17 19:07:09.600 [INFO ] [business_layer.cpp:403] [批量][w2] 62/90 IMG_20261215_105104.jpg → 成功 4 个目标 最高=luowen(0.97) 用时=14289ms
+2026-12-17 19:07:09.611 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w2.json
+2026-12-17 19:07:14.737 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_front/IMG_20261215_105107.txt
+2026-12-17 19:07:14.738 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=0 最高=luowen(0.96) 用时=14561ms
+2026-12-17 19:07:14.738 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_front/IMG_20261215_105107.png
+2026-12-17 19:07:14.738 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_front/IMG_20261215_105107.png
+2026-12-17 19:07:14.738 [INFO ] [business_layer.cpp:403] [批量][w1] 63/90 IMG_20261215_105107.jpg → 成功 4 个目标 最高=luowen(0.96) 用时=14740ms
+2026-12-17 19:07:14.751 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w1.json
+2026-12-17 19:07:22.319 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_front/IMG_20261215_105116.txt
+2026-12-17 19:07:22.319 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=0 最高=luowen(0.97) 用时=14245ms
+2026-12-17 19:07:22.319 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_front/IMG_20261215_105116.png
+2026-12-17 19:07:22.319 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_front/IMG_20261215_105116.png
+2026-12-17 19:07:22.319 [INFO ] [business_layer.cpp:403] [批量][w0] 64/90 IMG_20261215_105116.jpg → 成功 4 个目标 最高=luowen(0.97) 用时=14413ms
+2026-12-17 19:07:22.330 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w0.json
+2026-12-17 19:07:23.290 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_front/IMG_20261215_105441.txt
+2026-12-17 19:07:23.290 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=0 最高=luowen(0.96) 用时=13533ms
+2026-12-17 19:07:23.290 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_front/IMG_20261215_105441.png
+2026-12-17 19:07:23.290 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_front/IMG_20261215_105441.png
+2026-12-17 19:07:23.290 [INFO ] [business_layer.cpp:403] [批量][w2] 65/90 IMG_20261215_105441.jpg → 成功 4 个目标 最高=luowen(0.96) 用时=13690ms
+2026-12-17 19:07:23.301 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w2.json
+2026-12-17 19:07:27.318 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_front/IMG_20261215_112811.txt
+2026-12-17 19:07:27.319 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=1 最高=noluowen(0.97) 用时=12431ms
+2026-12-17 19:07:27.319 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_front/IMG_20261215_112811.png
+2026-12-17 19:07:27.319 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_front/IMG_20261215_112811.png
+2026-12-17 19:07:27.319 [INFO ] [business_layer.cpp:403] [批量][w1] 66/90 IMG_20261215_112811.jpg → 成功 4 个目标 最高=noluowen(0.97) 用时=12580ms
+2026-12-17 19:07:27.329 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w1.json
+2026-12-17 19:07:35.447 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_front/IMG_20261215_112830.txt
+2026-12-17 19:07:35.447 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=1 最高=noluowen(0.97) 用时=12934ms
+2026-12-17 19:07:35.447 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_front/IMG_20261215_112830.png
+2026-12-17 19:07:35.447 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_front/IMG_20261215_112830.png
+2026-12-17 19:07:35.447 [INFO ] [business_layer.cpp:403] [批量][w0] 67/90 IMG_20261215_112830.jpg → 成功 4 个目标 最高=noluowen(0.97) 用时=13128ms
+2026-12-17 19:07:35.460 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w0.json
+2026-12-17 19:07:36.901 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_front/IMG_20261215_112907.txt
+2026-12-17 19:07:36.902 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=1 最高=noluowen(0.98) 用时=13460ms
+2026-12-17 19:07:36.902 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_front/IMG_20261215_112907.png
+2026-12-17 19:07:36.902 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_front/IMG_20261215_112907.png
+2026-12-17 19:07:36.902 [INFO ] [business_layer.cpp:403] [批量][w2] 68/90 IMG_20261215_112907.jpg → 成功 4 个目标 最高=noluowen(0.98) 用时=13611ms
+2026-12-17 19:07:36.912 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w2.json
+2026-12-17 19:07:40.819 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_front/IMG_20261215_112911.txt
+2026-12-17 19:07:40.819 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=1 最高=noluowen(0.97) 用时=13351ms
+2026-12-17 19:07:40.819 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_front/IMG_20261215_112911.png
+2026-12-17 19:07:40.819 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_front/IMG_20261215_112911.png
+2026-12-17 19:07:40.819 [INFO ] [business_layer.cpp:403] [批量][w1] 69/90 IMG_20261215_112911.jpg → 成功 4 个目标 最高=noluowen(0.97) 用时=13499ms
+2026-12-17 19:07:40.829 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top_front 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w1.json
+2026-12-17 19:07:48.736 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_front/IMG_20261215_112914.txt
+2026-12-17 19:07:48.736 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=1 最高=luowen(0.98) 用时=13072ms
+2026-12-17 19:07:48.737 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_front/IMG_20261215_112914.png
+2026-12-17 19:07:48.737 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_front/IMG_20261215_112914.png
+2026-12-17 19:07:48.737 [INFO ] [business_layer.cpp:403] [批量][w0] 70/90 IMG_20261215_112914.jpg → 成功 4 个目标 最高=luowen(0.98) 用时=13289ms
+2026-12-17 19:07:48.746 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w0.json
+2026-12-17 19:07:50.074 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_front/IMG_20261215_112917.txt
+2026-12-17 19:07:50.074 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=1 最高=luowen(0.97) 用时=13031ms
+2026-12-17 19:07:50.074 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_front/IMG_20261215_112917.png
+2026-12-17 19:07:50.074 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_front/IMG_20261215_112917.png
+2026-12-17 19:07:50.075 [INFO ] [business_layer.cpp:403] [批量][w2] 71/90 IMG_20261215_112917.jpg → 成功 4 个目标 最高=luowen(0.97) 用时=13172ms
+2026-12-17 19:07:50.085 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w2.json
+2026-12-17 19:07:54.362 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_front/IMG_20261215_112919.txt
+2026-12-17 19:07:54.362 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=1 最高=luowen(0.96) 用时=13392ms
+2026-12-17 19:07:54.362 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_front/IMG_20261215_112919.png
+2026-12-17 19:07:54.362 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_front/IMG_20261215_112919.png
+2026-12-17 19:07:54.362 [INFO ] [business_layer.cpp:403] [批量][w1] 72/90 IMG_20261215_112919.jpg → 成功 4 个目标 最高=luowen(0.96) 用时=13543ms
+2026-12-17 19:07:54.373 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w1.json
+2026-12-17 19:08:02.451 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_104108.txt
+2026-12-17 19:08:02.451 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=0 最高=luowen(0.96) 用时=13567ms
+2026-12-17 19:08:02.451 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_104108.png
+2026-12-17 19:08:02.451 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_104108.png
+2026-12-17 19:08:02.451 [INFO ] [business_layer.cpp:403] [批量][w0] 73/90 IMG_20261215_104108.jpg → 成功 4 个目标 最高=luowen(0.96) 用时=13714ms
+2026-12-17 19:08:02.462 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w0.json
+2026-12-17 19:08:03.868 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_104113.txt
+2026-12-17 19:08:03.868 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=0 最高=luowen(0.96) 用时=13636ms
+2026-12-17 19:08:03.869 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_104113.png
+2026-12-17 19:08:03.869 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_104113.png
+2026-12-17 19:08:03.869 [INFO ] [business_layer.cpp:403] [批量][w2] 74/90 IMG_20261215_104113.jpg → 成功 4 个目标 最高=luowen(0.96) 用时=13794ms
+2026-12-17 19:08:03.879 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w2.json
+2026-12-17 19:08:08.539 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_104534.txt
+2026-12-17 19:08:08.539 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=0 最高=luowen(0.98) 用时=14018ms
+2026-12-17 19:08:08.539 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_104534.png
+2026-12-17 19:08:08.539 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_104534.png
+2026-12-17 19:08:08.539 [INFO ] [business_layer.cpp:403] [批量][w1] 75/90 IMG_20261215_104534.jpg → 成功 4 个目标 最高=luowen(0.98) 用时=14176ms
+2026-12-17 19:08:08.549 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w1.json
+2026-12-17 19:08:16.198 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_104543.txt
+2026-12-17 19:08:16.198 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=0 最高=luowen(0.98) 用时=13592ms
+2026-12-17 19:08:16.198 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_104543.png
+2026-12-17 19:08:16.198 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_104543.png
+2026-12-17 19:08:16.198 [INFO ] [business_layer.cpp:403] [批量][w0] 76/90 IMG_20261215_104543.jpg → 成功 4 个目标 最高=luowen(0.98) 用时=13746ms
+2026-12-17 19:08:16.208 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w0.json
+2026-12-17 19:08:18.288 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_104609.txt
+2026-12-17 19:08:18.288 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=0 最高=luowen(0.98) 用时=14252ms
+2026-12-17 19:08:18.288 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_104609.png
+2026-12-17 19:08:18.288 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_104609.png
+2026-12-17 19:08:18.288 [INFO ] [business_layer.cpp:403] [批量][w2] 77/90 IMG_20261215_104609.jpg → 成功 4 个目标 最高=luowen(0.98) 用时=14419ms
+2026-12-17 19:08:18.299 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w2.json
+2026-12-17 19:08:22.793 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_104612.txt
+2026-12-17 19:08:22.793 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=0 最高=luowen(0.96) 用时=14098ms
+2026-12-17 19:08:22.793 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_104612.png
+2026-12-17 19:08:22.793 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_104612.png
+2026-12-17 19:08:22.794 [INFO ] [business_layer.cpp:403] [批量][w1] 78/90 IMG_20261215_104612.jpg → 成功 4 个目标 最高=luowen(0.96) 用时=14254ms
+2026-12-17 19:08:22.806 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w1.json
+2026-12-17 19:08:30.218 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_104815.txt
+2026-12-17 19:08:30.218 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=0 最高=luowen(0.98) 用时=13854ms
+2026-12-17 19:08:30.218 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_104815.png
+2026-12-17 19:08:30.218 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_104815.png
+2026-12-17 19:08:30.218 [INFO ] [business_layer.cpp:403] [批量][w0] 79/90 IMG_20261215_104815.jpg → 成功 4 个目标 最高=luowen(0.98) 用时=14020ms
+2026-12-17 19:08:30.228 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w0.json
+2026-12-17 19:08:32.960 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_104832.txt
+2026-12-17 19:08:32.960 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=0 最高=luowen(0.97) 用时=14509ms
+2026-12-17 19:08:32.960 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_104832.png
+2026-12-17 19:08:32.960 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_104832.png
+2026-12-17 19:08:32.960 [INFO ] [business_layer.cpp:403] [批量][w2] 80/90 IMG_20261215_104832.jpg → 成功 4 个目标 最高=luowen(0.97) 用时=14671ms
+2026-12-17 19:08:32.972 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w2.json
+2026-12-17 19:08:36.886 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_112759.txt
+2026-12-17 19:08:36.886 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=1 最高=noluowen(0.97) 用时=13928ms
+2026-12-17 19:08:36.887 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_112759.png
+2026-12-17 19:08:36.887 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_112759.png
+2026-12-17 19:08:36.887 [INFO ] [business_layer.cpp:403] [批量][w1] 81/90 IMG_20261215_112759.jpg → 成功 4 个目标 最高=noluowen(0.97) 用时=14093ms
+2026-12-17 19:08:36.899 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w1.json
+2026-12-17 19:08:44.192 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_120859.txt
+2026-12-17 19:08:44.192 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=1 最高=noluowen(0.99) 用时=13799ms
+2026-12-17 19:08:44.192 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_120859.png
+2026-12-17 19:08:44.192 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_120859.png
+2026-12-17 19:08:44.192 [INFO ] [business_layer.cpp:403] [批量][w0] 82/90 IMG_20261215_120859.jpg → 成功 4 个目标 最高=noluowen(0.99) 用时=13973ms
+2026-12-17 19:08:44.202 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w0.json
+2026-12-17 19:08:46.741 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_120906.txt
+2026-12-17 19:08:46.741 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=1 最高=luowen(0.96) 用时=13634ms
+2026-12-17 19:08:46.741 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_120906.png
+2026-12-17 19:08:46.741 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_120906.png
+2026-12-17 19:08:46.741 [INFO ] [business_layer.cpp:403] [批量][w2] 83/90 IMG_20261215_120906.jpg → 成功 4 个目标 最高=luowen(0.96) 用时=13780ms
+2026-12-17 19:08:46.752 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w2.json
+2026-12-17 19:08:50.739 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_121214.txt
+2026-12-17 19:08:50.739 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=1 最高=luowen(0.97) 用时=13696ms
+2026-12-17 19:08:50.739 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_121214.png
+2026-12-17 19:08:50.739 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_121214.png
+2026-12-17 19:08:50.739 [INFO ] [business_layer.cpp:403] [批量][w1] 84/90 IMG_20261215_121214.jpg → 成功 4 个目标 最高=luowen(0.97) 用时=13852ms
+2026-12-17 19:08:50.750 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w1.json
+2026-12-17 19:08:58.256 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_121356.txt
+2026-12-17 19:08:58.256 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=1 最高=luowen(0.97) 用时=13903ms
+2026-12-17 19:08:58.256 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_121356.png
+2026-12-17 19:08:58.256 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_121356.png
+2026-12-17 19:08:58.256 [INFO ] [business_layer.cpp:403] [批量][w0] 85/90 IMG_20261215_121356.jpg → 成功 4 个目标 最高=luowen(0.97) 用时=14063ms
+2026-12-17 19:08:58.266 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w0.json
+2026-12-17 19:09:00.754 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_122534.txt
+2026-12-17 19:09:00.754 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=1 最高=luowen(0.97) 用时=13856ms
+2026-12-17 19:09:00.754 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_122534.png
+2026-12-17 19:09:00.754 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_122534.png
+2026-12-17 19:09:00.754 [INFO ] [business_layer.cpp:403] [批量][w2] 86/90 IMG_20261215_122534.jpg → 成功 4 个目标 最高=luowen(0.97) 用时=14013ms
+2026-12-17 19:09:00.766 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w2.json
+2026-12-17 19:09:03.972 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_122536.txt
+2026-12-17 19:09:03.972 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=1 最高=luowen(0.97) 用时=13088ms
+2026-12-17 19:09:03.972 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_122536.png
+2026-12-17 19:09:03.972 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_122536.png
+2026-12-17 19:09:03.972 [INFO ] [business_layer.cpp:403] [批量][w1] 87/90 IMG_20261215_122536.jpg → 成功 4 个目标 最高=luowen(0.97) 用时=13233ms
+2026-12-17 19:09:03.984 [INFO ] [ai_service.cpp:965] [AI] 推理配置：机位=top_rear 模型=yolov8_check_fp_1216.rknn 缺陷类=5 正常类=10 区域=0 策略=/tmp/check_policy_646895_w1.json
+2026-12-17 19:09:12.464 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_122538.txt
+2026-12-17 19:09:12.465 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=1 最高=luowen(0.96) 用时=14058ms
+2026-12-17 19:09:12.465 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_122538.png
+2026-12-17 19:09:12.465 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_122538.png
+2026-12-17 19:09:12.465 [INFO ] [business_layer.cpp:403] [批量][w0] 88/90 IMG_20261215_122538.jpg → 成功 4 个目标 最高=luowen(0.96) 用时=14208ms
+2026-12-17 19:09:14.358 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_122543.txt
+2026-12-17 19:09:14.358 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=1 最高=luowen(0.95) 用时=13462ms
+2026-12-17 19:09:14.358 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_122543.png
+2026-12-17 19:09:14.358 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_122543.png
+2026-12-17 19:09:14.358 [INFO ] [business_layer.cpp:403] [批量][w2] 89/90 IMG_20261215_122543.jpg → 成功 4 个目标 最高=luowen(0.95) 用时=13603ms
+2026-12-17 19:09:17.613 [INFO ] [ai_service.cpp:1180] [AI] 结果文本: /home/ztl/program/Check/check_test_1216/photo/result_txt/top_rear/IMG_20261215_122548.txt
+2026-12-17 19:09:17.613 [INFO ] [ai_service.cpp:1092] [AI] 识别完成：4 个目标 缺陷框=1 最高=luowen(0.96) 用时=13408ms
+2026-12-17 19:09:17.613 [INFO ] [ai_service.cpp:1094] [AI] 结果图=/home/ztl/program/Check/check_test_1216/photo/result/top_rear/IMG_20261215_122548.png
+2026-12-17 19:09:17.613 [INFO ] [ai_service.cpp:1096] [AI] 缺陷图=/home/ztl/program/Check/check_test_1216/photo/result_defect/top_rear/IMG_20261215_122548.png
+2026-12-17 19:09:17.613 [INFO ] [business_layer.cpp:403] [批量][w1] 90/90 IMG_20261215_122548.jpg → 成功 4 个目标 最高=luowen(0.96) 用时=13640ms
+2026-12-17 19:09:17.642 [INFO ] [business_layer.cpp:438] [批量] 完成：成功 90 张，失败 0 张，检出目标合计 323，总耗时 410967ms（3 workers，CPU 1,2,3）
+2026-12-17 19:09:17.727 [INFO ] [guard.cpp:546] 保护机制已停止

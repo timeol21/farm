@@ -36,6 +36,7 @@ const char* toString(DeviceType type)
         case DeviceType::GATEWAY:        return "GATEWAY";
         case DeviceType::GPIO_LIGHT:     return "GPIO_LIGHT";
         case DeviceType::CONVEYOR:       return "CONVEYOR";
+        case DeviceType::PROBE:          return "PROBE";
         case DeviceType::UNKNOWN:        break;
     }
     return "UNKNOWN";
@@ -63,6 +64,7 @@ DeviceType deviceTypeFromString(const std::string& name)
     if (strcasecmp(name.c_str(), "GATEWAY") == 0)        return DeviceType::GATEWAY;
     if (strcasecmp(name.c_str(), "GPIO_LIGHT") == 0)     return DeviceType::GPIO_LIGHT;
     if (strcasecmp(name.c_str(), "CONVEYOR") == 0)       return DeviceType::CONVEYOR;
+    if (strcasecmp(name.c_str(), "PROBE") == 0)          return DeviceType::PROBE;
     return DeviceType::UNKNOWN;
 }
 

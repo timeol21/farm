@@ -1,6 +1,7 @@
 #ifndef CHECK_BUSINESS_LAYER_H
 #define CHECK_BUSINESS_LAYER_H
 
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -16,6 +17,7 @@ namespace check
 {
 
 class DeviceManager;
+class FlowPlant;
 
 /*
     业务层 · 层聚合入口
@@ -45,6 +47,14 @@ public:
     */
     bool inspectOnce(bool dryRun);
 
+    /*
+        无硬件联调入口（--flow-test）：
+        用仿真产线（FlowPlant）代替 PLC 探头与电机，把"上料→检测→合格送出 /
+        不合格退回→人工拿走→继续"整条流程跑若干件，跑完或超时返回。
+        返回 true 表示目标件数全部走完。
+    */
+    bool flowTest(int maxSeconds);
+
     HallService& hall() { return hall_; }
 
 private:
@@ -61,6 +71,7 @@ private:
     InspectionService inspection_;   // 依赖 device_ 之后，因为它要用 devices_ 与 ai_
     HallService     hall_;
     TimerService    timer_;
+    std::unique_ptr<FlowPlant> plant_;   // 仅 --flow-test 时存在
     bool            started_ = false;
 };
 

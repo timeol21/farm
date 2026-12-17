@@ -1,0 +1,241 @@
+{
+    "_comment": "标签与模型策略（2026-12-16 起适配 15 类模型与 8 个固定机位）。顶层是全局默认，positions.<机位> 可覆盖 defect_labels/ok_labels/model/labels。",
+    "_comment_positions": "8 个机位 = photo/raw 下的一级目录名：top_rear(顶部后) top_front(顶部前) top(顶部) back(后) left(正左) right(正右) right_rear(右后) left_front(左前)。",
+    "_comment_lists": "defect_labels = 识别到就算有缺陷，客户图画红框+「有缺陷」；ok_labels = 识别到算正常，客户图完全不画；两个名单都没匹配到 = unknown 处理。",
+    "_comment_model": "model = 默认 rknn 模型（相对项目根）。当前默认 fp：models/yolov8_check_fp_1216.rknn；int8 备选：models/yolov8_check_i8_1216.rknn。labels = 对应类别名文件（每行一个类名，顺序与模型输出一致）。",
+    "_comment_conf": "min_confidence_defect/min_confidence_result：0 = 不过滤。unknown：skip=不画并告警（默认）/ defect=按缺陷画。",
+    "_comment_regions": "区域(ROI)规则：每个机位可选 regions 数组，按顺序匹配；元素形如 {\"name\":\"下半区域\",\"rect\":[x1,y1,x2,y2],\"defect_labels\":[...],\"ok_labels\":[...]}。rect 为原图宽高百分比 0~100（左上原点，x1<x2、y1<y2）；判定取检测框中心点，按顺序第一个包含中心点的区域生效（含边界，重叠时排前的优先）。命中区域内先查 region.defect_labels（缺陷）、再查 region.ok_labels（正常），两边都没有该标签则回退该机位/顶层 default 名单，再没有走 unknown。中心点不在任何区域则直接按机位默认名单。区域只在调试图 out.png 画绿框，客户图不画。",
+    "model": "models/yolov8_check_fp_1216.rknn",
+    "labels": "models/check_labels_list.txt",
+    "defect_labels": [
+        "noluowen",
+        "noluomao",
+        "nojiaohuance",
+        "nojiaozuoshang",
+        "nojiaozuoxia"
+    ],
+    "ok_labels": [
+        "luowen",
+        "jiaoquan",
+        "jiaohuan",
+        "luomao",
+        "jiaohuance",
+        "jiaohuanhou",
+        "jiaozuoshang",
+        "jiaozuoxia",
+        "jiaoyoushang",
+        "jiaoyouxia"
+    ],
+    "unknown": "skip",
+    "min_confidence_defect": 0.0,
+    "min_confidence_result": 0.0,
+    "positions": {
+        "top_rear": {
+            "model": "models/yolov8_check_fp_1216.rknn",
+            "labels": "models/check_labels_list.txt",
+            "defect_labels": [
+                "noluowen",
+                "noluomao",
+                "nojiaohuance",
+                "nojiaozuoshang",
+                "nojiaozuoxia"
+            ],
+            "ok_labels": [
+                "luowen",
+                "jiaoquan",
+                "jiaohuan",
+                "luomao",
+                "jiaohuance",
+                "jiaohuanhou",
+                "jiaozuoshang",
+                "jiaozuoxia",
+                "jiaoyoushang",
+                "jiaoyouxia"
+            ],
+            "regions": []
+        },
+        "top_front": {
+            "model": "models/yolov8_check_fp_1216.rknn",
+            "labels": "models/check_labels_list.txt",
+            "defect_labels": [
+                "noluowen",
+                "noluomao",
+                "nojiaohuance",
+                "nojiaozuoshang",
+                "nojiaozuoxia"
+            ],
+            "ok_labels": [
+                "luowen",
+                "jiaoquan",
+                "jiaohuan",
+                "luomao",
+                "jiaohuance",
+                "jiaohuanhou",
+                "jiaozuoshang",
+                "jiaozuoxia",
+                "jiaoyoushang",
+                "jiaoyouxia"
+            ],
+            "regions": []
+        },
+        "top": {
+            "model": "models/yolov8_check_fp_1216.rknn",
+            "labels": "models/check_labels_list.txt",
+            "defect_labels": [
+                "noluowen",
+                "noluomao",
+                "nojiaohuance",
+                "nojiaozuoshang",
+                "nojiaozuoxia"
+            ],
+            "ok_labels": [
+                "luowen",
+                "jiaoquan",
+                "jiaohuan",
+                "luomao",
+                "jiaohuance",
+                "jiaohuanhou",
+                "jiaozuoshang",
+                "jiaozuoxia",
+                "jiaoyoushang",
+                "jiaoyouxia"
+            ],
+            "regions": [
+                {
+                    "name": "下半区域",
+                    "rect": [
+                        0,
+                        50,
+                        100,
+                        100
+                    ],
+                    "defect_labels": [
+                        "luowen"
+                    ],
+                    "ok_labels": []
+                }
+            ]
+        },
+        "back": {
+            "model": "models/yolov8_check_fp_1216.rknn",
+            "labels": "models/check_labels_list.txt",
+            "defect_labels": [
+                "noluowen",
+                "noluomao",
+                "nojiaohuance",
+                "nojiaozuoshang",
+                "nojiaozuoxia"
+            ],
+            "ok_labels": [
+                "luowen",
+                "jiaoquan",
+                "jiaohuan",
+                "luomao",
+                "jiaohuance",
+                "jiaohuanhou",
+                "jiaozuoshang",
+                "jiaozuoxia",
+                "jiaoyoushang",
+                "jiaoyouxia"
+            ],
+            "regions": []
+        },
+        "left": {
+            "model": "models/yolov8_check_fp_1216.rknn",
+            "labels": "models/check_labels_list.txt",
+            "defect_labels": [
+                "noluowen",
+                "noluomao",
+                "nojiaohuance",
+                "nojiaozuoshang",
+                "nojiaozuoxia"
+            ],
+            "ok_labels": [
+                "luowen",
+                "jiaoquan",
+                "jiaohuan",
+                "luomao",
+                "jiaohuance",
+                "jiaohuanhou",
+                "jiaozuoshang",
+                "jiaozuoxia",
+                "jiaoyoushang",
+                "jiaoyouxia"
+            ],
+            "regions": []
+        },
+        "right": {
+            "model": "models/yolov8_check_fp_1216.rknn",
+            "labels": "models/check_labels_list.txt",
+            "defect_labels": [
+                "noluowen",
+                "noluomao",
+                "nojiaohuance",
+                "nojiaozuoshang",
+                "nojiaozuoxia"
+            ],
+            "ok_labels": [
+                "luowen",
+                "jiaoquan",
+                "jiaohuan",
+                "luomao",
+                "jiaohuance",
+                "jiaohuanhou",
+                "jiaozuoshang",
+                "jiaozuoxia",
+                "jiaoyoushang",
+                "jiaoyouxia"
+            ],
+            "regions": []
+        },
+        "right_rear": {
+            "model": "models/yolov8_check_fp_1216.rknn",
+            "labels": "models/check_labels_list.txt",
+            "defect_labels": [
+                "noluowen",
+                "noluomao",
+                "nojiaohuance",
+                "nojiaozuoshang",
+                "nojiaozuoxia"
+            ],
+            "ok_labels": [
+                "luowen",
+                "jiaoquan",
+                "jiaohuan",
+                "luomao",
+                "jiaohuance",
+                "jiaohuanhou",
+                "jiaozuoshang",
+                "jiaozuoxia",
+                "jiaoyoushang",
+                "jiaoyouxia"
+            ],
+            "regions": []
+        },
+        "left_front": {
+            "model": "models/yolov8_check_fp_1216.rknn",
+            "labels": "models/check_labels_list.txt",
+            "defect_labels": [
+                "noluowen",
+                "noluomao",
+                "nojiaohuance",
+                "nojiaozuoshang",
+                "nojiaozuoxia"
+            ],
+            "ok_labels": [
+                "luowen",
+                "jiaoquan",
+                "jiaohuan",
+                "luomao",
+                "jiaohuance",
+                "jiaohuanhou",
+                "jiaozuoshang",
+                "jiaozuoxia",
+                "jiaoyoushang",
+                "jiaoyouxia"
+            ],
+            "regions": []
+        }
+    },
+    "regions": []
+}

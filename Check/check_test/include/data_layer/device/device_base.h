@@ -12,6 +12,7 @@ namespace check
 class NetworkGatewayService;
 class FrameBuffer;
 class DeviceDataBuffer;
+class DeviceManager;
 
 /*
     数据层 · 设备父类
@@ -47,6 +48,14 @@ public:
 
     // 轮询一次（由 DeviceManager 轮询线程调用）
     virtual bool poll();
+
+    /*
+        依赖绑定：设备表装载完成后由 DeviceManager 统一调用。
+        用于"设备依赖另一台设备"的情形（如探头挂在某台 PLC 上），
+        避免工厂创建时反向依赖 DeviceManager 造成循环依赖。
+        默认空实现，不关心的设备不用覆盖。
+    */
+    virtual void bind(DeviceManager& manager) { (void)manager; }
 
 protected:
     // 子类更新自身缓存

@@ -3,7 +3,7 @@
 
 #include <stdint.h>
 
-#define SWAP16(x) (((x >> 8) & 0xff) | ((x & 0xff ) << 8))   /*¸ßµÍ×Ö½Ú½»»»*/
+#define SWAP16(x) (((x >> 8) & 0xff) | ((x & 0xff ) << 8))   /*é«˜ä½Žå­—èŠ‚äº¤æ¢*/
 
 #define SWAP32(x)		((((x) & 0x000000ff) << 24) | \
 				 (((x) & 0x0000ff00) <<  8) | \

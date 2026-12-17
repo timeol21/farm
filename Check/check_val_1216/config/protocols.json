@@ -1,0 +1,39 @@
+{
+    "_comment": "对外协议通道。与设备无关，由上位机对接方式决定。enabled=false 的通道不启动。",
+
+    "web": {
+        "enabled": true,
+        "bind": "0.0.0.0",
+        "port": 8080,
+        "max_conn": 32,
+        "read_timeout_ms": 5000,
+        "auth": {
+            "enabled": false,
+            "token": ""
+        }
+    },
+
+    "mqtt": {
+        "enabled": true,
+        "broker": "127.0.0.1",
+        "port": 1883,
+        "client_id": "check-A-01",
+        "username": "",
+        "password": "",
+        "keepalive_s": 60,
+        "qos": 1,
+        "topic_prefix": "check/A01/",
+        "reconnect_ms": 5000,
+        "recv_queue_size": 512,
+        "send_queue_size": 512
+    },
+
+    "tcp": {
+        "enabled": false,
+        "bind": "0.0.0.0",
+        "port": 9000,
+        "framing": "length_prefix",
+        "max_conn": 8,
+        "heartbeat_ms": 30000
+    }
+}

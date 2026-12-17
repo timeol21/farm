@@ -15,7 +15,7 @@ portinfo_t sPortInfo =
 		'0',                            // parity: none   
 		'1',                            // stopbit: 1   
 		 0 ,                         // reserved   
-		1024                              //串口一次往设备节点写入的长度，波特率越小，值应越小
+		1024                              //涓插彛涓�娆″線璁惧鑺傜偣鍐欏叆鐨勯暱搴︼紝娉㈢壒鐜囪秺灏忥紝鍊煎簲瓒婂皬
 };
 
 uint8_t* getResolutionCommand(

@@ -1,0 +1,30 @@
+{
+    "_comment_1": "标签策略：决定客户图（out_defect.png）上哪些类画红框+「有缺陷」、哪些不画。改完直接生效，不用重新编译。",
+    "_comment_2": "defect_labels = 识别到就算有缺陷，画红框+「有缺陷」（不写类别名、不写置信度）。",
+    "_comment_3": "ok_labels = 识别到算正常，客户图上完全不画：无框、无类别名、无置信度。",
+    "_comment_4": "调试图 out.png 不受这两个名单影响，始终全量画蓝框+类别名+置信度，供技术人员看模型真实输出。",
+    "_comment_5": "unknown：标签名在两个名单里都没匹配到时怎么办（多半是拼写错误）。skip = 不画并打警告（默认）；defect = 仍按缺陷画。",
+    "_comment_6": "min_confidence_defect：客户图置信度下限。当前 0 = 不过滤。想滤掉明显噪声框可改成 0.35。",
+    "_comment_7": "min_confidence_result：调试图置信度下限。当前 0 = 不过滤。",
+    "_comment_8": "类名必须与 model/coco_80_labels_list.txt 里的完全一致（区分大小写）。",
+
+    "defect_labels": [
+        "luowen",
+        "jiaoquan",
+        "jiaohuan",
+        "luowence",
+        "luomaoce",
+        "jiaohuance",
+        "jiaohuanhou",
+        "jiaozuoshang",
+        "jiaozuoxia",
+        "jiaoyoushang",
+        "jiaoyouxia"
+    ],
+
+    "ok_labels": [],
+
+    "unknown": "skip",
+    "min_confidence_defect": 0.0,
+    "min_confidence_result": 0.0
+}

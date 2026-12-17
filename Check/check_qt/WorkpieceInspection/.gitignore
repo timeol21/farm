@@ -1,0 +1,17 @@
+# Qt/qmake 构建产物
+build/
+*.o
+moc_*.cpp
+moc_*.h
+qrc_*.cpp
+ui_*.h
+Makefile
+Makefile.*
+*.pro.user
+*.pro.user.*
+WorkpieceInspection
+WorkpieceInspection.exe
+
+# 运行期生成的配置
+*.ini
+.build_flags

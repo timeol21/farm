@@ -1,0 +1,62 @@
+{
+    "_comment": "盒子自身配置。与物理设备、对外协议无关，一次配好基本不再改动。所有相对路径均相对项目根目录。",
+
+    "box": {
+        "id": "BOX-A-01",
+        "name": "工件缺陷检测盒",
+        "line": "A",
+        "station": "OP10"
+    },
+
+    "log": {
+        "dir": "log",
+        "level": "info",
+        "console": true,
+        "max_file_mb": 20,
+        "max_files": 10
+    },
+
+    "resource": {
+        "check_interval_ms": 5000,
+
+        "memory": {
+            "watch_process_mb": 800,
+            "warn_percent": 75,
+            "limit_percent": 90,
+            "on_limit": "reject_new_task"
+        },
+
+        "disk": {
+            "watch_paths": ["photo", "log"],
+            "min_free_mb": 2048,
+            "warn_percent": 80,
+            "on_limit": "stop_saving"
+        },
+
+        "temperature": {
+            "warn_celsius": 75,
+            "limit_celsius": 85
+        }
+    },
+
+    "storage": {
+        "_comment": "按小时分区：photo/<raw|result|archive>/<相机>/<YYYYMMDD_HH>/。retention_hours 决定保留多久，超时的整个小时目录被删除。板端 eMMC 剩余约 18G，全量存图约 11G/天，故默认 24 小时；磁盘更大的设备可调大。",
+        "raw_dir": "photo/raw",
+        "result_dir": "photo/result",
+        "result_defect_dir": "photo/result_defect",
+        "archive_dir": "photo/archive",
+        "partition": "hour",
+        "retention_hours": 24,
+        "cleanup_interval_ms": 600000,
+        "cleanup_on_start": true
+    },
+
+    "timer": {
+        "heartbeat_ms": 5000,
+        "health_report_ms": 60000
+    },
+
+    "selftest": {
+        "device_id": "cam_front"
+    }
+}

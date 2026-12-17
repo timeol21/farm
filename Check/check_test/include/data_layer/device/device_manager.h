@@ -1,6 +1,7 @@
 #ifndef CHECK_DATA_DEVICE_MANAGER_H
 #define CHECK_DATA_DEVICE_MANAGER_H
 
+#include <cstdint>
 #include <map>
 #include <memory>
 #include <mutex>
@@ -59,6 +60,10 @@ private:
 
     mutable std::mutex                                  mutex_;
     std::map<DeviceId, std::unique_ptr<DeviceBase> >    table_;
+
+    // 每台设备的下次轮询时刻（毫秒）。各设备按自己的 poll_interval_ms 采样，
+    // 不能统一用一个周期：探头要 20 ms 才抓得住短脉冲，相机 1000 ms 就够。
+    std::map<DeviceId, uint64_t>                        nextPollMs_;
 
     std::thread                                         pollThread_;
     bool                                                polling_ = false;

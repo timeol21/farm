@@ -1,0 +1,2 @@
+ts,method,size,elapsed_s,bytes,bpp,sobel,cpu_pct,rss_kb,file
+2026-12-09 09:56:52,yuyv,1920x1080,10.36,234123,0.90,41.2007,0,84168,yuyv_1920x1080_1.jpg

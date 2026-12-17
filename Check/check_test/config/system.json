@@ -50,6 +50,25 @@
         "cleanup_on_start": true
     },
 
+    "flow": {
+        "_comment": "自动检测流程（探头触发式）。enabled=false 时退回单次模式（只认 cmd.inspect.start / --inspect）。three ids 必须与 devices.json 一致。tick_ms 是状态机采样周期，20ms 足够快且不占 CPU。test_pieces / test_ng_every 只给 --flow-test 用。",
+        "enabled": true,
+        "conveyor_id": "conveyor_main",
+        "inlet_probe_id": "probe_inlet",
+        "station_probe_id": "probe_station",
+        "tick_ms": 20,
+
+        "test_pieces": 4,
+        "test_ng_every": 2
+    },
+
+    "stub": {
+        "_comment": "全桩模式（--stub）专用：无相机 / 无 PLC / 无传感器 / 无电机驱动时，用虚拟产线 + 桩相机 + AI 桩把整条链路跑起来。ng_every = 每 N 件注入一次不合格（0 表示全部合格）；pieces = 上料上限，0 表示不限（连续生产）。生产运行时本段不生效。",
+        "enabled": true,
+        "ng_every": 2,
+        "pieces": 0
+    },
+
     "timer": {
         "heartbeat_ms": 5000,
         "health_report_ms": 60000

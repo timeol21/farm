@@ -85,6 +85,19 @@ public:
                                       DeviceDataBuffer& dataBuffer) const override;
 };
 
+// 探头：产出真实的 ProbeDevice（信号来自所属 PLC 的 X 点）
+class ProbeFactory : public DeviceFactory
+{
+public:
+    DeviceType type() const override { return DeviceType::PROBE; }
+    const char* name() const override { return "ProbeFactory"; }
+
+    std::unique_ptr<DeviceBase> create(const DeviceSpec& spec,
+                                      NetworkGatewayService& gateway,
+                                      FrameBuffer& frameBuffer,
+                                      DeviceDataBuffer& dataBuffer) const override;
+};
+
 } // namespace check
 
 #endif // CHECK_DATA_BUILTIN_FACTORIES_H

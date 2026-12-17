@@ -20,7 +20,8 @@ enum class DeviceType
     PLC,                // PLC / Modbus
     GATEWAY,            // 网关类（含子设备）
     GPIO_LIGHT,         // GPIO 报警灯 / 指示灯
-    CONVEYOR            // 传输带（全系统唯一，正转送料 / 反转退料）
+    CONVEYOR,           // 传输带（全系统唯一，正转送料 / 反转退料）
+    PROBE               // 探头 / 光电开关（从 PLC 输入点 X* 取信号，不独立占串口）
 };
 
 // 设备状态

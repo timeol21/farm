@@ -18,6 +18,7 @@
 
 #include "common/config/config_manager.h"
 #include "common/log/logger.h"
+#include "common/stub_mode.h"
 #include "common/paths/paths.h"
 #include "nlohmann/json.hpp"
 
@@ -262,6 +263,36 @@ AiService::DetectResult AiService::detect(const Frame& frame)
     DetectResult result;
     result.label  = "NONE";
     result.detail = "{}";
+
+    /*
+        全桩模式：不调 rknn_yolov5_demo，也不检查推理环境。
+        按"每一步都完成好了"的约定返回：推理成功、0 个目标（即合格）。
+        不合格分支不在这里注入——判定由 InspectionService 按 stub.ng_every 注入，
+        这样"AI 成功"与"判定为 NG"两件事不会被混为一谈。
+    */
+    if (StubMode::enabled())
+    {
+        result.ok         = true;
+        result.label      = "STUB";
+        result.score      = 0.0f;
+        result.count      = 0;
+        result.detail     = "{\"stub\":true,\"inference\":\"skipped\",\"objects\":0}";
+        result.resultText = writeResultText(frame.sourcePath, result, 0);
+
+        static int stubLogged = 0;
+        if (stubLogged < 3)
+        {
+            ++stubLogged;
+            LOG_INFO("[AI] 桩模式：未执行推理，按合格返回（图像=%s）",
+                     frame.sourcePath.empty() ? "-" : frame.sourcePath.c_str());
+        }
+        else
+        {
+            LOG_DEBUG("[AI] 桩模式：按合格返回（图像=%s）",
+                      frame.sourcePath.empty() ? "-" : frame.sourcePath.c_str());
+        }
+        return result;
+    }
 
     if (!checkEngine())
     {

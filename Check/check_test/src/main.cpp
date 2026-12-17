@@ -14,6 +14,7 @@
 #include "business_layer/business_layer.h"
 #include "common/app/app.h"
 #include "common/buffer/buffer.h"
+#include "common/stub_mode.h"
 #include "data_layer/data_layer.h"
 #include "presentation_layer/presentation_layer.h"
 
@@ -21,8 +22,12 @@ int main(int argc, char** argv)
 {
     using namespace check;
 
+    // 全桩模式必须在任何层初始化之前定下来：设备工厂据此决定产出桩产品
+    const Options options = Options::parse(argc, argv);
+    StubMode::setEnabled(options.stub);
+
     // 只读预检：不初始化任何层，检查环境后立即返回
-    if (Options::parse(argc, argv).preflight)
+    if (options.preflight)
     {
         return App::preflight(argc, argv);
     }
@@ -58,6 +63,11 @@ int main(int argc, char** argv)
         {
             // 现场验证（--inspect）：跑一次真实检测后退出，不进入常驻事件循环
             rc = businessLayer.inspectOnce(false) ? 0 : 1;
+        }
+        else if (App::options().flowTest)
+        {
+            // 无硬件联调（--flow-test）：仿真产线驱动整条自动流程后退出
+            rc = businessLayer.flowTest(90) ? 0 : 1;
         }
         else
         {

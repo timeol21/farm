@@ -221,7 +221,14 @@
                 "reverse_ms": 3000,
                 "settle_ms": 500,
                 "repeat_gap_ms": 2000,
-                "auto_return": true
+                "auto_return": true,
+
+                "forward_timeout_ms": 8000,
+                "reverse_timeout_ms": 8000,
+                "eject_timeout_ms": 4500,
+                "removal_confirm_ms": 800,
+                "reverse_min_ms": 3000,
+                "fault_recover_ms": 5000
             },
 
             "gpio": {
@@ -298,25 +305,58 @@
         },
 
         {
+            "_comment": "主控 PLC：Modbus RTU over RS485。报文格式取自现场验证过的 read_water_level.cpp（站号1 / 功能码0x01 / 起始0x0400 / 读8点）。X0 是数据 bit0，X1 是 bit1，X2 是 bit2。端口按现场 485 转接线改（ttyS3/ttyS4 常见）。",
             "id": "plc_main",
             "name": "主控 PLC",
             "type": "PLC",
-            "enabled": false,
-            "poll_interval_ms": 500,
+            "enabled": true,
+            "poll_interval_ms": 50,
 
-            "network": {
-                "endpoint": "192.168.3.10:502",
-                "protocol": "MODBUS_TCP",
-                "timeout_ms": 3000
+            "plc": {
+                "port": "/dev/ttyS4",
+                "baudrate": 9600,
+                "databits": 8,
+                "parity": "none",
+                "stopbits": 1,
+                "slave_id": 1,
+                "function": 1,
+                "coil_base": "0x0400",
+                "coil_count": 8,
+                "timeout_ms": 200,
+                "debug": false
             }
         },
 
         {
-            "id": "plc_main_coil_1",
-            "name": "剔除信号线圈",
-            "type": "PLC",
-            "enabled": false,
-            "parent_id": "plc_main"
+            "_comment": "入口探头 P1，接 PLC 的 X1。工件到达时 X1 有电 → 业务层正转送料。",
+            "id": "probe_inlet",
+            "name": "入口探头(P1/X1)",
+            "type": "PROBE",
+            "enabled": true,
+            "poll_interval_ms": 20,
+
+            "probe": {
+                "plc_id": "plc_main",
+                "point": "X1",
+                "debounce_ms": 40,
+                "active_high": true
+            }
+        },
+
+        {
+            "_comment": "检测位探头 P2，接 PLC 的 X2。工件到达检测位时 X2 有电 → 停电机并开始四机位拍照。",
+            "id": "probe_station",
+            "name": "检测位探头(P2/X2)",
+            "type": "PROBE",
+            "enabled": true,
+            "poll_interval_ms": 20,
+
+            "probe": {
+                "plc_id": "plc_main",
+                "point": "X2",
+                "debounce_ms": 40,
+                "active_high": true
+            }
         }
     ]
 }

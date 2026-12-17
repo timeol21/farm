@@ -1,5 +1,6 @@
 #include "common/config/device_spec_builder.h"
 
+#include <cstdlib>
 #include <fstream>
 
 #include "common/log/logger.h"
@@ -77,6 +78,8 @@ bool DeviceSpecBuilder::build(const nlohmann::json& item, DeviceSpec& out)
     applyImage(item, out);
     applyGpio(item, out);
     applyConveyor(item, out);
+    applyPlc(item, out);
+    applyProbe(item, out);
     normalize(out);
 
     return true;
@@ -193,6 +196,14 @@ void DeviceSpecBuilder::applyConveyor(const nlohmann::json& item, DeviceSpec& ou
     out.conveyor.repeatGapMs = optInt(cv, "repeat_gap_ms", 2000);
     out.conveyor.autoReturn  = optBool(cv, "auto_return", true);
 
+    // 自动流程（探头触发式）的等待上限：0 或负数一律回退默认值
+    out.conveyor.forwardTimeoutMs = optInt(cv, "forward_timeout_ms", 8000);
+    out.conveyor.reverseTimeoutMs = optInt(cv, "reverse_timeout_ms", 8000);
+    out.conveyor.ejectTimeoutMs   = optInt(cv, "eject_timeout_ms", 8000);
+    out.conveyor.removalConfirmMs = optInt(cv, "removal_confirm_ms", 800);
+    out.conveyor.reverseMinMs     = optInt(cv, "reverse_min_ms", 300);
+    out.conveyor.faultRecoverMs   = optInt(cv, "fault_recover_ms", 5000);
+
     // 时长必须是正数，否则流程会出现"零时长送料"这种看不出来的错
     if (out.conveyor.forwardMs <= 0 || out.conveyor.reverseMs <= 0)
     {
@@ -200,6 +211,89 @@ void DeviceSpecBuilder::applyConveyor(const nlohmann::json& item, DeviceSpec& ou
                  out.id.c_str(), out.conveyor.forwardMs, out.conveyor.reverseMs);
         out.conveyor.forwardMs = 3000;
         out.conveyor.reverseMs = 3000;
+    }
+}
+
+/*
+    PLC 段：Modbus RTU over RS485
+    字段全部可选，但 port 必须与现场接线一致；coil_base 支持十进制与 "0x0400" 两种写法。
+*/
+void DeviceSpecBuilder::applyPlc(const nlohmann::json& item, DeviceSpec& out)
+{
+    const nlohmann::json& node = sub(item, "plc");
+    if (node.empty())
+    {
+        return;
+    }
+
+    out.plc.port      = optString(node, "port", "/dev/ttyS4");
+    out.plc.baudrate  = optInt(node, "baudrate", 9600);
+    out.plc.databits  = optInt(node, "databits", 8);
+    out.plc.parity    = optString(node, "parity", "none");
+    out.plc.stopbits  = optInt(node, "stopbits", 1);
+    out.plc.slaveId   = optInt(node, "slave_id", 1);
+    out.plc.function  = optInt(node, "function", 1);
+    out.plc.coilCount = optInt(node, "coil_count", 8);
+    out.plc.timeoutMs = optInt(node, "timeout_ms", 200);
+    out.plc.debug     = optBool(node, "debug", false);
+
+    // 起始地址允许 "0x0400" 字符串或十进制整数
+    if (node.find("coil_base") != node.end())
+    {
+        if (node["coil_base"].is_string())
+        {
+            out.plc.coilBase = (int)::strtol(node["coil_base"].get<std::string>().c_str(), 0, 0);
+        }
+        else if (node["coil_base"].is_number_integer())
+        {
+            out.plc.coilBase = node["coil_base"].get<int>();
+        }
+    }
+
+    if (out.plc.slaveId < 1 || out.plc.slaveId > 247)
+    {
+        LOG_WARN("设备[%s] PLC 站号 %d 非法，回退为 1", out.id.c_str(), out.plc.slaveId);
+        out.plc.slaveId = 1;
+    }
+    if (out.plc.coilCount < 1 || out.plc.coilCount > 64)
+    {
+        LOG_WARN("设备[%s] PLC 读取点数 %d 非法，回退为 8", out.id.c_str(), out.plc.coilCount);
+        out.plc.coilCount = 8;
+    }
+}
+
+/*
+    探头段：只声明"挂在哪个 PLC 的哪个 X 点"，信号由 ProbeDevice 周期读取。
+    点号支持 "X1" / "x1" / "1" 三种写法，统一归一为 X + 序号。
+*/
+void DeviceSpecBuilder::applyProbe(const nlohmann::json& item, DeviceSpec& out)
+{
+    const nlohmann::json& node = sub(item, "probe");
+    if (node.empty())
+    {
+        return;
+    }
+
+    out.probe.plcId      = optString(node, "plc_id", "plc_main");
+    out.probe.point      = optString(node, "point", "X1");
+    out.probe.debounceMs = optInt(node, "debounce_ms", 40);
+    out.probe.activeHigh = optBool(node, "active_high", true);
+
+    if (out.probe.point.empty())
+    {
+        out.probe.point = "X1";
+    }
+    if (out.probe.point[0] == 'x')
+    {
+        out.probe.point[0] = 'X';
+    }
+    if (out.probe.point[0] != 'X')
+    {
+        out.probe.point = "X" + out.probe.point;
+    }
+    if (out.probe.debounceMs < 0)
+    {
+        out.probe.debounceMs = 0;
     }
 }
 

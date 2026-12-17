@@ -1,0 +1,31 @@
+# keepalive.conf — keepalive.sh 的配置
+# 修改后重启守护即可生效（--stop 再 --daemon）
+
+# 要保活的网卡（连 Wi-Fi 就填 wlan0；插网线就填 eth0）
+IFACE=wlan0
+
+# 网关（路由器地址）
+GATEWAY=192.168.3.1
+
+# 需要保活的对端，空格分隔。
+# 填你自己的 PC IP 最有效——它同时维持板端 ARP 与路由器 Wi-Fi 客户端表。
+PEERS="192.168.3.101"
+
+# 保活间隔（秒）。太小会刷日志，太大压不住老化；10~30 都合理
+INTERVAL=15
+
+# 连续多少次 ping 不通判定为断线并触发重连
+FAIL_THRESHOLD=3
+
+# 是否强制"回程走同一块网卡"（1=是）。这是本机问题的关键开关。
+# 本机 eth0/wlan0 同网段，默认路由走 eth0，而 SSH 从 wlan0 进来。
+# 需要 root（免密 sudo 或装成 systemd 服务）；没有 root 时自动跳过，只保活。
+FIX_ROUTE=1
+
+# 断线时的重连命令（按需改）
+RECONNECT_CMD="nmcli device connect wlan0"
+
+# 日志与策略
+LOG=/home/ztl/program/keepalive/keepalive.log
+LOG_MAX_KB=1024
+HEARTBEAT_MIN=30
