@@ -47,7 +47,7 @@ public:
     bool captureOnce(const std::string& cameraId);
 
     /*
-        批量识别（--capture_old）：不使用相机，递归扫描 io.raw_dir（默认 photo/raw）
+        批量识别（--infer）：不使用相机，递归扫描 io.raw_dir（默认 photo/raw）
         下的所有图片（外部设备预拍、按机位放入 photo/raw/<机位>/...），按文件名顺序
         逐张交给 AI 识别并落盘。历史目录 photo/old_photo 不参与。
         结果路径镜像原图相对路径：
@@ -57,7 +57,7 @@ public:
                 photo/result_txt/<机位>/<子目录>/<名>.txt
         返回 true 表示至少有一张且全部识别成功。
     */
-    bool captureOld();
+    bool inferBatch();
 
 private:
     void registerPeriodicTasks();

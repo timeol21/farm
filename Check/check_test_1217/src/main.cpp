@@ -50,21 +50,21 @@ int main(int argc, char** argv)
     const Options opts = Options::parse(argc, argv);
 
     /*
-        仅图片批量识别（--capture_old）：
+        仅图片批量识别（--infer）：
         只加载配置并调用 AI 识别 photo/raw 下用户放入的图片；
         不初始化数据层/表现层、不装载相机设备、不启动定时清理，
         因此不会打开相机、不会创建或清理
         photo/{raw,result,result_defect,archive}/<相机>/<YYYYMMDD_HH> 目录，
         避免自动生成的空小时目录或清理逻辑动到用户按机位放好的图片。
     */
-    if (opts.captureOld)
+    if (opts.inferBatch)
     {
         if (!businessLayer.init())
         {
             App::shutdown();
             return 1;
         }
-        const int batchRc = businessLayer.captureOld() ? 0 : 1;
+        const int batchRc = businessLayer.inferBatch() ? 0 : 1;
         businessLayer.stop();
         App::shutdown();
         return batchRc;

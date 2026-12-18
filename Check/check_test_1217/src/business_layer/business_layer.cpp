@@ -225,13 +225,13 @@ bool BusinessLayer::captureOnce(const std::string& cameraId)
     return r.ok;
 }
 
-bool BusinessLayer::captureOld()
+bool BusinessLayer::inferBatch()
 {
     const Config&     aiCfg  = ConfigManager::instance().ai();
     const std::string rawDir = Paths::resolve(aiCfg.getString("io.raw_dir", "photo/raw"));
 
     /*
-        批量识别（--capture_old）：不使用相机，只递归扫描 photo/raw/<机位>/...，
+        批量识别（--infer）：不使用相机，只递归扫描 photo/raw/<机位>/...，
         也就是外部设备预先拍好、按机位放入的照片；历史目录 photo/old_photo 不再参与，
         避免把不相关的图片也拿去预测。
         输出路径由 logicalRelPath 镜像到：<结果目录>/<机位>/<子目录>/<原名>.*

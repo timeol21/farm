@@ -182,7 +182,11 @@ static int read_image_raw(const char* path, image_buffer_t* image)
 static int write_image_jpeg(const char* path, int quality, const image_buffer_t* image)
 {
     int ret;
-    int jpegSubsamp = TJSAMP_422;
+    /*
+        4:4:4（色度不抽样）：与 quality=100 搭配是 JPEG 中压缩损耗最小的组合；
+        旧值 TJSAMP_422 会做色度抽样，即使 quality=100 仍有色度细节损失。
+    */
+    int jpegSubsamp = TJSAMP_444;
     unsigned char* jpegBuf = NULL;
     unsigned long jpegSize = 0;
     int flags = 0;
@@ -259,7 +263,8 @@ int read_image(const char* path, image_buffer_t* image)
     }
 }
 
-int write_image(const char* path, const image_buffer_t* img)
+int write_image_ex(const char* path, const image_buffer_t* img,
+                   int jpeg_quality, int png_level)
 {
     int ret;
     int width = img->width;
@@ -276,13 +281,16 @@ int write_image(const char* path, const image_buffer_t* img)
     }
     if (strcmp(_ext, ".jpg") == 0 || strcmp(_ext, ".jpeg") == 0 || strcmp(_ext, ".JPG") == 0 ||
         strcmp(_ext, ".JPEG") == 0) {
-        int quality = 95;
-        ret = write_image_jpeg(path, quality, img);
-    } else if (strcmp(_ext, ".png") == 0 | strcmp(_ext, ".PNG") == 0) {
-        /* 12MP 大图在默认压缩级别 8 下编码很慢；降为 1 加速落盘（文件略大） */
-        stbi_write_png_compression_level = 1;
+        if (jpeg_quality < 1) jpeg_quality = 1;
+        if (jpeg_quality > 100) jpeg_quality = 100;
+        ret = write_image_jpeg(path, jpeg_quality, img);
+    } else if (strcmp(_ext, ".png") == 0 || strcmp(_ext, ".PNG") == 0) {
+        /* 12MP 大图默认压缩级别 8 很慢；默认用 1 加速，可通过配置在 0~9 调整 */
+        if (png_level < 0) png_level = 0;
+        if (png_level > 9) png_level = 9;
+        stbi_write_png_compression_level = png_level;
         ret = stbi_write_png(path, width, height, channel, data, 0);
-    } else if (strcmp(_ext, ".data") == 0 | strcmp(_ext, ".DATA") == 0) {
+    } else if (strcmp(_ext, ".data") == 0 || strcmp(_ext, ".DATA") == 0) {
         int size = get_image_size(img);
         ret = write_data_to_file(path, data, size);
     } else {
@@ -290,6 +298,11 @@ int write_image(const char* path, const image_buffer_t* img)
         return -1;
     }
     return ret;
+}
+
+int write_image(const char* path, const image_buffer_t* img)
+{
+    return write_image_ex(path, img, 100, 1);
 }
 
 static int crop_and_scale_image_c(int channel, unsigned char *src, int src_width, int src_height,

@@ -365,7 +365,7 @@ bool startsWith(const std::string& text, const std::string& prefix)
 
     为什么不"跑一次试试"：喂不存在的图片会让 demo 崩溃（实测 SIGSEGV），
     stdout 是块缓冲、崩溃时内容丢失，探测结果不可信；喂真实图片又要跑满一次推理。
-    改为直接扫二进制里的特征字符串——补丁版必然含 "[policy]" 与 "out_defect.png"
+    改为直接扫二进制里的特征字符串——补丁版必然含 "[policy]" 与 "out_defect."
     两个字面量，原厂版没有。读 1MB 文件，微秒级，无副作用。
 */
 bool binaryContains(const std::string& path, const std::string& needle)
@@ -390,7 +390,7 @@ bool binaryContains(const std::string& path, const std::string& needle)
 
 bool supportsPolicyArg(const std::string& exePath)
 {
-    return binaryContains(exePath, "[policy]") && binaryContains(exePath, "out_defect.png");
+    return binaryContains(exePath, "[policy]") && binaryContains(exePath, "out_defect.");
 }
 
 std::string parentDir(const std::string& path)
@@ -421,7 +421,7 @@ std::string replaceExt(const std::string& path, const std::string& newExt)
         <oldDir>/<子目录...>/x.jpg     →  /old/<子目录...>/x.jpg
 
     两种根都不是时返回空串，调用方走 /misc 兜底。
-    这样 --capture（真实相机）与 --capture_old（历史图片）共用同一套归档规则：
+    这样 --capture（真实相机）与 --infer（历史图片）共用同一套归档规则：
     真实相机的目标路径与改造前逐字节一致，历史图片则统一落在 old/ 下，
     不会与相机产出混在一起，也不会被按小时清理误删。
 */
@@ -819,6 +819,23 @@ AiService::DetectResult AiService::detectImpl(const Frame& frame,
                     regionNames.push_back(rname);
                 }
 
+                // ---- 中文标注文字（label_texts）：顶层为底，positions.<机位>.label_texts 逐标签覆盖 ----
+                // 区域级 label_texts 原样留在 regions[i] 里，demo 端优先用区域级，再回退这里。
+                nlohmann::json labelTexts = nlohmann::json::object();
+                if (pj.contains("label_texts") && pj["label_texts"].is_object())
+                {
+                    labelTexts = pj["label_texts"];
+                }
+                if (pos != nullptr && pos->contains("label_texts") && (*pos)["label_texts"].is_object())
+                {
+                    const nlohmann::json& pt = (*pos)["label_texts"];
+                    for (nlohmann::json::const_iterator it = pt.begin(); it != pt.end(); ++it)
+                    {
+                        labelTexts[it.key()] = it.value();
+                    }
+                }
+                flat["label_texts"] = labelTexts;
+
                 flatPolicyText = flat.dump(2);
                 policyDefCount = flat["defect_labels"].size();
                 policyOkCount  = flat["ok_labels"].size();
@@ -886,19 +903,67 @@ AiService::DetectResult AiService::detectImpl(const Frame& frame,
 
     /*
         批量并行模式：runtimeDir 由 BusinessLayer 为每个 worker 单独创建。
-        多个 demo 进程的 cwd 必须互不相同，否则 out.png / out_defect.png 会互相覆盖；
+        多个 demo 进程的 cwd 必须互不相同，否则 out.jpg / out_defect.jpg 会互相覆盖；
         同时 LD_LIBRARY_PATH 用绝对路径，避免它随 cwd 变化找不到库。
     */
     const bool        parallelSlot = !runtimeDir.empty();
     const std::string runCwd       = parallelSlot ? runtimeDir : workDir_;
 
+    /*
+        输出图片格式、JPEG 质量与客户图字号（config/ai.json → io）：
+          io.result_format        调试图（类别名+置信度）：png 或 jpg（兼容 jpeg），默认 jpg
+          io.result_defect_format 客户图（缺陷框+中文标注）：png 或 jpg，默认 jpg
+          io.result_jpeg_quality / io.result_defect_jpeg_quality  JPEG 质量 1~100（默认 100）
+          io.result_defect_font_size  客户图中文单字像素高度（默认 0=自动；16~512，建议 32 的倍数）
+        格式只影响扩展名与编码器：输出 out.<fmt> / out_defect.<fmt>，归档到
+        photo/result/...<原图名>.<fmt> 与 photo/result_defect/...<原图名>.<fmt>。
+    */
+    auto normalizeImgFmt = [](const std::string& v) -> std::string {
+        std::string f = v;
+        for (size_t i = 0; i < f.size(); ++i)
+        {
+            if (f[i] >= 'A' && f[i] <= 'Z') f[i] = (char)(f[i] - 'A' + 'a');
+        }
+        if (f == "jpg" || f == "jpeg") return std::string("jpg");
+        if (f == "png") return std::string("png");
+        return std::string();
+    };
+    auto clampInt = [](int v, int lo, int hi) -> int {
+        if (v < lo) return lo;
+        if (v > hi) return hi;
+        return v;
+    };
+    const std::string rawResultFmt = aiCfg.getString("io.result_format", "jpg");
+    const std::string rawDefectFmt = aiCfg.getString("io.result_defect_format", "jpg");
+    std::string resultFormat = normalizeImgFmt(rawResultFmt);
+    if (resultFormat.empty())
+    {
+        LOG_WARN("[AI] io.result_format=%s 不合法（仅支持 png/jpg），回退 jpg",
+                 rawResultFmt.c_str());
+        resultFormat = "jpg";
+    }
+    std::string defectFormat = normalizeImgFmt(rawDefectFmt);
+    if (defectFormat.empty())
+    {
+        LOG_WARN("[AI] io.result_defect_format=%s 不合法（仅支持 png/jpg），回退 jpg",
+                 rawDefectFmt.c_str());
+        defectFormat = "jpg";
+    }
+    const int resultJpegQ = clampInt(aiCfg.getInt("io.result_jpeg_quality", 100), 1, 100);
+    const int defectJpegQ = clampInt(aiCfg.getInt("io.result_defect_jpeg_quality", 100), 1, 100);
+    int defectFontPx = clampInt(aiCfg.getInt("io.result_defect_font_size", 0), 0, 512);
+    if (defectFontPx > 0 && defectFontPx < 16)
+    {
+        defectFontPx = 16;
+    }
+
     // 先删掉上一轮的结果图，避免把旧图当本轮结果
-    //   out.png        类别名 + 置信度
-    //   out_defect.png 统一"有缺陷"（1125 起新增）
-    const std::string outPng       = runCwd + "/out.png";
-    const std::string outDefectPng = runCwd + "/out_defect.png";
-    ::unlink(outPng.c_str());
-    ::unlink(outDefectPng.c_str());
+    //   out.<result_format>        类别名 + 置信度
+    //   out_defect.<defect_format> 缺陷框 + 中文标注（给客户看）
+    const std::string outResult = runCwd + "/out." + resultFormat;
+    const std::string outDefect = runCwd + "/out_defect." + defectFormat;
+    ::unlink(outResult.c_str());
+    ::unlink(outDefect.c_str());
 
     const std::chrono::steady_clock::time_point begin = std::chrono::steady_clock::now();
     std::string output;
@@ -943,7 +1008,17 @@ AiService::DetectResult AiService::detectImpl(const Frame& frame,
         std::string command;
         command  = "cd '";
         command += runCwd;
-        command += "' && LD_LIBRARY_PATH='";
+        command += "' && CHECK_RESULT_FORMAT='";
+        command += resultFormat;
+        command += "' CHECK_RESULT_JPEG_QUALITY='";
+        command += std::to_string(resultJpegQ);
+        command += "' CHECK_DEFECT_FORMAT='";
+        command += defectFormat;
+        command += "' CHECK_DEFECT_JPEG_QUALITY='";
+        command += std::to_string(defectJpegQ);
+        command += "' CHECK_DEFECT_FONT_SIZE='";
+        command += std::to_string(defectFontPx);
+        command += "' LD_LIBRARY_PATH='";
         command += ldForCmd;
         command += "' '";
         command += exePath_;
@@ -966,6 +1041,10 @@ AiService::DetectResult AiService::detectImpl(const Frame& frame,
                  position.empty() ? "(default)" : position.c_str(),
                  fileNameOf(modelForFrame).c_str(), policyDefCount, policyOkCount,
                  regionNames.size(), appliedPolicy.c_str());
+        LOG_INFO("[AI] 输出格式：调试图=%s(jpeg_q=%d) 客户图=%s(jpeg_q=%d font_px=%d%s)",
+                 resultFormat.c_str(), resultJpegQ,
+                 defectFormat.c_str(), defectJpegQ,
+                 defectFontPx, defectFontPx == 0 ? "/自动" : "");
         exitCode = runShell(command, output, timeout);
 
         // 临时策略只给本次推理进程使用，跑完立即清理（批量下每个 worker 一份）
@@ -1023,6 +1102,22 @@ AiService::DetectResult AiService::detectImpl(const Frame& frame,
                 ++defectCount;
             }
 
+            std::string defectText = "-";
+            const char* pText = std::strstr(line.c_str(), " text=");
+            if (pText != nullptr)
+            {
+                pText += 6;
+                const char* end = pText;
+                while (*end != '\0' && *end != ' ' && *end != '\r' && *end != '\n')
+                {
+                    ++end;
+                }
+                if (end > pText)
+                {
+                    defectText.assign(pText, (size_t)(end - pText));
+                }
+            }
+
             nlohmann::json box;
             box["label"] = label;
             box["score"] = conf;
@@ -1033,6 +1128,7 @@ AiService::DetectResult AiService::detectImpl(const Frame& frame,
             box["defect"] = (defectFlag != 0);
             box["region_index"] = regionIndex;
             box["region"] = regionName;
+            box["defect_text"] = defectText;
             boxes.push_back(box);
 
             if (conf > topScore)
@@ -1060,12 +1156,12 @@ AiService::DetectResult AiService::detectImpl(const Frame& frame,
     result.label = topLabel;
     result.score = topScore;
 
-    // ---- 结果图归档（两张，同名不同目录）----
-    //   1) photo/result/<相机>/<小时>/<同名>.png         类别名 + 置信度
-    //   2) photo/result_defect/<相机>/<小时>/<同名>.png  统一"有缺陷"，给客户看
-    result.resultImage  = archiveResultImage(outPng, frame.sourcePath,
+    // ---- 结果图归档（两张，同名不同目录，扩展名跟随配置格式）----
+    //   1) photo/result/<相机>/<小时>/<同名>.<result_format>        类别名 + 置信度
+    //   2) photo/result_defect/<相机>/<小时>/<同名>.<defect_format> 缺陷框 + 中文标注
+    result.resultImage  = archiveResultImage(outResult, frame.sourcePath,
                                              "io.result_dir", "photo/result");
-    result.resultDefect = archiveResultImage(outDefectPng, frame.sourcePath,
+    result.resultDefect = archiveResultImage(outDefect, frame.sourcePath,
                                              "io.result_defect_dir", "photo/result_defect");
 
     nlohmann::json detail;
@@ -1159,14 +1255,15 @@ std::string AiService::writeResultText(const std::string& inputImage,
             for (nlohmann::json::const_iterator it = boxes->begin(); it != boxes->end(); ++it)
             {
                 ++index;
-                ::fprintf(fp, "%s [INFO ] 目标%d: %s @ (%d,%d)-(%d,%d) score=%.3f 缺陷=%s 区域=%s\n",
+                ::fprintf(fp, "%s [INFO ] 目标%d: %s @ (%d,%d)-(%d,%d) score=%.3f 缺陷=%s 区域=%s 标注=%s\n",
                           stamp.c_str(), index,
                           (*it).value("label", std::string("?")).c_str(),
                           (*it).value("x1", 0), (*it).value("y1", 0),
                           (*it).value("x2", 0), (*it).value("y2", 0),
                           (*it).value("score", 0.0f),
                           (*it).value("defect", false) ? "是" : "否",
-                          (*it).value("region", std::string("-")).c_str());
+                          (*it).value("region", std::string("-")).c_str(),
+                          (*it).value("defect_text", std::string("-")).c_str());
             }
         }
     }
@@ -1220,20 +1317,30 @@ std::string AiService::archiveResultImage(const std::string& sourceImage,
                                                                 "photo/old_photo"));
     const std::string resultDir = Paths::resolve(aiCfg.getString(dirKey, dirDefault));
 
+    // 结果图扩展名跟随推理程序实际产出文件（out.png → png；out.jpg → jpg）
+    std::string ext = "png";
+    {
+        const char* dot = std::strrchr(sourceImage.c_str(), '.');
+        if (dot != nullptr && dot[1] != '\0')
+        {
+            ext = std::string(dot + 1);
+        }
+    }
+
     // inputImage = <rawDir>/<相机>/<小时>/<文件名>.jpg  或  <oldDir>/<子目录>/<文件名>.jpg
-    // 结果图落到 <resultDir>/<相机或 old>/<子目录>/<文件名>.png，与检测记录一一对应
+    // 结果图落到 <resultDir>/<相机或 old>/<子目录>/<文件名>.<ext>，与检测记录一一对应
     const std::string rel = logicalRelPath(inputImage, rawDir, oldDir);
     std::string target;
     if (!rel.empty())
     {
         // rel 形如 /front/xxx/y.jpg 或 /old/sub/y.jpg
-        target = resultDir + replaceExt(rel, "png");
+        target = resultDir + replaceExt(rel, ext);
     }
     else
     {
         char name[64] = {0};
-        ::snprintf(name, sizeof(name), "/misc/%d_%lld.png",
-                   (int)::getpid(), (long long)nowMs());
+        ::snprintf(name, sizeof(name), "/misc/%d_%lld.%s",
+                   (int)::getpid(), (long long)nowMs(), ext.c_str());
         target = resultDir + name;
     }
 

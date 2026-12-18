@@ -19,7 +19,7 @@ namespace check
     --preflight   只读预检：检查环境后立即退出，不启动任何线程、不做推理
     --resume      忽略 third_party/runtime/PAUSED 标记强行启动（人工确认故障已排除后才用）
     --capture     单次拍照识别：拍一张 → 跑一次 AI → 结果落盘后退出（无业务流程）
-    --capture_old 批量识别：把 photo/raw/<机位>/ 下的所有图片逐张跑 AI（不用相机），
+    --infer 批量识别：把 photo/raw/<机位>/ 下的所有图片逐张跑 AI（不用相机），
                   结果按 <结果目录>/<机位>/<原相对路径> 落盘后退出
     --record-rknn-lib 把当前推理程序自带的 librknnrt.so 指纹登记为项目基线，
                   写 third_party/runtime/rknnrt_baseline.md5 后退出（换模型/换库时用一次）
@@ -30,7 +30,7 @@ struct Options
     bool        preflight  = false;
     bool        resume     = false;
     bool        capture    = false;
-    bool        captureOld = false;
+    bool        inferBatch = false;
     bool        recordRknnLib = false;
     std::string rootDir;                // 空 = 自动推导
     std::string configDir;              // 空 = <root>/config
@@ -58,9 +58,9 @@ struct Options
             {
                 options.capture = true;
             }
-            else if (::strcmp(argv[i], "--capture_old") == 0)
+            else if (::strcmp(argv[i], "--infer") == 0)
             {
-                options.captureOld = true;
+                options.inferBatch = true;
             }
             else if (::strcmp(argv[i], "--record-rknn-lib") == 0)
             {

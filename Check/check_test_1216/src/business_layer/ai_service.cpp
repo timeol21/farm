@@ -421,7 +421,7 @@ std::string replaceExt(const std::string& path, const std::string& newExt)
         <oldDir>/<子目录...>/x.jpg     →  /old/<子目录...>/x.jpg
 
     两种根都不是时返回空串，调用方走 /misc 兜底。
-    这样 --capture（真实相机）与 --capture_old（历史图片）共用同一套归档规则：
+    这样 --capture（真实相机）与 --infer（历史图片）共用同一套归档规则：
     真实相机的目标路径与改造前逐字节一致，历史图片则统一落在 old/ 下，
     不会与相机产出混在一起，也不会被按小时清理误删。
 */

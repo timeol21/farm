@@ -56,6 +56,19 @@ static void warnUnknownLabel(const char *name)
 }
 
 /*-------------------------------------------
+        中文标注字形缺失告警（同一文字只提示一次）
+-------------------------------------------*/
+static void warnMissingGlyph(const std::string& text)
+{
+    static std::set<std::string> warned;
+    if (warned.insert(text).second)
+    {
+        printf("[policy] 警告：中文标注 \"%s\" 含未内置字形，已改用「有缺陷」"
+               "（需在 defect_label.h 补充字形后重编 demo）\n", text.c_str());
+    }
+}
+
+/*-------------------------------------------
                   Main Function
 -------------------------------------------*/
 int main(int argc, char **argv)
@@ -81,6 +94,47 @@ int main(int argc, char **argv)
         按机位/按模型配置在 defect_policy.json 里写 labels 路径，由 ai_service 传进来。
     */
     const char *label_path = (argc >= 5) ? argv[4] : nullptr;
+
+    /*
+        输出图片格式、编码参数与客户图字号（由 ai_service 通过环境变量传入；
+        单独手工运行默认 jpg + 质量 100 + 字号自动）：
+          CHECK_RESULT_FORMAT       调试图格式：png 或 jpg/jpeg（默认 jpg）
+          CHECK_RESULT_JPEG_QUALITY 调试图 JPEG 质量 1~100（默认 100）
+          CHECK_DEFECT_FORMAT       客户图格式：png 或 jpg/jpeg（默认 jpg）
+          CHECK_DEFECT_JPEG_QUALITY 客户图 JPEG 质量 1~100（默认 100）
+          CHECK_DEFECT_FONT_SIZE    客户图中文单字像素高度（默认 0=自动：宽≥1280 时 64，否则 32；
+                                    可设 16~512，建议 32 的整数倍）
+        注意：格式决定落盘文件扩展名，jpg 输出为 out.jpg / out_defect.jpg。
+    */
+    auto envInt = [](const char *name, int defVal, int lo, int hi) -> int {
+        const char *v = ::getenv(name);
+        if (v == nullptr || v[0] == '\0') return defVal;
+        int n = ::atoi(v);
+        if (n < lo) n = lo;
+        if (n > hi) n = hi;
+        return n;
+    };
+    auto normalizeFmt = [](const char *v, const char *defVal) -> std::string {
+        if (v == nullptr || v[0] == '\0') return std::string(defVal);
+        std::string f(v);
+        for (size_t i = 0; i < f.size(); ++i) {
+            if (f[i] >= 'A' && f[i] <= 'Z') f[i] = (char)(f[i] - 'A' + 'a');
+        }
+        if (f == "jpeg" || f == "jpg") return std::string("jpg");
+        if (f == "png") return std::string("png");
+        return std::string(defVal);
+    };
+    const std::string resultFormat = normalizeFmt(::getenv("CHECK_RESULT_FORMAT"), "jpg");
+    const std::string defectFormat = normalizeFmt(::getenv("CHECK_DEFECT_FORMAT"), "jpg");
+    const int resultJpegQuality = envInt("CHECK_RESULT_JPEG_QUALITY", 100, 1, 100);
+    const int defectJpegQuality = envInt("CHECK_DEFECT_JPEG_QUALITY", 100, 1, 100);
+    int defectFontPx = envInt("CHECK_DEFECT_FONT_SIZE", 0, 0, 512);
+    if (defectFontPx > 0 && defectFontPx < 16)
+    {
+        defectFontPx = 16;
+    }
+    const std::string resultOutPath = std::string("out.") + resultFormat;
+    const std::string defectOutPath = std::string("out_defect.") + defectFormat;
 
     int ret;
     rknn_app_context_t rknn_app_ctx;
@@ -166,10 +220,10 @@ int main(int argc, char **argv)
     }
 
     /*
-        调试图 out.png：全量画，不受 defect/ok 名单影响。
+        调试图 out.<result_format>（默认 out.jpg）：全量画，不受 defect/ok 名单影响。
         技术人员的图要能反映模型"第一时间的真实输出"，名单过滤只作用在客户图上。
         配置了区域（ROI）时，在调试图上用绿色框标出区域范围（R1/R2...），
-        便于核对区域坐标；客户图 out_defect.png 不会画这些绿框。
+        便于核对区域坐标；客户图 out_defect.<result_defect_format> 不会画这些绿框。
     */
     if (policyOk && src_image.width > 0 && src_image.height > 0)
     {
@@ -230,13 +284,27 @@ int main(int argc, char **argv)
 
         /*
             检出行必须无条件打印：业务层（ai_service）靠它统计 count / top_label、
-            写 result_txt。末尾追加 defect=0/1 与 region=区域序号（0=不在任何区域）：
+            写 result_txt。末尾追加 defect=0/1 与 region=区域序号（0=不在任何区域）；
+            缺陷框再追加 text=配置的中文标注文字（UTF-8，无空格），供 txt 对账。
             只影响客户图是否画框的判定，检出行本身仍然全量打印。
         */
-        printf("%s @ (%d %d %d %d) %.3f defect=%d region=%d\n", det_name,
-               det_result->box.left, det_result->box.top,
-               det_result->box.right, det_result->box.bottom,
-               det_result->prop, isDefect, dec.regionIndex);
+        std::string defectText;
+        if (isDefect)
+        {
+            defectText = policyOk ? policy.textFor(det_name, dec.regionIndex)
+                                  : std::string("有缺陷");
+            printf("%s @ (%d %d %d %d) %.3f defect=%d region=%d text=%s\n", det_name,
+                   det_result->box.left, det_result->box.top,
+                   det_result->box.right, det_result->box.bottom,
+                   det_result->prop, isDefect, dec.regionIndex, defectText.c_str());
+        }
+        else
+        {
+            printf("%s @ (%d %d %d %d) %.3f defect=%d region=%d\n", det_name,
+                   det_result->box.left, det_result->box.top,
+                   det_result->box.right, det_result->box.bottom,
+                   det_result->prop, isDefect, dec.regionIndex);
+        }
 
         // 调试图自己的置信度下限：默认 0 = 不过滤，与改造前完全一致
         if (det_result->prop < policy.minConfResult())
@@ -255,21 +323,25 @@ int main(int argc, char **argv)
         draw_text(&src_image, text, x1, y1 - 20, COLOR_RED, 10);
     }
 
-    write_image("out.png", &src_image);
+    write_image_ex(resultOutPath.c_str(), &src_image, resultJpegQuality, 1);
 
     /*
         第二张图：缺陷标注图（给客户看）。
-        按标签策略只画 defect_labels，统一写"有缺陷"，不写类别名、不写置信度；
-        ok_labels 的框整条不画。
+        按标签策略只画 defect_labels，写 defect_policy.json 配置的中文标注
+        （区域 label_texts > 机位/全局 label_texts > 兜底"有缺陷"），
+        不写类别名、不写置信度；ok_labels 的框整条不画。
         先还原原始像素，保证这张图上只有必要的框和"有缺陷"。
     */
     if (!pristine.empty() && src_image.virt_addr != NULL)
     {
         memcpy(src_image.virt_addr, pristine.data(), pristine.size());
 
-        // 大图上用 2 倍字（64px 高），小图上用 1 倍，避免字比框还大
-        const int scale = (src_image.width >= 1280) ? 2 : 1;
-        const int tagH  = 32 * scale;
+        // 客户图中文单字像素高度：默认 0=自动（宽≥1280 用 64px，小图 32px）；
+        // 也可由 ai.json io.result_defect_font_size 指定任意 16~512px
+        const int fontPx = (defectFontPx > 0)
+                               ? defectFontPx
+                               : ((src_image.width >= 1280) ? 64 : 32);
+        const int tagH  = fontPx;
 
         int drawn     = 0;
         int skippedOk = 0;
@@ -320,14 +392,21 @@ int main(int argc, char **argv)
             {
                 tagY = y1 + 2;
             }
-            defect_label::drawDefectTag(&src_image, x1, tagY, scale);
+            // 客户图中文标注：按配置的「标签 -> 中文」映射画（区域优先，其次机位/全局，兜底“有缺陷”）
+            const std::string tagText = policyOk
+                                            ? policy.textFor(name, decisions[(size_t)i].regionIndex)
+                                            : std::string("有缺陷");
+            if (!defect_label::drawTextTag(&src_image, tagText.c_str(), x1, tagY, fontPx))
+            {
+                warnMissingGlyph(tagText);
+            }
 
             ++drawn;
         }
 
         printf("[policy] 客户图：画出 %d 个缺陷框，跳过 %d 个正常类\n", drawn, skippedOk);
 
-        write_image("out_defect.png", &src_image);
+        write_image_ex(defectOutPath.c_str(), &src_image, defectJpegQuality, 1);
     }
 
 out:

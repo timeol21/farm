@@ -36,6 +36,15 @@ int read_image(const char* path, image_buffer_t* image);
 int write_image(const char* path, const image_buffer_t* image);
 
 /**
+ * @brief Write image file with format parameters (jpg quality / png zlib level)
+ *
+ * @param jpeg_quality [in] JPEG quality 1..100 (default 100)
+ * @param png_level    [in] PNG zlib compression level 0..9 (default 1; 0 = store fastest)
+ */
+int write_image_ex(const char* path, const image_buffer_t* image,
+                   int jpeg_quality, int png_level);
+
+/**
  * @brief Convert image for resize and pixel format change
  * 
  * @param src_image [in] Source Image

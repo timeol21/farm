@@ -1,5 +1,5 @@
 {
-    "_comment": "AI 推理配置。engine.work_dir 相对项目根；model 段路径相对 work_dir；io 段路径相对项目根，并按小时分区存放。batch 段控制 --capture_old 并行批量识别。",
+    "_comment": "AI 推理配置。engine.work_dir 相对项目根；model 段路径相对 work_dir；io 段路径相对项目根，并按小时分区存放。batch 段控制 --infer 并行批量识别。",
     "engine": {
         "type": "rknn_external",
         "enabled": true,
@@ -12,7 +12,7 @@
     "batch": {
         "workers": 3,
         "pin_cpus": true,
-        "_note": "批量识别 --capture_old 的并行 worker 数（默认 3）。pin_cpus=true 时每个 worker 绑定到独立 CPU 核（4 核机器绑 CPU1/2/3，主线程留 CPU0 给系统/IO）；若 worker 数超过核数-1，会自动压到核数-1。engine.timeout_ms 仍是单个 worker 单张图片的超时。"
+        "_note": "批量识别 --infer 的并行 worker 数（默认 3）。pin_cpus=true 时每个 worker 绑定到独立 CPU 核（4 核机器绑 CPU1/2/3，主线程留 CPU0 给系统/IO）；若 worker 数超过核数-1，会自动压到核数-1。engine.timeout_ms 仍是单个 worker 单张图片的超时。"
     },
     "model": {
         "path": "./model/yolov8_fp_no.rknn",
@@ -47,7 +47,7 @@
         "_note_defect": "缺陷标注图目录：结构与 result 完全一致（<相机>/<YYYYMMDD_HH>/<与原图同名>.png），区别是框上统一写\"有缺陷\"，不写类别名和置信度，给客户看用。推理程序一次运行同时产出 out.png 与 out_defect.png。",
         "_note_policy": "标签与模型策略（支持按机位）：顶层为全局默认，positions.<机位> 可覆盖 defect_labels/ok_labels/model/labels。相对项目根解析，运行时读取，改完不用重编译。推理程序第 3 个参数是按机位合成后的策略路径，第 4 个参数是可选的类别名文件路径。",
         "_note_txt": "识别结果的文本暂存目录，结构同 result：<result_txt_dir>/<相机>/<YYYYMMDD_HH>/<与原图同名>.txt。入数据库后可关掉（ai.json io.write_result_txt=false）。",
-        "_note_old": "批量识别（--capture_old）递归扫描 photo/raw/<机位>/...（外部设备预拍、按机位放入），结果镜像到 <输出目录>/<机位>/...；历史目录 photo/old_photo 不参与。"
+        "_note_old": "批量识别（--infer）递归扫描 photo/raw/<机位>/...（外部设备预拍、按机位放入），结果镜像到 <输出目录>/<机位>/...；历史目录 photo/old_photo 不参与。"
     },
     "judge": {
         "mode": "any_defect_is_ng",

@@ -7,10 +7,10 @@
 > | 来源 | 由 `check_test.old.1128`（2026-12-16）复制改造：按机位策略、15 类新模型、8 机位 raw 目录 |
 > | 推理模型 | `models/yolov8_check_fp_1216.rknn`（默认，15 类）+ `models/yolov8_check_i8_1216.rknn`（int8 备选）；类别文件 `models/check_labels_list.txt` |
 > | 机位 | `photo/raw/<机位>/`：`top_rear top_front top back left right right_rear left_front` |
-> | 入口 | `--capture` 实时抓拍；`--capture_old` 批量识别 `photo/raw/<机位>/`（不使用相机，`images/` 只复制不修改） |
+> | 入口 | `--capture` 实时抓拍；`--infer` 批量识别 `photo/raw/<机位>/`（不使用相机，`images/` 只复制不修改） |
 > | 类别数 | demo `OBJ_CLASS_NUM=15`，已重编；改类数需改 `postprocess.h` 并重编 demo |
-> | 超时 | 12MP 手机图单张约 13~15 s（读图+推理+两张 PNG），`engine.timeout_ms=60000` |
-> | 批量并行 | `--capture_old` 默认 3 个 worker 并行（`ai.json → batch.workers`）；4 核时 worker 绑 CPU1/2/3、主线程留 CPU0；90 张 12MP 图约 7 分钟（单核基线 `check_val_1216` 约 20 分 43 秒） |
+> | 超时 | 12MP 手机图单张约 2 秒级（默认 JPEG100/4:4:4；若改 PNG 约 13~15 秒），`engine.timeout_ms=60000` |
+> | 批量并行 | `--infer` 默认 3 个 worker 并行（`ai.json → batch.workers`）；4 核时 worker 绑 CPU1/2/3、主线程留 CPU0；90 张 12MP 图默认 JPEG100 约 1 分钟量级（原 PNG 约 7 分钟；单核基线 `check_val_1216` 约 20 分 43 秒） |
 > | 对照基线 | `check_val_1216`（同级目录）：改造前单核串行副本，用于核对并行后输出一致 |
 > | 路径可移植性 | 项目整体复制/改名/搬移后可编译可运行：根目录由 `/proc/self/exe` 推导（不认目录名）；`build.sh` 自动识别旧 `build/` 缓存并重编；详见 `04` 的 4.6 节与 `05` |
 
@@ -34,7 +34,7 @@ check_val（长期验证）→ check_main（回归生产）→ check_MMDD（备�
 | `02_启动与运行手册.md` | 启动参数、推荐启动方式、退出码、暂停标记处理、日志 | **每次启动前** |
 | `03_维护手册.md` | 目录结构、配置说明、图片分区与清理、设备增删、故障排查、巡检清单 | 日常运维、故障处理、交接 |
 | `04_拍照识别验证.md` | 识别结果、标签策略、换模型、批量识别原理与验证记录 | 查口径、核对行为时 |
-| `05_批量图片识别日常操作手册.md` | **仅放图批量识别**的日常流程：放图→预检→`--capture_old`→核对→取结果→清理；含**按机位区域（ROI）判定配置**（当前 top 下半区 `luowen` 判缺陷） | **每次只做图片识别或改区域规则时照做** |
+| `05_批量图片识别日常操作手册.md` | **仅放图批量识别**的日常流程：放图→预检→`--infer`→核对→取结果→清理；含**按机位区域（ROI）判定配置**（当前 top 下半区 `luowen` 判缺陷） | **每次只做图片识别或改区域规则时照做** |
 
 ## 一页纸速查
 
@@ -44,7 +44,7 @@ cd <项目根目录>                         # 即本目录 docs/ 的上一级�
 ./build.sh                              # 编译（-j3）
 ./build/check_test --preflight          # 只读预检，不启动任何线程
 ./build/check_test --selftest           # 全链路自检后退出
-./build/check_test --capture_old        # 仅图片批量识别：先把图放 photo/raw/<机位>/，详见 05
+./build/check_test --infer        # 仅图片批量识别：先把图放 photo/raw/<机位>/，详见 05
 # 结果图两张：photo/result（类别+置信度）与 photo/result_defect（统一"有缺陷"）
 ./third_party/tools/run_guard.sh        # 推荐：守护启动（预检+崩溃落盘+不自动重启）
 ./third_party/tools/run_guard.sh --check   # 只预检不启动
