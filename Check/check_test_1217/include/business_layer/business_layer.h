@@ -50,14 +50,16 @@ public:
         批量识别（--infer）：不使用相机，递归扫描 io.raw_dir（默认 photo/raw）
         下的所有图片（外部设备预拍、按机位放入 photo/raw/<机位>/...），按文件名顺序
         逐张交给 AI 识别并落盘。历史目录 photo/old_photo 不参与。
-        结果路径镜像原图相对路径：
+        positionFilter 非空时（--position <机位>）只扫描 io.raw_dir/<机位>/。
+        结果路径镜像原图相对路径（扩展名跟随 io.result_format / io.result_defect_format，
+        默认 .jpg，可配 .png）：
             photo/raw/<机位>/<子目录>/<名>.jpg
-              → photo/result/<机位>/<子目录>/<名>.png
-                photo/result_defect/<机位>/<子目录>/<名>.png
+              → photo/result/<机位>/<子目录>/<名>.<调试图格式>
+                photo/result_defect/<机位>/<子目录>/<名>.<客户图格式>
                 photo/result_txt/<机位>/<子目录>/<名>.txt
         返回 true 表示至少有一张且全部识别成功。
     */
-    bool inferBatch();
+    bool inferBatch(const std::string& positionFilter = std::string());
 
 private:
     void registerPeriodicTasks();

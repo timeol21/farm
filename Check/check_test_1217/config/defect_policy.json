@@ -5,7 +5,7 @@
     "_comment_model": "model = 默认 rknn 模型（相对项目根）。当前默认 fp：models/yolov8_check_fp_1216.rknn；int8 备选：models/yolov8_check_i8_1216.rknn。labels = 对应类别名文件（每行一个类名，顺序与模型输出一致）。",
     "_comment_conf": "min_confidence_defect/min_confidence_result：0 = 不过滤。unknown：skip=不画并告警（默认）/ defect=按缺陷画。",
     "_comment_regions": "区域(ROI)规则：每个机位可选 regions 数组，按顺序匹配；元素形如 {\"name\":\"下半区域\",\"rect\":[x1,y1,x2,y2],\"defect_labels\":[...],\"ok_labels\":[...]}。rect 为原图宽高百分比 0~100（左上原点，x1<x2、y1<y2）；判定取检测框中心点，按顺序第一个包含中心点的区域生效（含边界，重叠时排前的优先）。命中区域内先查 region.defect_labels（缺陷）、再查 region.ok_labels（正常），两边都没有该标签则回退该机位/顶层 default 名单，再没有走 unknown。中心点不在任何区域则直接按机位默认名单。区域只在调试图 out.png 画绿框，客户图不画。",
-    "_comment_texts": "中文标注文字（label_texts）：可选对象，键=标签名，值=客户图上红框要写的 UTF-8 中文。优先级：命中区域的 regions[i].label_texts > 机位 positions.<机位>.label_texts > 顶层 label_texts > 兜底\"有缺陷\"。支持多字符；需使用 defect_label.h 已内置字形的汉字，否则该框会告警并退化写\"有缺陷\"。示例：top_rear/top_front 的 noluowen=螺纹缺陷；top 下半区域 luowen=内嵌螺丝缺陷；back 左半/右半的 noluomao=左螺帽缺陷/右螺帽缺陷；left 左下 nojiaohuance=胶环缺陷、右上 nojiaozuoshang/右下 nojiaozuoxia=铁皮缺陷。",
+    "_comment_texts": "中文标注文字（label_texts）：可选对象，键=标签名，值=客户图上红框要写的 UTF-8 中文。优先级：命中区域的 regions[i].label_texts > 机位 positions.<机位>.label_texts > 顶层 label_texts > 兜底\"有缺陷\"。支持多字符；需使用 defect_label.h 已内置字形的汉字，否则该框会告警并退化写\"有缺陷\"。示例：top_rear/top_front 的 noluowen=螺纹缺陷；top 下半区域 luowen=内嵌螺丝缺陷；back 左半/右半的 noluomao=左螺帽缺陷/右螺帽缺陷；left 左下 nojiaohuance=卡簧缺陷、右上 nojiaozuoshang/右下 nojiaozuoxia=铁片缺陷。",
     "model": "models/yolov8_check_fp_1216.rknn",
     "labels": "models/check_labels_list.txt",
     "defect_labels": [
@@ -31,9 +31,9 @@
         "luowen": "内嵌螺丝缺陷",
         "noluowen": "螺纹缺陷",
         "noluomao": "螺帽缺陷",
-        "nojiaohuance": "胶环缺陷",
-        "nojiaozuoshang": "铁皮缺陷",
-        "nojiaozuoxia": "铁皮缺陷"
+        "nojiaohuance": "卡簧缺陷",
+        "nojiaozuoshang": "铁片缺陷",
+        "nojiaozuoxia": "铁片缺陷"
     },
     "unknown": "skip",
     "min_confidence_defect": 0.0,
@@ -239,7 +239,7 @@
                     ],
                     "ok_labels": [],
                     "label_texts": {
-                        "nojiaozuoshang": "铁皮缺陷"
+                        "nojiaozuoshang": "铁片缺陷"
                     }
                 },
                 {
@@ -255,7 +255,7 @@
                     ],
                     "ok_labels": [],
                     "label_texts": {
-                        "nojiaohuance": "胶环缺陷"
+                        "nojiaohuance": "卡簧缺陷"
                     }
                 },
                 {
@@ -271,7 +271,7 @@
                     ],
                     "ok_labels": [],
                     "label_texts": {
-                        "nojiaozuoxia": "铁皮缺陷"
+                        "nojiaozuoxia": "铁片缺陷"
                     }
                 }
             ]

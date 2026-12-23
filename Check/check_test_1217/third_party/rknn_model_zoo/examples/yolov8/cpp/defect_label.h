@@ -11,7 +11,7 @@
       - 标注文字来自 defect_policy.json 的 label_texts（区域级 > 机位级 > 全局 > 兜底“有缺陷”）；
       - 每字绘制大小由字号 fontPx（像素高度）决定，可任意放大（来自 ai.json io.result_defect_font_size）；
         32 的整数倍为最佳无阶梯效果（64/96/128/160/192/224）。
-      - 本文件当前内置字形：有缺陷螺纹胶圈左帽右环铁皮内嵌丝；
+      - 本文件当前内置字形：有缺陷螺纹胶圈左帽右环铁皮片内嵌丝卡簧；
         若配置了未内置的字，会告警并退化为画“有缺陷”，需要新字时在 kGlyphs 表补字形并重编 demo。
       - 主流程调用 drawTextTag()；drawDefectTag() 保留为固定“有缺陷”的兼容入口。
 */
@@ -215,6 +215,42 @@ static const unsigned int kGlyph_4E1D[32] = {
     0x00000000u, 0x00000000u, 0x00000000u, 0x00000000u,
 };
 
+// U+7247  片
+static const unsigned int kGlyph_7247[32] = {
+    0x00000000u, 0x00000000u, 0x00000000u, 0x00000000u,
+    0x00001C00u, 0x00C01C00u, 0x00C01C00u, 0x00C01C00u,
+    0x00C01C00u, 0x00C01C00u, 0x00C01C00u, 0x00FFFFF0u,
+    0x00FFFFF0u, 0x00C00000u, 0x00C00000u, 0x00C00000u,
+    0x00C00000u, 0x00FFFE00u, 0x00FFFE00u, 0x00C00600u,
+    0x00C00600u, 0x01C00600u, 0x01800600u, 0x01800600u,
+    0x03000600u, 0x07000600u, 0x0E000600u, 0x04000600u,
+    0x00000000u, 0x00000000u, 0x00000000u, 0x00000000u,
+};
+
+// U+5361  卡
+static const unsigned int kGlyph_5361[32] = {
+    0x00000000u, 0x00000000u, 0x00000000u, 0x00000000u,
+    0x00030000u, 0x00030000u, 0x00030000u, 0x0003FFE0u,
+    0x0003FFE0u, 0x00030000u, 0x00030000u, 0x00030000u,
+    0x00030000u, 0x0FFFFFF0u, 0x0FFFFFF0u, 0x00000000u,
+    0x00030000u, 0x00034000u, 0x0003F000u, 0x00037C00u,
+    0x00031F00u, 0x00030780u, 0x000301E0u, 0x00030040u,
+    0x00030000u, 0x00030000u, 0x00030000u, 0x00030000u,
+    0x00000000u, 0x00000000u, 0x00000000u, 0x00000000u,
+};
+
+// U+7C27  簧
+static const unsigned int kGlyph_7C27[32] = {
+    0x00000000u, 0x00000000u, 0x00000000u, 0x00C03000u,
+    0x01803000u, 0x01FF7FF0u, 0x0370E600u, 0x0631C600u,
+    0x0C108300u, 0x08100800u, 0x07FFFFE0u, 0x00381C00u,
+    0x00100800u, 0x00100800u, 0x0FFFFFF0u, 0x00018000u,
+    0x00018000u, 0x01FFFF80u, 0x01818180u, 0x01018080u,
+    0x01FFFF80u, 0x01818180u, 0x01018080u, 0x01FFFF80u,
+    0x01800180u, 0x00183000u, 0x00F81F00u, 0x0FC003E0u,
+    0x0C000060u, 0x00000000u, 0x00000000u, 0x00000000u,
+};
+
 struct GlyphEntry {
     unsigned int codepoint;
     const unsigned int* rows;
@@ -237,6 +273,9 @@ static const GlyphEntry kGlyphs[] = {
     { 0x5185u, kGlyph_5185 },
     { 0x5D4Cu, kGlyph_5D4C },
     { 0x4E1Du, kGlyph_4E1D },
+    { 0x7247u, kGlyph_7247 },
+    { 0x5361u, kGlyph_5361 },
+    { 0x7C27u, kGlyph_7C27 },
 };
 static const int kGlyphCount = (int)(sizeof(kGlyphs) / sizeof(kGlyphs[0]));
 

@@ -64,7 +64,7 @@ int main(int argc, char** argv)
             App::shutdown();
             return 1;
         }
-        const int batchRc = businessLayer.inferBatch() ? 0 : 1;
+        const int batchRc = businessLayer.inferBatch(opts.positionFilter) ? 0 : 1;
         businessLayer.stop();
         App::shutdown();
         return batchRc;

@@ -112,7 +112,7 @@ void collectImages(const std::string& dir, std::vector<std::string>& out, int de
 
 /*
     批量并行识别辅助：
-      - 每个 worker 需要独占的 runtime 目录（demo 把 out.png/out_defect.png 写到 cwd）；
+      - 每个 worker 需要独占的 runtime 目录（demo 把 out.<格式>/out_defect.<格式> 写到 cwd）；
       - 优先放 /dev/shm（tmpfs），创建失败退回 /tmp；
       - 绑核用 pthread_setaffinity_np，主线程留在 CPU0，worker 用其余核。
 */
@@ -132,10 +132,15 @@ void removeSlotDir(const std::string& dir)
     {
         return;
     }
-    const std::string out1 = dir + "/out.png";
-    const std::string out2 = dir + "/out_defect.png";
-    ::unlink(out1.c_str());
-    ::unlink(out2.c_str());
+    // 结果图格式可配（默认 jpg，可改 png），两种扩展名的 demo 输出都要清掉，否则 rmdir 失败会残留目录
+    static const char* kOutFiles[] = {
+        "/out.png", "/out_defect.png", "/out.jpg", "/out_defect.jpg",
+    };
+    for (size_t i = 0; i < sizeof(kOutFiles) / sizeof(kOutFiles[0]); ++i)
+    {
+        const std::string f = dir + kOutFiles[i];
+        ::unlink(f.c_str());
+    }
     ::rmdir(dir.c_str());
 }
 
@@ -225,7 +230,7 @@ bool BusinessLayer::captureOnce(const std::string& cameraId)
     return r.ok;
 }
 
-bool BusinessLayer::inferBatch()
+bool BusinessLayer::inferBatch(const std::string& positionFilter)
 {
     const Config&     aiCfg  = ConfigManager::instance().ai();
     const std::string rawDir = Paths::resolve(aiCfg.getString("io.raw_dir", "photo/raw"));
@@ -234,16 +239,53 @@ bool BusinessLayer::inferBatch()
         批量识别（--infer）：不使用相机，只递归扫描 photo/raw/<机位>/...，
         也就是外部设备预先拍好、按机位放入的照片；历史目录 photo/old_photo 不再参与，
         避免把不相关的图片也拿去预测。
-        输出路径由 logicalRelPath 镜像到：<结果目录>/<机位>/<子目录>/<原名>.*
+        --position <机位>：只扫描 rawDir/<机位>/，不移动/不读取其它机位原图；
+        输出相对路径仍以 rawDir 为基准，因此仍归档到 <结果目录>/<机位>/...。
     */
+    std::string scanDir = rawDir;
+    if (!positionFilter.empty())
+    {
+        bool nameOk = true;
+        for (size_t i = 0; i < positionFilter.size(); ++i)
+        {
+            const unsigned char c = (unsigned char)positionFilter[i];
+            if (!(std::isalnum(c) || c == '_' || c == '-'))
+            {
+                nameOk = false;
+                break;
+            }
+        }
+        if (!nameOk)
+        {
+            LOG_ERROR("[批量] --position 机位名不合法：%s（只允许字母/数字/_/-）",
+                      positionFilter.c_str());
+            return false;
+        }
+        scanDir = rawDir + "/" + positionFilter;
+        struct stat st;
+        if (::stat(scanDir.c_str(), &st) != 0 || !S_ISDIR(st.st_mode))
+        {
+            LOG_ERROR("[批量] 指定机位目录不存在：%s", scanDir.c_str());
+            return false;
+        }
+    }
+
     std::vector<std::string> files;
-    collectImages(rawDir, files, 0);
+    collectImages(scanDir, files, 0);
     std::sort(files.begin(), files.end());
 
     if (files.empty())
     {
-        LOG_ERROR("[批量] photo/raw 下没有可识别的图片：%s（支持 jpg/jpeg/png/bmp，可含子目录）",
-                  rawDir.c_str());
+        if (!positionFilter.empty())
+        {
+            LOG_ERROR("[批量] 机位 %s 下没有可识别的图片：%s（支持 jpg/jpeg/png/bmp，可含子目录）",
+                      positionFilter.c_str(), scanDir.c_str());
+        }
+        else
+        {
+            LOG_ERROR("[批量] photo/raw 下没有可识别的图片：%s（支持 jpg/jpeg/png/bmp，可含子目录）",
+                      rawDir.c_str());
+        }
         return false;
     }
 
@@ -354,8 +396,16 @@ bool BusinessLayer::inferBatch()
         cpuDesc = "未绑核";
     }
 
-    LOG_INFO("[批量] photo/raw 下共 %u 张图片，%d 个 worker 并行识别（推理核 CPU %s，主线程留 CPU0）",
-             (unsigned)files.size(), workers, cpuDesc.c_str());
+    if (positionFilter.empty())
+    {
+        LOG_INFO("[批量] photo/raw 下共 %u 张图片，%d 个 worker 并行识别（推理核 CPU %s，主线程留 CPU0）",
+                 (unsigned)files.size(), workers, cpuDesc.c_str());
+    }
+    else
+    {
+        LOG_INFO("[批量] 机位 %s 下共 %u 张图片，%d 个 worker 并行识别（推理核 CPU %s，主线程留 CPU0）",
+                 positionFilter.c_str(), (unsigned)files.size(), workers, cpuDesc.c_str());
+    }
 
     const std::chrono::steady_clock::time_point t0 = std::chrono::steady_clock::now();
 

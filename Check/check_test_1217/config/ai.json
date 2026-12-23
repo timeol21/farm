@@ -7,7 +7,7 @@
         "executable": "./rknn_yolov8_demo",
         "timeout_ms": 60000,
         "ld_library_path": "./lib",
-        "_note_timeout": "单张 12MP 手机照片读图+推理+两张结果图落盘约 5~8 秒（默认 JPEG 质量100/4:4:4）；若把格式改回 PNG 约 10~17 秒，故超时放宽到 60 秒；相机小图仍很快。"
+        "_note_timeout": "单张 12MP 手机照片读图+推理+两张结果图落盘约 1.5~2 秒（默认 JPEG 质量95/4:4:4）；若把格式改回 PNG 约 10~17 秒，故超时放宽到 60 秒；相机小图仍很快。"
     },
     "batch": {
         "workers": 3,
@@ -42,12 +42,12 @@
             ".jpeg"
         ],
         "result_format": "jpg",
-        "result_jpeg_quality": 100,
+        "result_jpeg_quality": 15,
         "result_defect_format": "jpg",
-        "result_defect_jpeg_quality": 100,
+        "result_defect_jpeg_quality": 15,
         "result_defect_font_size": 128,
-        "_note_format": "结果图输出格式：io.result_format 是调试图（类别名+置信度，photo/result），io.result_defect_format 是客户图（缺陷框+中文标注，photo/result_defect）。默认 jpg + quality 100 + 4:4:4 色度不抽样（JPEG 中压缩损耗最小）；需要无损时把对应 *_format 改回 png 即可，扩展名随之变为 .png，无需重编译。可选值 png / jpg（jpeg 等同 jpg）；*_jpeg_quality 为 JPEG 质量 1~100（默认 100，仅 jpg 生效）。PNG 使用内置编码器，速度明显慢于 JPEG（12MP 图约 6 秒/张）。改完下一次运行生效。",
-        "_note_font": "客户图中文标注字号：io.result_defect_font_size = 每个汉字在原图上的像素高度（默认 64；可设 16~512，建议 32 的整数倍：64/96/128/160/192/224；0=自动：原图宽≥1280 用 64，否则 32）。只影响客户图（out_defect.*）的中文标签，不影响红框、调试图和 txt；改完下一次运行生效，不用重编译。若字号过大导致标签超出画面，程序会自动贴边/下移，不会截断。",
+        "_note_format": "结果图输出格式：io.result_format 是调试图（类别名+置信度，photo/result），io.result_defect_format 是客户图（缺陷框+中文标注，photo/result_defect）。当前配置 jpg + quality 15 + 4:4:4 色度不抽样：105 张全量实测（3 workers）总耗时 56.125 秒，调试图平均约 0.53MB、客户图约 0.52MB。质量沿革：100 约 5.90/5.81MB，95 约 3.20/3.13MB（PSNR 约 50dB），15 为当前设置；数值越大画质越高、体积越大。需要无损时把对应 *_format 改回 png 即可，扩展名随之变为 .png；均无需重编译。可选值 png / jpg（jpeg 等同 jpg）；*_jpeg_quality 为 JPEG 质量 1~100（当前 15，仅 jpg 生效）。PNG 使用内置编码器，速度明显慢于 JPEG（12MP 图约 12 秒/张）。改完下一次运行生效。",
+        "_note_font": "客户图中文标注字号：io.result_defect_font_size = 每个汉字在原图上的像素高度（当前 128；可设 16~512，建议 32 的整数倍：64/96/128/160/192/224；0=自动：原图宽≥1280 用 64，否则 32；键缺失时按 0 自动处理）。只影响客户图（out_defect.*）的中文标签，不影响红框、调试图和 txt；改完下一次运行生效，不用重编译。若字号过大导致标签超出画面，程序会自动贴边/下移，不会截断。",
         "poll_interval_ms": 200,
         "result_wait_ms": 5000,
         "_note_defect": "缺陷标注图目录：结构与 result 完全一致（<相机>/<YYYYMMDD_HH>/<与原图同名>.<结果格式>），区别是框上写配置的中文标注、不写类别名和置信度，给客户看用。推理程序一次运行同时产出 out.<结果格式> 与 out_defect.<客户图格式>。",

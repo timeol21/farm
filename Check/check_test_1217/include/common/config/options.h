@@ -21,6 +21,8 @@ namespace check
     --capture     单次拍照识别：拍一张 → 跑一次 AI → 结果落盘后退出（无业务流程）
     --infer 批量识别：把 photo/raw/<机位>/ 下的所有图片逐张跑 AI（不用相机），
                   结果按 <结果目录>/<机位>/<原相对路径> 落盘后退出
+    --position <机位> 可选，仅配合 --infer：只扫描 photo/raw/<机位>/ 指定机位目录，
+                  不移动/不读取其他机位图片，输出仍镜像到 <结果目录>/<机位>/...
     --record-rknn-lib 把当前推理程序自带的 librknnrt.so 指纹登记为项目基线，
                   写 third_party/runtime/rknnrt_baseline.md5 后退出（换模型/换库时用一次）
 */
@@ -35,6 +37,7 @@ struct Options
     std::string rootDir;                // 空 = 自动推导
     std::string configDir;              // 空 = <root>/config
     std::string logDir;                 // 空 = 取配置项
+    std::string positionFilter;         // --position <机位>；空 = 全部机位
 
     static Options parse(int argc, char** argv)
     {
@@ -77,6 +80,10 @@ struct Options
             else if (::strcmp(argv[i], "--log-dir") == 0 && (i + 1) < argc)
             {
                 options.logDir = argv[++i];
+            }
+            else if (::strcmp(argv[i], "--position") == 0 && (i + 1) < argc)
+            {
+                options.positionFilter = argv[++i];
             }
         }
 
